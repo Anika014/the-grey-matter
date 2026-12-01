@@ -1,0 +1,10 @@
+THE GREY MATTER — V61.1 final deployment package
+1. Export your current V60 backup on every device. Keep it private. Keep V60 available for rollback; do not clear browser storage.
+2. Run schema.sql once in the Supabase SQL editor. It never touches grey_matter_data or grey_matter_records. After creating your account, turn OFF "Allow new users to sign up".
+3. Upload these eight files to GitHub Pages: index.html, core.js, inventory.json, wallpaper.jpg, sw.js, manifest.webmanifest, icon-192.png, icon-512.png. Do not upload backups, SQL or tests.
+4. Open the site on your primary phone first and check your progress. Sign in, then Settings > Cloud sync > Import old cloud data. Resolve any conflicts before using the second device.
+5. Test sync, offline use and images with non-sensitive data first. No patient photographs.
+Verified: 18 unit tests, 28 Chromium integration checks (migration, all pages, two-device sync, conflicts, uploads, offline) and 24 Chromium feature checks (practice, reason chips, grand test persistence, recall, focus, planner, backlog rescue, personal corner, search) against a MOCK Supabase.
+NOT verified: schema.sql on a real Postgres/Supabase project, real Supabase auth/storage, iPhone Safari/PWA install. Grand tests need 200 distinct questions (otherwise it offers a shorter test).
+
+Stability update: duplicate manual entries blocked, exam question snapshots and selected-answer indicator added, expiry checked even outside exam screen, sync upload snapshots isolated from concurrent local edits, legacy import errors/truncation surfaced, tappable activity dates and larger controls. Existing SQL retained. 18 unit tests and JS syntax checks passed locally. Browser tests attempted but environment blocked navigation; previous mock test claims are not independently verified. Remaining limitations: no full acceptance-criteria audit, no live backend or iPhone verification, no full account switching isolation on shared browser (use separate profiles), no guaranteed lossless legacy migration. Keep backups and test before replacing V60.

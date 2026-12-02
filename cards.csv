@@ -1,0 +1,4 @@
+subject,topic,question,answer,source,reference,verified
+Surgery,Breast,"Most common breast cancer type, worldwide?","Invasive ductal carcinoma (NST)",Own notes,"Bailey & Love 28e p.123",yes
+ENT,Ear,"Rinne negative means?",Conductive loss,,,
+FakeSubject,x,y,z,,,

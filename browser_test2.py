@@ -1,6 +1,6 @@
 import os,json,threading,http.server,socketserver,functools,sys
 from playwright.sync_api import sync_playwright
-socketserver.TCPServer.allow_reuse_address=True;PORT=8801;srv=socketserver.TCPServer(('',PORT),functools.partial(type('H',(http.server.SimpleHTTPRequestHandler,),{'log_message':lambda *a:None}),directory=os.path.dirname(os.path.abspath(__file__))));threading.Thread(target=srv.serve_forever,daemon=True).start()
+socketserver.TCPServer.allow_reuse_address=True;PORT=8801;srv=socketserver.TCPServer(('',PORT),functools.partial(type('H',(http.server.SimpleHTTPRequestHandler,),{'log_message':lambda *a:None}),directory=os.path.join(os.path.dirname(os.path.abspath(__file__)),'..','deploy')));threading.Thread(target=srv.serve_forever,daemon=True).start()
 R=[];errs=[]
 def ok(n,c,d=''):R.append(bool(c));print(('PASS ' if c else 'FAIL ')+n,d)
 Qs=[{"s":"ENT","t":"Ear","q":f"Question {i}?","o":["a","b","c","d"],"a":i%4,"e":f"expl {i}"} for i in range(8)]+[{"s":"Nope","q":"bad","o":["a"],"a":9},{"s":"ENT","t":"x","q":"card q","a":"card a"}]
@@ -32,7 +32,7 @@ with sync_playwright() as pw:
     ok('test saved to performance journal',p.evaluate("GM.journal(db).length===1"))
     # recall + viva
     p.evaluate("A.go('recall')");ok('recall due card shown',p.evaluate("!!S.card"))
-    p.click('[data-a=flip]');p.click('[data-a=rate][data-x="2"]');ok('SM-2 rating schedules card',p.evaluate("GM.live(db,'cards').some(c=>c.iv===1&&c.fr)"))
+    p.click('[data-a=flip]');p.click('[data-a=rate][data-x="2"]');ok('rating a new card enters learning steps (Good -> step 2, first-reviewed recorded)',p.evaluate("GM.live(db,'cards').some(c=>c.ls===1&&c.fr&&c.due>Date.now())"))
     p.check('[data-s=viva]');ok('viva mode lists cards without scheduling',p.evaluate("!!S.viva"))
     # focus timer subject-tagged
     p.evaluate("S.viva=0;A.go('today')");p.select_option('#fs','ENT');p.click('[data-a=focus]');p.wait_for_timeout(300);ok('focus running',p.evaluate("!!kv(db,'focus',null)?.end"))

@@ -1,7 +1,7 @@
 """Real-Chromium tests: legacy migration, all pages, offline start, two-device sync against a mock Supabase, uploads, conflicts."""
 import os,json,threading,http.server,socketserver,functools,time,sys,os,base64,io
 from playwright.sync_api import sync_playwright
-ROOT=os.path.dirname(os.path.abspath(__file__));PORT=8765;URL=f'http://localhost:{PORT}/'
+ROOT=os.path.join(os.path.dirname(os.path.abspath(__file__)),'..','deploy');PORT=8765;URL=f'http://localhost:{PORT}/'
 class Q(http.server.SimpleHTTPRequestHandler):
     def log_message(s,*a):pass
 socketserver.TCPServer.allow_reuse_address=True
@@ -121,7 +121,7 @@ with sync_playwright() as pw:
     ok('legacy progress preserved after import',D.evaluate("GM.live(db,'lec').find(x=>x.n==='Legacy chapter').st.slice(0,2).join()")=='true,true')
     # offline startup
     ca.set_offline(True);A.reload();A.wait_for_selector('#nav button',timeout=8000);ok('offline cold start works',A.inner_text('#app').find('cards due')>=0)
-    sw=A.evaluate("caches.keys().then(k=>k)");ok('single versioned cache',sw==['gm61-final-1'],sw)
+    sw=A.evaluate("caches.keys().then(k=>k)");import re as _re;ok('single versioned cache (name = build hash)',len(sw)==1 and _re.fullmatch(r'gm62-[0-9a-f]{8}',sw[0]),sw)
     ok('no console/page errors overall',not errs,errs[:4])
     br.close()
 p=sum(1 for _,c in R if c);print(f'\n{p}/{len(R)} browser checks passed');sys.exit(0 if p==len(R) else 1)

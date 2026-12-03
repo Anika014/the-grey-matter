@@ -1,5 +1,5 @@
 /* Generated per build: cache name = content hash, so HTML, CSS, JS and data always come from one generation. */
-const V='gm62-a57e0584',ESSENTIAL=["./", "index.html", "inventory.json?v=a57e0584", "wallpaper.jpg", "manifest.webmanifest", "icon-192.png", "icon-512.png"],OPTIONAL=['supabase.js'],CDN='https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js';
+const V='gm62-43855f97',ESSENTIAL=["./", "index.html", "inventory.json?v=43855f97", "wallpaper.jpg", "manifest.webmanifest", "icon-192.png", "icon-512.png"],OPTIONAL=['supabase.js'],CDN='https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js';
 self.addEventListener('install',e=>e.waitUntil((async()=>{const c=await caches.open(V);await c.addAll(ESSENTIAL);/* any failure aborts install: the old version keeps running */
  await Promise.all(OPTIONAL.map(f=>c.add(f).catch(()=>{})));try{await c.put(CDN,await fetch(CDN,{mode:'no-cors'}))}catch{}})()));
 self.addEventListener('message',e=>{if(e.data==='skip')self.skipWaiting()});

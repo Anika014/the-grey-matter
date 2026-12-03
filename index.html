@@ -1,191 +1,1146 @@
-<!doctype html><html lang="en" data-t="light"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>The Grey Matter</title><meta name="theme-color" content="#fff2f6"><meta name="apple-mobile-web-app-capable" content="yes"><link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="icon-192.png"><style>
-:root{--bg:#f5efe7;--cd:rgba(255,253,250,.94);--tx:#702b50;--mu:#92506e;--ac:#ad4976;--ln:#f0d0df;--in:#fff;--pk:#f9dce8;--ok:#5f9a6a}
-[data-t=dark]{--bg:#1d1519;--cd:rgba(42,29,36,.93);--tx:#f3dce7;--mu:#c9a2b6;--ac:#e07aa6;--ln:#4a3440;--in:#2b1e25;--pk:#3a2530}
-*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--tx);font:16px system-ui,-apple-system,sans-serif}body::before{content:"";position:fixed;inset:0;z-index:-1;background:var(--wp) center/cover;opacity:var(--wo,1);pointer-events:none}[data-t=dark] body::before{filter:brightness(.4)}
-main{max-width:760px;margin:auto;padding:calc(18px + env(safe-area-inset-top)) 14px 120px}h1,h2,h3{font-family:Georgia,serif;font-weight:normal;margin:14px 0 8px}h2{font-size:23px}h3{font-size:18px}small,.mu{color:var(--mu)}
-button,input,select,textarea{font:inherit;font-size:16px;min-height:44px;border:1px solid var(--ln);border-radius:12px;padding:9px 12px;background:var(--in);color:var(--tx);max-width:100%}input,select,textarea{width:100%;margin:4px 0}textarea{min-height:90px}button{cursor:pointer;min-width:44px}button.p{background:var(--ac);color:#fff;border-color:var(--ac)}button.s{min-height:44px;padding:4px 10px;font-size:14px}
-input[type=checkbox]{width:28px;min-height:28px;height:28px;margin:0 8px 0 0;accent-color:var(--ac);vertical-align:middle}label{display:block;margin:8px 0}.c{background:var(--cd);border:1px solid var(--ln);border-radius:18px;padding:13px;margin:9px 0;overflow-wrap:anywhere;box-shadow:0 3px 12px #a64d7510}.g{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}.r{display:flex;gap:6px;align-items:center;flex-wrap:wrap}.r>.f{flex:1;min-width:0}.big{font-size:28px;color:var(--ac)}progress{width:100%;accent-color:var(--ac);height:12px}
-nav{position:fixed;bottom:0;left:0;right:0;display:flex;background:var(--cd);border-top:1px solid var(--ln);padding:6px 4px calc(6px + env(safe-area-inset-bottom));z-index:5}nav button{flex:1;border:0;background:none;font-size:12px;padding:4px 0}nav b{display:block;font-size:22px;font-weight:normal}nav .on{background:var(--pk);border-radius:12px}
-.heat{display:grid;grid-template-columns:repeat(12,1fr);gap:3px}.heat i{aspect-ratio:1;border-radius:4px;min-height:14px}.done{text-decoration:line-through;opacity:.6}.st{border-radius:16px 16px 6px 6px;padding:14px;color:#42332d;white-space:pre-wrap;overflow-wrap:anywhere}.th{max-width:100%;max-height:220px;border-radius:12px;margin:4px 4px 0 0}details>summary{min-height:44px;display:flex;align-items:center;cursor:pointer}
-#dlg{position:fixed;inset:0;background:#0007;z-index:20;display:flex;align-items:flex-end;justify-content:center}#dlg>form{background:var(--bg);width:100%;max-width:760px;max-height:92vh;overflow:auto;border-radius:20px 20px 0 0;padding:16px 16px calc(16px + env(safe-area-inset-bottom))}.w{display:flex;gap:8px;overflow:auto}.w button{min-width:92px}.q{background:var(--pk)}.bad{border-color:#d9776b}
-.heat{grid-template-columns:repeat(7,minmax(0,1fr));gap:4px}.heat .heatday{min-height:44px;padding:0;aspect-ratio:1;border-radius:6px}.c label:has(input[type=checkbox]){min-height:44px;display:flex;align-items:center}.s{min-height:44px!important} </style></head><body><main id="app">Opening…</main><nav id="nav"></nav><button id="fab" data-a="qc" aria-label="Quick capture" style="position:fixed;right:14px;bottom:calc(84px + env(safe-area-inset-bottom));z-index:6;border-radius:50%;width:52px;height:52px;background:var(--ac);color:#fff;font-size:26px;padding:0">+</button><script>window.sbReady=new Promise(r=>{let s=document.createElement('script');s.src='supabase.js';s.onload=r;s.onerror=()=>{let c=document.createElement('script');c.src='https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js';c.onload=r;c.onerror=r;document.head.append(c)};document.head.append(s)})</script><script src="core.js"></script><script>
+<!doctype html><html lang="en" data-t="light"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>The Grey Matter</title><meta name="theme-color" content="#fff2f6"><meta name="apple-mobile-web-app-capable" content="yes"><link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="icon-192.png"><style>/* ===== tokens: three themes (pink light, pink dark, dark academia) ===== */
+:root{--bg:#f5efe7;--cd:rgba(255,253,250,.94);--tx:#702b50;--mu:#7d3f5d;--ac:#ad4976;--onac:#fff;--ln:#f0d0df;--in:#fff;--pk:#f9dce8;--ok:#5f9a6a;--chip:rgba(255,248,250,.86);--scrim:#fff7f2;
+ --h0:#f0d0df;--h1:#efc5d9;--h2:#e7a4c2;--h3:#ce729e;--h4:#ad4976;--serif:Georgia,serif;color-scheme:light}
+[data-t=dark]{--bg:#1d1519;--cd:rgba(42,29,36,.93);--tx:#f3dce7;--mu:#c9a2b6;--ac:#e07aa6;--onac:#2a1420;--ln:#4a3440;--in:#2b1e25;--pk:#3a2530;--chip:rgba(29,21,25,.82);--scrim:#1d1519;
+ --h0:#4a3440;--h1:#6b3f56;--h2:#94506f;--h3:#c0658c;--h4:#e07aa6;color-scheme:dark}
+[data-t=academia]{--bg:#16281f;--cd:rgba(27,48,38,.94);--tx:#f1e8cf;--mu:#cbbf9d;--ac:#c9a24a;--onac:#1b2a20;--ln:#3f5d4a;--in:#10201a;--pk:#244230;--ok:#9bbf8a;--chip:rgba(18,34,26,.86);--scrim:#0f1f17;
+ --h0:#2c4637;--h1:#3f6b4e;--h2:#6f9356;--h3:#b09a47;--h4:#e0c15a;--serif:"Cormorant Garamond","EB Garamond",Georgia,serif;color-scheme:dark}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--tx);font:16px system-ui,-apple-system,sans-serif}
+body::before{content:"";position:fixed;inset:0;z-index:-2;background:var(--wp) center/cover;opacity:var(--wo,1);pointer-events:none}
+body::after{content:"";position:fixed;inset:0;z-index:-1;background:var(--scrim);opacity:var(--so,.35);pointer-events:none}   /* readability scrim over wallpapers */
+[data-t=dark] body::before{filter:brightness(.4)}[data-t=academia] body::before{filter:brightness(.55) saturate(.7)}
+main{max-width:760px;margin:auto;padding:calc(18px + env(safe-area-inset-top)) 14px 170px}
+h1,h2,h3{font-family:var(--serif);font-weight:normal;margin:14px 0 8px}h2{font-size:23px}h3{font-size:18px}[data-t=academia] h2{font-size:26px;letter-spacing:.01em}
+small,.mu{color:var(--mu)}
+/* text that sits straight on the wallpaper gets its own paper chip */
+#app>h2,#app>h3,#app>p,#app>small,#app>label,#app>.mu{background:var(--chip);padding:4px 12px;border-radius:12px;display:table;max-width:100%;backdrop-filter:blur(3px)}
+#app>p{display:block}
+button,input,select,textarea{font:inherit;font-size:16px;min-height:44px;border:1px solid var(--ln);border-radius:12px;padding:9px 12px;background:var(--in);color:var(--tx);max-width:100%}
+input,select,textarea{width:100%;margin:4px 0}textarea{min-height:90px}button{cursor:pointer;min-width:44px}
+button.p{background:var(--ac);color:var(--onac);border-color:var(--ac)}button.s{min-height:44px;padding:4px 10px;font-size:14px}
+button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:3px solid var(--ac);outline-offset:2px}
+input[type=checkbox]{width:28px;min-height:28px;height:28px;margin:0 8px 0 0;accent-color:var(--ac);vertical-align:middle}
+label{display:block;margin:8px 0}
+.c{background:var(--cd);border:1px solid var(--ln);border-radius:18px;padding:13px;margin:9px 0;overflow-wrap:anywhere;box-shadow:0 3px 12px #0001}
+.g{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}.r{display:flex;gap:6px;align-items:center;flex-wrap:wrap}.r>.f{flex:1;min-width:0}
+.big{font-size:28px;color:var(--ac)}progress{width:100%;accent-color:var(--ac);height:12px}
+nav{position:fixed;bottom:0;left:0;right:0;display:flex;background:var(--cd);border-top:1px solid var(--ln);padding:6px 4px calc(6px + env(safe-area-inset-bottom));z-index:5}
+nav button{flex:1;border:0;background:none;font-size:12px;padding:4px 0}nav b{display:block;font-size:22px;font-weight:normal}nav .on{background:var(--pk);border-radius:12px}
+.heat{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:4px}.heat .heatday{min-height:44px;padding:0;aspect-ratio:1;border-radius:6px;border:0}
+.done{text-decoration:line-through;opacity:.6}
+.st{border-radius:16px 16px 6px 6px;padding:14px;color:#42332d;white-space:pre-wrap;overflow-wrap:anywhere}
+.th{max-width:100%;max-height:220px;border-radius:12px;margin:4px 4px 0 0}
+details>summary{min-height:44px;display:flex;align-items:center;cursor:pointer}
+#dlg{position:fixed;inset:0;background:#0007;z-index:20;display:flex;align-items:flex-end;justify-content:center}
+#dlg>form{background:var(--bg);width:100%;max-width:760px;max-height:92vh;overflow:auto;border-radius:20px 20px 0 0;padding:16px 16px calc(16px + env(safe-area-inset-bottom))}
+.w{display:flex;gap:8px;overflow:auto}.w button{min-width:92px}.q{background:var(--pk)}.bad{border-color:#d9776b}
+.c label:has(input[type=checkbox]){min-height:44px;display:flex;align-items:center}.s{min-height:44px!important}
+/* new components */
+.hero{border-width:2px;border-color:var(--ac)}.hero .go{width:100%;font-size:19px;min-height:54px;margin:8px 0}
+.step{display:flex;width:100%;text-align:left;align-items:center;gap:10px;margin:5px 0;background:var(--in)}.step b{font-size:20px;min-width:34px;text-align:center}.step .n{margin-left:auto;font-weight:600;color:var(--ac)}.step.zero{opacity:.65}
+.badge{display:inline-block;font-size:12px;border:1px solid var(--ln);border-radius:999px;padding:1px 8px;margin:0 4px 2px 0;background:var(--pk)}.badge.ok{border-color:var(--ok);color:var(--ok)}.badge.warn{border-color:#d9a35b}.badge.bad{border-color:#d9776b}
+.chips{display:flex;gap:6px;flex-wrap:wrap;margin:6px 0}.chips button.on{background:var(--ac);color:var(--onac);border-color:var(--ac)}
+.opt{display:block;width:100%;text-align:left;margin:6px 0}.opt.sel{outline:3px solid var(--ac)}
+.bars{display:flex;align-items:flex-end;gap:3px;height:90px}.bars i{flex:1;background:var(--ac);border-radius:3px 3px 0 0;min-height:2px}.bars i.na{background:var(--ln)}
+.row{display:flex;gap:8px;align-items:center}.row .grow{flex:1;min-width:0}
+.pager{display:flex;gap:8px;align-items:center;justify-content:space-between;margin:8px 0}
+.hl{outline:3px solid var(--ac);border-radius:12px}
+#fab{position:fixed;right:14px;bottom:calc(84px + env(safe-area-inset-bottom));z-index:6;border-radius:50%;width:48px;height:48px;background:var(--ac);color:var(--onac);font-size:24px;padding:0;opacity:.92;transition:transform .2s,opacity .2s}
+#fab.away{transform:translateY(120px);opacity:0;pointer-events:none}
+.svg-line{width:100%;height:90px}
+@media (prefers-reduced-motion:reduce){#fab{transition:none}}
+
+/* Restored mobile journal layout */
+:root{--cd:rgba(255,253,250,.96)} main{padding:calc(12px + env(safe-area-inset-top)) 12px calc(105px + env(safe-area-inset-bottom));} nav{background:var(--in)} #fab{display:none!important}.nameplate{background:var(--cd);border:1px solid var(--ln);border-radius:20px;padding:14px;text-align:center}.nameplate h2{margin:5px 0}.nameplate p{margin:8px 0 0;font-size:13px}.studytiles{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}.studytiles button{background:var(--cd);font-size:12px;padding:8px 2px}.studytiles b{display:block;font-size:24px;color:var(--ac)}.startcompact{width:100%;margin-top:8px}.taskline,.lectureline{display:flex;align-items:center;gap:8px;border-top:1px solid var(--ln);padding:4px 0}.taskline label,.lectureline label{display:flex;flex:1;min-width:0;gap:6px;align-items:center}.taskline label span,.lectureline label span{flex:1;min-width:0;overflow-wrap:break-word}.taskline small,.lectureline small{display:block;margin-top:3px;font-size:12px}.taskline input,.lectureline input{flex:none}.heatwrap{display:grid;grid-template-columns:14px 1fr;grid-template-rows:18px auto;gap:3px;margin:10px 0}.heatmonths{grid-column:2;display:grid;grid-template-columns:repeat(12,minmax(0,1fr));font-size:9px}.heatlabels{display:grid;grid-template-rows:repeat(7,1fr);font-size:10px;align-items:center}.heatcompact{display:grid;grid-template-rows:repeat(7,1fr);grid-auto-flow:column;grid-template-columns:repeat(12,minmax(0,1fr));gap:3px}.heatcompact .heatday{min-width:0;min-height:0;width:100%;aspect-ratio:1;padding:0;border:0;border-radius:3px}.heatcompact button:disabled{opacity:.25}.calgrid{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:3px;text-align:center}.calgrid button{min-width:0;padding:3px;font-size:14px}.calgrid button small{display:block;line-height:10px}.calgrid .selected{background:var(--ac);color:var(--onac)}.sticker{display:block;font-size:26px;margin-bottom:8px}.st{box-shadow:2px 4px 8px #8c486b20;min-height:120px}.envelope{border:2px dashed var(--ln);background:var(--cd)}
+</style></head><body><main id="app">Opening…</main><nav id="nav"></nav><button id="fab" data-a="qc" aria-label="Quick capture">+</button>
+<script>window.__BUILD='a57e0584';window.sbReady=new Promise(r=>{let s=document.createElement('script');s.src='supabase.js';s.onload=r;s.onerror=()=>{let c=document.createElement('script');c.src='https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js';c.onload=r;c.onerror=r;document.head.append(c)};document.head.append(s)})</script>
+<script>
+(globalThis.__B=globalThis.__B||[]).push('a57e0584');
+const GM=(()=>{
+const COLS=['lec','cards','qs','tasks','hist','logs','sess','tests','marks','notes','sticky','letters','diary','misc','imgs','kv'];
+const stable=o=>o===null||typeof o!=='object'?JSON.stringify(o):Array.isArray(o)?'['+o.map(stable).join(',')+']':'{'+Object.keys(o).filter(k=>o[k]!==undefined).sort().map(k=>JSON.stringify(k)+':'+stable(o[k])).join(',')+'}';
+const fnv=(s,x)=>{let h=x>>>0;for(let i=0;i<s.length;i++){h^=s.charCodeAt(i);h=Math.imul(h,16777619)>>>0}return h.toString(16).padStart(8,'0')};
+const h=s=>fnv(s,2166136261)+fnv(s,0x9e3779b1);
+const norm=s=>String(s??'').toLowerCase().replace(/\s+/g,' ').trim();
+const uid=()=>globalThis.crypto?.randomUUID?crypto.randomUUID():h(Math.random()+':'+Date.now());
+const ids={lec:(s,n)=>'l'+h(s+'|'+norm(n)),card:(s,q)=>'c'+h(s+'|'+norm(q)),q:(s,q)=>'q'+h(s+'|'+norm(q))};
+/* ---- change tracking, memoised queries, secondary indexes ----
+   Every mutation goes through mark(); memo() results are valid until the collections they read change. */
+const VER=new WeakMap(),MEMO=new WeakMap();let hook=null;
+const onChange=f=>{hook=f};
+const ver=(d,c)=>VER.get(d)?.[c]||0;
+const mark=(d,c,id)=>{let v=VER.get(d);if(!v)VER.set(d,v={});v[c]=(v[c]||0)+1;if(hook)hook(d,c,id)};
+const memo=(d,key,cols,fn)=>{let m=MEMO.get(d);if(!m)MEMO.set(d,m={});const sig=cols.map(c=>ver(d,c)).join('.'),e=m[key];if(e&&e.sig===sig)return e.val;const val=fn();m[key]={sig,val};return val};
+const live=(d,c)=>memo(d,'live:'+c,[c],()=>Object.freeze(Object.values(d[c]).filter(x=>!x._d)));
+const idx=(d,c,name,keyFn)=>memo(d,'idx:'+c+':'+name,[c],()=>{const m=new Map();for(const r of live(d,c)){const k=keyFn(r),a=m.get(k);if(a)a.push(r);else m.set(k,[r])}return m});
+
+const empty=()=>{let d={v:61};COLS.forEach(c=>d[c]={});return d};
+const put=(d,c,r,u)=>{r.id=r.id||uid();r.u=u??Date.now();delete r._d;d[c][r.id]=r;mark(d,c,r.id);return r};
+const rm=(d,c,id)=>{d[c][id]={id,_d:1,u:Date.now()};mark(d,c,id)};
+const kv=(d,k,def)=>d.kv[k]&&!d.kv[k]._d?d.kv[k].val:def;
+const setKv=(d,k,val)=>put(d,'kv',{id:k,val});
+const day=(t=Date.now())=>new Date(t).toLocaleDateString('en-CA');
+const shift=(s,n)=>{let x=new Date(s+'T12:00:00');x.setDate(x.getDate()+n);return day(x)};
+
+const ex=(o,k)=>{let r={};for(let y of Object.keys(o||{}))if(!k.includes(y))r[y]=o[y];return Object.keys(r).length?r:undefined};
+function migrate(o,now=1){
+ if(o&&o.v===61)return o;
+ let d=empty(),A=x=>Array.isArray(x)?x:[],add=(c,r,k)=>{let id=r.id;while(d[c][id])id+='~';r.id=id;r.u=now;d[c][id]=r};
+ let ix=0;
+ for(let[s,a]of Object.entries(o.modules||{}))for(let m of A(a)){let id=ids.lec(s,m.n),st=(Array.isArray(m.steps)?m.steps:[m.done,0,0,0,0,0]).slice(0,6).map(Boolean);while(st.length<6)st.push(false);let e=d.lec[id];
+  if(e){e.st=e.st.map((v,i)=>v||st[i]);e.min=e.min||m.minutes||0;continue}
+  d.lec[id]={id,u:now,s,n:m.n,min:m.minutes||0,cat:m.category||'',st,rev:m.revision||0,ri:m.revIndex||0,pat:m.revPattern||'',res:m.resume||'',rs:0,ix:ix++,x:ex(m,['n','done','steps','minutes','category','revision','revIndex','revPattern','lectureId','resume'])}}
+ let qm={};
+ for(let q of A(o.questions)){let id=ids.q(q.s,q.q);qm[q.id]=id;if(!d.qs[id])d.qs[id]={id,u:now,s:q.s,t:q.t||'General',q:q.q,o:q.o,a:q.a,e:q.e||'',src:q.src||'',x:ex(q,['id','s','t','q','o','a','e','src'])}}
+ for(let b of A(o.bookmarks))if(d.qs[qm[b]])d.qs[qm[b]].bm=1;
+ for(let c of A(o.cards)){let id=ids.card(c.s,c.q),n={id,u:now,s:c.s,t:c.t||'General',q:c.q,a:c.a,due:c.due||0,reps:c.reps||c.level||0,iv:c.interval||0,ef:c.ease||2.5,fr:c.firstReviewed||'',x:ex(c,['id','s','t','q','a','due','reps','level','interval','ease','firstReviewed'])},e=d.cards[id];if(!e||n.reps>e.reps)d.cards[id]=n}
+ A(o.history).forEach((x,i)=>add('hist',{id:'h'+h(stable(x)+i),q:qm[x.id]||ids.q(x.s,x.q),ok:!!x.ok,s:x.s,t:x.t||'',d:x.d||'',ts:0,why:x.reason&&x.reason!=='Unclassified'?x.reason:''}));
+ A(o.tasks).forEach((t,i)=>add('tasks',{id:'t'+h([t.name,t.date,t.lectureSubject,t.lectureTitle].join('|')),name:t.name,date:t.date||'',done:!!t.done,cd:t.completedDate||'',od:t.originalDate||'',ls:t.lectureSubject||'',lid:t.lectureSubject&&t.lectureTitle?ids.lec(t.lectureSubject,t.lectureTitle):''}));
+ for(let l of A(o.studyLog)){let id='g'+h(l.date+'|'+l.text),e=d.logs[id];if(e)e.n++;else d.logs[id]={id,u:now,d:l.date,x:l.text,n:1}}
+ A(o.sessions).forEach((x,i)=>add('sess',{id:'z'+h(x.d+'|'+x.m+'|'+i),d:x.d,m:x.m,s:''}));
+ A(o.marks).forEach(x=>add('marks',{id:'m'+h(stable(x)),...x}));
+ A(o.examResults).forEach(x=>add('tests',{id:'x'+h(stable(x)),...x,id2:x.id}));
+ A(o.notes).forEach((x,i)=>add('notes',{id:'n'+h((x.text||x)+i),text:x.text??String(x),x:ex(typeof x==='object'?x:{},['text','id'])}));
+ A(o.sticky).forEach((x,i)=>add('sticky',{id:'s'+h((x.text||x)+i),text:x.text??String(x),col:i%5,x:ex(typeof x==='object'?x:{},['text','id'])}));
+ A(o.letters).forEach(x=>add('letters',{id:'p'+h(stable(x)),...x}));
+ A(o.clinical).forEach(x=>add('diary',{id:'k'+h(stable(x)),...x}));
+ for(let k of['events','milestones','dumps','doubts','resources','resume','vault','annotations','importRejected'])A(o[k]).forEach(x=>add('misc',{id:'o'+h(k+stable(x)),kind:k,...(typeof x==='object'?x:{text:String(x)})}));
+ A(o.energy).forEach(x=>add('misc',{id:'oe'+x.date,kind:'energy',...x}));
+ put(d,'kv',{id:'profile',val:{name:'',exam:'',hours:4,newCards:20,theme:'auto',tulips:true,...(o.profile||{})}},now);
+ COLS.forEach(c=>mark(d,c));
+ return d}
+
+function seed(d,inv){let n=0;for(let[s,a]of Object.entries(inv))a.forEach((l,i)=>{let id=ids.lec(s,l.title),e=d.lec[id];if(e){if(!e._d&&!e.min){e.min=l.minutes;e.cat=e.cat||l.category;e.u=Date.now();n++}return}d.lec[id]={id,u:1,s,n:l.title,min:l.minutes,cat:l.category,st:[0,0,0,0,0,0].map(Boolean),rev:0,ri:0,pat:'',res:'',ix:1000+i};n++});if(n)mark(d,'lec');return n}
+
+const sm2=(c,i,now=Date.now())=>{let q=[1,3,4,5][i],ef=c.ef||2.5,n=c.reps||0,iv=c.iv||0,p=c.iv||1;
+ if(q<3){n=0;iv=0}else{n++;iv=n===1?1:n===2?6:Math.max(1,Math.round(iv*ef));if(i===1)iv=Math.max(1,Math.min(iv,Math.round(p*1.2)))}
+ ef=Math.max(1.3,ef+.1-(5-q)*(.08+(5-q)*.02));
+ return{...c,ef,reps:n,iv,due:now+(q<3?600000:iv*86400000),fr:c.fr||day(now)}};
+const dueCards=(d,now,today,f=()=>true)=>{let cs=live(d,'cards'),cap=Math.max(0,Number(kv(d,'profile',{}).newCards??20)),left=Math.max(0,cap-cs.filter(c=>c.fr===today).length);
+ return[...cs.filter(c=>f(c)&&c.due<=now&&(c.fr||c.reps)).sort((a,b)=>a.due-b.due),...cs.filter(c=>f(c)&&c.due<=now&&!c.fr&&!c.reps).slice(0,left)]};
+const REV=[1,3,7,14,30,60,90,180];
+const reviewed=(l,now=Date.now())=>{let ri=(l.ri||0)+1,st=l.st.slice();if(ri>=1)st[3]=true;if(ri>=3)st[4]=true;if(ri>=5)st[5]=true;return{...l,ri,st,rev:l.pat==='Once'?0:now+(l.pat==='Weekly'?7:REV[Math.min(ri,REV.length-1)])*864e5}};
+
+const K=(c,i)=>c+'\u0001'+i;
+const flat=d=>{let m=new Map();for(let c of COLS)for(let r of Object.values(d[c]||{}))m.set(K(c,r.id),[c,r]);return m};
+const hr=r=>h(stable(r));
+/* 3-way reconcile. base[k]={v:serverVersion,h:hashAtSync,u:updatedAtSync}. A record whose u still equals base.u is
+   unchanged (all mutations bump u), so only changed records are hashed: cost is O(records) cheap compares, not O(records) hashes. */
+function reconcile(d,base,rows,skip=new Set()){
+ const apply=[],conf=[],push=[],seen=new Set();
+ for(const r of rows){
+  if(!COLS.includes(r.c))continue;
+  const k=K(r.c,r.i),b=base[k],l=d[r.c]?.[r.i];
+  if(b&&r.v===b.v)continue;
+  seen.add(k);
+  const rh=hr(r.p),lh=l?hr(l):null,lc=b?lh!==b.h:!!l;
+  if(!lc){apply.push(r);base[k]={v:r.v,h:rh,u:r.p?.u}}
+  else if(lh===rh)base[k]={v:r.v,h:rh,u:r.p?.u};
+  else conf.push({k,c:r.c,i:r.i,remote:r.p,v:r.v});
+ }
+ const cs=new Set(conf.map(x=>x.k));
+ for(const c of COLS){
+  const col=d[c]||{};
+  for(const id in col){
+   const l=col[id],k=K(c,l.id);
+   if(seen.has(k)||cs.has(k)||skip.has(k))continue;
+   const b=base[k];
+   if(b){
+    if(b.u!==undefined&&l.u===b.u)continue;
+    if(hr(l)===b.h){if(b.u!==l.u)base[k]={...b,u:l.u};continue}
+   }
+   push.push({c,i:l.id,p:l,bv:b?b.v:0});
+  }
+ }
+ return{apply,conf,push}}
+const applyRow=(d,r)=>{if(COLS.includes(r.c)){d[r.c][r.i]=r.p;mark(d,r.c,r.i)}};
+
+const RULES={lec:r=>typeof r.s==='string'&&typeof r.n==='string'&&Array.isArray(r.st)&&r.st.length===6,cards:r=>typeof r.q==='string'&&typeof r.a==='string'&&typeof r.s==='string',qs:r=>typeof r.q==='string'&&Array.isArray(r.o)&&r.o.length===4&&Number.isInteger(r.a)&&r.a>=0&&r.a<4,tasks:r=>typeof r.name==='string',hist:r=>typeof r.q==='string'&&typeof r.ok==='boolean',imgs:r=>typeof r.id==='string'};
+const badRec=(c,r)=>!r||typeof r!=='object'||Array.isArray(r)||typeof r.id!=='string'||r.id.length>200||(r.u!==undefined&&typeof r.u!=='number')||(!r._d&&RULES[c]&&!RULES[c](r));
+const validBackup=o=>{if(!o||typeof o!=='object'||Array.isArray(o))return false;if(o.v===61)return COLS.every(c=>o[c]===undefined||(typeof o[c]==='object'&&o[c]!==null&&!Array.isArray(o[c])))&&COLS.reduce((n,c)=>n+Object.keys(o[c]||{}).length,0)<500000;return['cards','questions','tasks'].every(k=>Array.isArray(o[k]))&&(o.modules===undefined||typeof o.modules==='object')};
+function mergeBackup(d,bk){let n=0,bad=[];if(bk.v!==61)bk=migrate(bk,1);for(let c of COLS)for(let[k,r]of Object.entries(bk[c]||{})){if(badRec(c,r)){bad.push(c+':'+String(k).slice(0,24)+' invalid');continue}let e=d[c][r.id];
+ if(c==='lec'&&e&&!e._d&&!r._d){const before=stable(e);e.st=e.st.map((v,i)=>v||r.st[i]);e.ri=Math.max(e.ri||0,r.ri||0);e.rev=Math.max(e.rev||0,r.rev||0);e.rs=Math.max(e.rs||0,r.rs||0);e.min=e.min||r.min||0;if((r.u||0)>(e.u||0)){e.res=r.res||e.res;e.img=r.img||e.img;e.u=r.u}if(stable(e)!==before){e.u=Math.max(e.u||0,r.u||0,Date.now());mark(d,c,r.id)}n++;continue}
+ if(!e||(r.u||0)>(e.u||0)){d[c][r.id]=r;mark(d,c,r.id);n++}}return{n,bad}}
+function progress(d){let ls=live(d,'lec'),by={},T={min:0,done:0,n:0,w:0},ch={done:0,n:0};
+ for(let l of ls){let b=by[l.s]||=(by[l.s]={min:0,done:0,n:0,dn:0,cn:0,cd:0,w:0});if(l.min>0){b.min+=l.min;b.n++;{b.done+=l.st[0]?l.min:Math.min(l.rs||0,l.min);if(l.st[0])b.dn++}b.w+=l.st.filter(Boolean).length;T.min+=l.min;T.n++;T.done+=l.st[0]?l.min:Math.min(l.rs||0,l.min);if(l.st[3])T.rv=(T.rv||0)+1;T.w+=l.st.filter(Boolean).length}else{b.cn++;if(l.st[0])b.cd++;ch.n++;if(l.st[0])ch.done++}}
+ return{by,min:T.min,done:T.done,pct:T.min?Math.round(100*T.done/T.min):0,mastery:T.n?Math.round(100*T.w/(6*T.n)):0,chapters:ch,lectures:T.n,rev:T.rv||0,revPct:T.n?Math.round(100*(T.rv||0)/T.n):0}}
+
+/* Lecture planner. Optional hooks (used by GM.planAll): o.day(ctx) returns minutes reserved that day for non-lecture work;
+   phase blocks may carry mode 'lectures'|'mixed'|'revision'|'qbank'|'mocks' (only the first two allow new lectures). */
+function planner(d,o){
+ const open=new Set(live(d,'tasks').filter(t=>!t.done&&t.lid).map(t=>t.lid));
+ const q=o.subjects.map(s=>live(d,'lec').filter(l=>l.s===s&&l.min>0&&!l.st[0]&&!open.has(l.id)).sort((a,b)=>a.ix-b.ix));
+ const B=o.blocks||[],tasks=[],missed=[],catchup=o.catchup||[],mins=l=>Math.ceil(Math.max(0,l.min-(l.rs||0))/o.speed+o.extra);
+ let date=o.start,guard=0;
+ while((o.untilEnd||q.some(x=>x.length))&&date<=o.end&&guard++<1500){
+  const wd=new Date(date+'T12:00:00').getDay(),inB=B.filter(b=>b.from<=date&&date<=b.to),bl=inB.filter(b=>b.t!=='phase'),ph=inB.find(b=>b.t==='phase'),mode=ph?.mode||'lectures';
+  const leave=bl.some(b=>b.t==='leave'),rest=o.rest.includes(wd),cu=catchup.includes(wd);
+  let cap=o.cap-bl.filter(b=>b.t==='posting').reduce((s,b)=>s+(+b.h||0)*60,0);
+  if(o.day&&!rest&&!leave&&cap>=30)cap-=Math.min(cap,o.day({date,wd,cap,mode,catchup:cu,phase:ph})||0);
+  if(!rest&&!cu&&!leave&&cap>=30&&(mode==='lectures'||mode==='mixed')){
+   let used=0;const full=q.map(()=>false);
+   for(let p=0;full.some(f=>!f)&&q.some(x=>x.length);p=(p+1)%q.length){
+    if(full[p]||!q[p].length){full[p]=true;continue}
+    const l=q[p][0],c=mins(l);
+    if(c>cap&&used===0){missed.push(l.n);q[p].shift();continue}
+    if(used+c>cap){full[p]=true;continue}
+    used+=c;q[p].shift();tasks.push({name:l.s+' · '+l.n,date,done:false,lid:l.id,ls:l.s,pm:c});
+   }
+  }
+  date=shift(date,1);
+ }
+ q.forEach(x=>x.forEach(l=>missed.push(l.n)));return{tasks,missed}}
+
+function audit(d,today){let a=shift(today,-6),T=live(d,'tasks').filter(t=>(t.od||t.date)>=a&&(t.od||t.date)<=today),min={},acc={};
+ live(d,'sess').filter(x=>x.d>=a).forEach(x=>min[x.s||'Untagged']=(min[x.s||'Untagged']||0)+x.m);
+ live(d,'hist').filter(x=>x.d>=a).forEach(x=>{let b=acc[x.s]||={r:0,n:0};b.n+=x.sum?x.n:1;b.r+=x.sum?x.r:(x.ok?1:0)});
+ let en=live(d,'misc').filter(x=>x.kind==='energy'&&x.date>=a);
+ return{planned:T.length,done:T.filter(t=>t.done).length,late:T.filter(t=>t.done&&t.cd>(t.od||t.date)).length,moved:T.filter(t=>t.od&&t.od!==t.date).length,min,acc,sleep:en.length?en.reduce((n,x)=>n+x.sleep,0)/en.length:null,energy:en.length?en.reduce((n,x)=>n+x.energy,0)/en.length:null}}
+
+const journal=d=>[...live(d,'tests').map(t=>({date:t.date,name:'In-app grand test',pct:Math.round(100*t.score/t.max),ext:0})),...live(d,'marks').map(m=>({date:m.date,name:m.name,pct:Math.round(100*m.score/m.max),ext:1}))].sort((a,b)=>a.date.localeCompare(b.date));
+const tsv=x=>x.ts||Date.parse(x.d)||0;
+/* last attempt per question (detail records only; compaction always keeps each question's latest attempt) */
+const qlast=d=>memo(d,'qlast',['hist'],()=>{const m=new Map();for(const x of live(d,'hist')){if(x.sum||!x.q)continue;const t=tsv(x),e=m.get(x.q);if(!e||t>=e.ts)m.set(x.q,{ok:x.ok,ts:t,why:x.why||'',cf:x.cf,sel:x.sel})}return m});
+const daily5=(d,td)=>{const last=qlast(d),tier=q=>{const e=last.get(q.id);return e?(e.ok===false?0:2):1};
+ return live(d,'qs').slice().sort((a,b)=>tier(a)-tier(b)||(h(td+a.id)<h(td+b.id)?-1:1)).slice(0,5).map(q=>q.id)};
+const heat=d=>memo(d,'heat',['hist','logs','sess'],()=>{const c={};live(d,'hist').forEach(x=>c[x.d]=(c[x.d]||0)+(x.sum?x.n:1));live(d,'logs').forEach(x=>c[x.d]=(c[x.d]||0)+Math.min(x.n,50));live(d,'sess').forEach(x=>c[x.d]=(c[x.d]||0)+Math.ceil(x.m/5));return c});
+const level=n=>n<1?0:n<6?1:n<20?2:n<50?3:4;
+return{COLS,REV,stable,h,norm,uid,ids,empty,put,rm,live,kv,setKv,day,shift,migrate,seed,sm2,dueCards,reviewed,reconcile,applyRow,hr,K,validBackup,mergeBackup,progress,planner,audit,heat,level,journal,daily5,badRec,mark,onChange,ver,memo,idx,qlast,tsv}})();
+if(typeof module!=='undefined')module.exports=GM;
+
+</script>
+<script>
+(globalThis.__B=globalThis.__B||[]).push('a57e0584');
+/* Scheduling: flashcards (learning steps, local-day boundaries, ease recovery, leeches), revision queue, shuffling, mock allocation. */
+(function(G){
+const isVer=q=>!!q.ver||/verified by me/i.test(q.src||'');
+const DAY=864e5,LEARN=[1,10],RELEARN=[10],LEECH=8;
+const sod=t=>{const x=new Date(t);x.setHours(0,0,0,0);return x.getTime()};                 // local midnight
+const addDays=(t,n)=>{const x=new Date(sod(t));x.setDate(x.getDate()+n);return x.getTime()}; // DST-safe
+const steps=(v,def)=>v===undefined||v===null?def:String(v).split(/[\s,]+/).map(Number).filter(x=>x>0);
+const cfgOf=d=>{const p=G.kv(d,'profile',{});return{learn:steps(p.steps,LEARN),relearn:steps(p.relearn,RELEARN),leech:+p.leech||LEECH}};
+const fmt=ms=>ms<6e4?'<1m':ms<36e5?Math.round(ms/6e4)+'m':ms<DAY?Math.round(ms/36e5)+'h':Math.round(ms/DAY)+'d';
+
+/* rating i: 0 Again, 1 Hard, 2 Good, 3 Easy. Learning cards move through minute steps; reviews are scheduled
+   for the start of a local day, so a card rated at 11 pm is available the next morning. */
+function rate(c,i,now=Date.now(),cf={learn:LEARN,relearn:RELEARN,leech:LEECH}){
+ const n={...c};n.fr=c.fr||G.day(now);
+ let ef=c.ef||2.5,iv=c.iv||0,reps=c.reps||0,lp=c.lp||0,due;
+ const inLearn=c.ls!=null,isNew=!inLearn&&reps===0;
+ if(inLearn||isNew){
+  const relearn=!!c.rl,st=relearn?cf.relearn:cf.learn;let idx=inLearn?c.ls:0;
+  if(i===0)idx=0;else if(i===2)idx++;
+  let grad=i===3||(st.length&&idx>=st.length)||(!st.length&&i>0);
+  if(!st.length&&i===0){n.ls=0;n.rl=c.rl||0;due=now+6e4}            // no steps configured: retry in a minute
+  else if(grad){
+   delete n.ls;n.rl=0;
+   if(relearn){iv=Math.max(1,iv);if(i===3)iv=Math.max(iv+1,Math.round(iv*1.3))}else{reps=1;iv=i===3?4:1}
+   due=addDays(now,iv);
+  }else{n.ls=idx;n.rl=c.rl||0;due=now+(i===1?Math.max(1,Math.round(st[idx]*1.5)):st[idx])*6e4}
+ }else{
+  if(i===0){
+   lp++;ef=Math.max(1.3,ef-.2);iv=Math.max(1,Math.round(iv*.4));
+   if(cf.relearn.length){n.ls=0;n.rl=1;due=now+cf.relearn[0]*6e4}else due=addDays(now,iv);
+   if(lp>=cf.leech){n.leech=1;n.susp=1}
+  }else{
+   if(i===1){ef=Math.max(1.3,ef-.15);iv=Math.max(iv+1,Math.round(iv*1.2))}
+   else if(i===2){iv=Math.max(iv+1,Math.round(iv*ef));if(ef<2.5)ef=Math.min(2.5,ef+.05)}      // ease recovery
+   else{iv=Math.max(iv+2,Math.round(iv*ef*1.3));ef=Math.min(3.5,ef+.15)}
+   reps++;due=addDays(now,iv);
+  }
+ }
+ return{...n,ef:Math.round(ef*100)/100,iv,reps,lp,due}}
+const preview=(c,now,cf)=>[0,1,2,3].map(i=>fmt(rate(c,i,now,cf).due-now));
+
+function dueCards(d,now,today,f=()=>true){
+ const cs=G.live(d,'cards'),cap=Math.max(0,Number(G.kv(d,'profile',{}).newCards??20)),left=Math.max(0,cap-cs.filter(c=>c.fr===today).length);
+ const ok=c=>!c.susp&&f(c),learning=c=>c.ls!=null?0:1;
+ return[...cs.filter(c=>ok(c)&&c.due<=now&&(c.fr||c.reps)).sort((a,b)=>learning(a)-learning(b)||a.due-b.due),
+        ...cs.filter(c=>ok(c)&&c.due<=now&&!c.fr&&!c.reps).slice(0,left)]}
+
+/* ---- revision queue: watched lecture -> 1, 3, 7, 14, 30 (then 60, 90, 180) days ---- */
+const onWatched=(l,now=Date.now())=>{if(!l.rev)l.rev=addDays(now,1);return l};
+function revDue(d,now=Date.now(),sub='All'){
+ const tmr=addDays(now,1);
+ return G.live(d,'lec').filter(l=>l.st[0]&&l.rev&&l.rev<tmr&&(sub==='All'||l.s===sub))
+  .map(l=>({l,od:Math.max(0,Math.round((sod(now)-sod(l.rev))/DAY)),n:(l.ri||0)+1}))
+  .sort((a,b)=>b.od-a.od||a.l.rev-b.l.rev||a.l.ix-b.l.ix)}
+function completeRevision(l,now=Date.now(),how='ok'){
+ const n={...l,st:l.st.slice()},ri=l.ri||0;n.rh=[...(l.rh||[]),[G.day(now),how[0]]].slice(-30);
+ if(how==='defer'){n.rev=addDays(now,1);return n}
+ if(how==='weak'){n.ri=Math.max(0,ri-1);n.rev=addDays(now,1);return n}
+ n.ri=ri+1;if(n.ri>=1)n.st[3]=true;if(n.ri>=3)n.st[4]=true;if(n.ri>=5)n.st[5]=true;
+ n.rev=n.pat==='Once'?0:addDays(now,n.pat==='Weekly'?7:G.REV[Math.min(n.ri,G.REV.length-1)]);
+ return n}
+const revUpcoming=(d,now=Date.now(),days=7)=>{const a=addDays(now,1),b=addDays(now,days+1);return G.live(d,'lec').filter(l=>l.st[0]&&l.rev>=a&&l.rev<b).length};
+
+/* ---- Fisher–Yates ---- */
+function shuffle(a,rng=Math.random){a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(rng()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a}
+
+/* Largest-remainder allocation of n questions across subjects by weight, capped by availability. Zero-weight subjects get none. */
+function allocate(n,weights,avail){
+ const subs=Object.keys(avail).filter(s=>avail[s]>0),res={};subs.forEach(s=>res[s]=0);
+ n=Math.min(n,subs.reduce((x,s)=>x+avail[s],0));let act=subs.slice();
+ const sum=()=>subs.reduce((x,s)=>x+res[s],0);
+ while(sum()<n&&act.length){
+  const rem=n-sum(),w=s=>Math.max(0,+weights[s]||0);let W=act.reduce((x,s)=>x+w(s),0);if(W<=0)return res;
+  const q=act.map(s=>{const x=rem*w(s)/W,f=Math.floor(x+1e-9);return{s,f,fr:x-f,k:Math.min(f,avail[s]-res[s])}});
+  q.forEach(o=>res[o.s]+=o.k);let left=n-sum();
+  for(const o of q.slice().sort((a,b)=>b.fr-a.fr||a.s.localeCompare(b.s))){if(left<=0)break;if(res[o.s]<avail[o.s]){res[o.s]++;left--}}
+  act=act.filter(s=>res[s]<avail[s]);
+ }
+ return res}
+
+function pickMock(d,{n=200,weights={},verifiedOnly=false,unseenFirst=true,rng=Math.random}={}){
+ const last=G.qlast(d),by={};
+ for(const q of G.live(d,'qs'))if(!verifiedOnly||G.isVer(q))(by[q.s]||=[]).push(q);
+ const avail={};for(const s in by)avail[s]=by[s].length;
+ const alloc=allocate(n,weights,avail),ids=[];
+ for(const s in alloc){
+  const un=shuffle(by[s].filter(q=>!last.has(q.id)),rng),sn=shuffle(by[s].filter(q=>last.has(q.id)),rng).sort((a,b)=>last.get(a.id).ts-last.get(b.id).ts);
+  ids.push(...(unseenFirst?[...un,...sn]:shuffle(by[s],rng)).slice(0,alloc[s]).map(q=>q.id));
+ }
+ return{ids:shuffle(ids,rng),alloc,avail}}
+const mockWeights=(d,mode,subs)=>{const w={};if(mode==='custom'){const k=G.kv(d,'mockw',{});for(const s of subs)w[s]=+k[s]||0}
+ else if(mode==='bank'){for(const s of subs)w[s]=G.live(d,'qs').filter(q=>q.s===s).length}else for(const s of subs)w[s]=1;return w};
+
+Object.assign(G,{isVer,DAY,sod,addDays,cfgOf,rate,preview,dueCards,onWatched,revDue,completeRevision,revUpcoming,shuffle,allocate,pickMock,mockWeights,fmtIn:fmt});
+if(typeof module!=='undefined')module.exports=G;
+})(typeof module!=='undefined'?require('./core.js'):GM);
+
+</script>
+<script>
+(globalThis.__B=globalThis.__B||[]).push('a57e0584');
+/* Analytics over question attempts (detail records + compact daily summaries), practice selection, history compaction. */
+(function(G){
+const live=G.live;
+const blank=()=>({n:0,r:0});
+const add=(o,k,n,r)=>{const b=o[k]||(o[k]=blank());b.n+=n;b.r+=r};
+
+/* One pass over attempts. Detail record: {q,ok,s,t,d,ts,sel,ms,cf}. Summary record (sum:1): counts for one day+subject+topic. */
+function aggregate(d,from=''){
+ return G.memo(d,'agg:'+from,['hist'],()=>{
+  const A={n:0,r:0,subj:{},topic:{},day:{},conf:{},time:{},swn:0};
+  for(const x of live(d,'hist')){
+   if(from&&x.d<from)continue;
+   const n=x.sum?x.n:1,r=x.sum?x.r:(x.ok?1:0);
+   A.n+=n;A.r+=r;add(A.subj,x.s||'?',n,r);
+   const tk=(x.s||'?')+'\u0001'+(x.t||'General'),tb=A.topic[tk]||(A.topic[tk]={s:x.s||'?',t:x.t||'General',n:0,r:0});tb.n+=n;tb.r+=r;
+   add(A.day,x.d||'',n,r);
+   if(x.sum){for(const c in x.cn||{}){add(A.conf,c,x.cn[c][0],x.cn[c][1])}if(x.mn){const b=A.time[x.s]||(A.time[x.s]={n:0,ms:0});b.n+=x.mn;b.ms+=x.ms||0}A.swn+=x.sw||0}
+   else{if(x.cf)add(A.conf,String(x.cf),1,x.ok?1:0);if(x.ms>0){const b=A.time[x.s]||(A.time[x.s]={n:0,ms:0});b.n++;b.ms+=x.ms}if(x.cf===3&&!x.ok)A.swn++}
+  }
+  return A})}
+
+const topicRows=(d,{minN=3,from='',sub='All'}={})=>Object.values(aggregate(d,from).topic).filter(t=>t.n>=minN&&(sub==='All'||t.s===sub)).map(t=>({...t,acc:t.r/t.n})).sort((a,b)=>a.acc-b.acc||b.n-a.n);
+
+const weekStart=ds=>{const dow=(new Date(ds+'T12:00:00').getDay()+6)%7;return G.shift(ds,-dow)};
+function weekly(d,weeks=12,today=G.day()){
+ const first=G.shift(weekStart(today),-7*(weeks-1)),W={};
+ for(const[ds,v]of Object.entries(aggregate(d).day)){if(!ds||ds<first)continue;const k=weekStart(ds),b=W[k]||(W[k]=blank());b.n+=v.n;b.r+=v.r}
+ const out=[];for(let i=0;i<weeks;i++){const k=G.shift(first,7*i),b=W[k]||blank();out.push({wk:k,n:b.n,r:b.r,acc:b.n?b.r/b.n:null})}
+ return out}
+
+const sureWrongSet=d=>G.memo(d,'sw',['hist'],()=>new Set(live(d,'hist').filter(x=>!x.sum&&x.cf===3&&!x.ok).map(x=>x.q)));
+function sureWrong(d,limit=30){
+ const seen=new Set(),out=[];
+ for(const x of live(d,'hist').filter(x=>!x.sum&&x.cf===3&&!x.ok).slice().sort((a,b)=>G.tsv(b)-G.tsv(a))){if(seen.has(x.q))continue;seen.add(x.q);out.push(x);if(out.length>=limit)break}
+ return out}
+const calibration=d=>{const c=aggregate(d).conf;return[1,2,3].map(k=>({k,n:c[k]?.n||0,acc:c[k]?.n?c[k].r/c[k].n:null}))};
+const overall=d=>{const A=aggregate(d);return{n:A.n,r:A.r,acc:A.n?A.r/A.n:null}};
+
+function pickPractice(d,{mode='practice',sub='All',topic='',n=10,verifiedOnly=false,rng=Math.random}={}){
+ const last=G.qlast(d),l=live(d,'qs').filter(q=>(sub==='All'||q.s===sub)&&(!topic||q.t===topic)&&(!verifiedOnly||G.isVer(q))),seen=q=>last.has(q.id);
+ let pool;
+ if(mode==='retry')pool=G.shuffle(l.filter(q=>last.get(q.id)?.ok===false),rng);
+ else if(mode==='bm')pool=G.shuffle(l.filter(q=>q.bm),rng);
+ else if(mode==='unseen')pool=G.shuffle(l.filter(q=>!seen(q)),rng);
+ else if(mode==='sw'){const sw=sureWrongSet(d);pool=G.shuffle(l.filter(q=>sw.has(q.id)),rng)}
+ else if(mode==='weak'){const w=new Set(topicRows(d,{minN:3,sub}).slice(0,8).map(t=>t.s+'\u0001'+t.t));pool=G.shuffle(l.filter(q=>w.has(q.s+'\u0001'+q.t)),rng)}
+ else pool=[...G.shuffle(l.filter(q=>!seen(q)),rng),...G.shuffle(l.filter(seen),rng).sort((a,b)=>last.get(a.id).ts-last.get(b.id).ts)];   // unseen first, then least recently seen
+ return pool.slice(0,n).map(q=>q.id)}
+
+/* Fold attempts older than keepDays into one summary per day+subject+topic. Each question's latest attempt is always kept,
+   so "last result" (mistakes, unseen, daily five) and every aggregate above remain exact. */
+function compactHist(d,today,keepDays=120){
+ const cut=G.shift(today,-keepDays),last=G.qlast(d),groups=new Map(),old=[];
+ for(const x of live(d,'hist')){
+  if(x.sum||!x.d||x.d>=cut)continue;
+  const L=last.get(x.q);if(L&&L.ts===G.tsv(x))continue;
+  old.push(x);const k=x.d+'|'+(x.s||'')+'|'+(x.t||''),g=groups.get(k)||groups.set(k,{d:x.d,s:x.s||'',t:x.t||'',n:0,r:0,sw:0,cn:{},ms:0,mn:0}).get(k);
+  g.n++;if(x.ok)g.r++;if(x.cf){const c=g.cn[x.cf]||(g.cn[x.cf]=[0,0]);c[0]++;if(x.ok)c[1]++;if(x.cf===3&&!x.ok)g.sw++}
+  if(x.ms>0){g.ms+=x.ms;g.mn++}
+ }
+ for(const[k,g]of groups){
+  const id='hs'+G.h(k),e=d.hist[id];
+  if(e&&!e._d&&e.sum){e.n+=g.n;e.r+=g.r;e.sw=(e.sw||0)+g.sw;e.ms=(e.ms||0)+g.ms;e.mn=(e.mn||0)+g.mn;for(const c in g.cn){const t=e.cn[c]||(e.cn[c]=[0,0]);t[0]+=g.cn[c][0];t[1]+=g.cn[c][1]}G.put(d,'hist',e)}
+  else G.put(d,'hist',{id,q:'',ok:true,sum:1,...g});
+ }
+ for(const x of old)G.rm(d,'hist',x.id);
+ return{removed:old.length,summaries:groups.size}}
+const detailCount=d=>live(d,'hist').reduce((n,x)=>n+(x.sum?0:1),0);
+
+Object.assign(G,{aggregate,topicRows,weekly,weekStart,sureWrongSet,sureWrong,calibration,overall,pickPractice,compactHist,detailCount});
+if(typeof module!=='undefined')module.exports=G;
+})(typeof module!=='undefined'?(require('./core.js'),require('./sched.js')):GM);
+
+</script>
+<script>
+(globalThis.__B=globalThis.__B||[]).push('a57e0584');
+/* Whole-preparation planner: lectures (core planner) + revision queue + QBank + mocks, with preparation phases. */
+(function(G){
+const RANK={mock:0,rev:1,rvs:2,qb:3,lec:4};
+/* o: subjects, cap, speed, extra, start, end, rest[], catchup[], blocks[] (+ phase blocks with mode)
+      revMin (minutes/day for the revision queue), qbQ (questions/day), mockDays[] (weekdays), mockQ (mock size) */
+function planAll(d,o){
+ const subj=o.subjects.length?o.subjects:['General'],extra=[],cfg={revMin:o.revMin??30,qbQ:o.qbQ??20,mockDays:o.mockDays||[],mockQ:o.mockQ||200};
+ let rot=0;const nextSub=()=>subj[rot++%subj.length];
+ const add=(date,name,pm,k,ls='')=>extra.push({name,date,done:false,cd:'',od:'',ls,lid:'',pm,k});
+ const dayIdx=date=>Math.round((Date.parse(date)-Date.parse(o.start))/864e5);
+ const day=({date,wd,cap,mode})=>{
+  let used=0;const take=m=>{m=Math.min(Math.round(m),cap-used);if(m<10)return 0;used+=m;return m};
+  const revQ=m=>{const t=take(m??cfg.revMin);if(t)add(date,'Revision queue · Revise Now',t,'rev')};
+  const qb=(m)=>{const t=Math.min(m,cap-used),n=Math.min(cfg.qbQ*(mode==='qbank'?3:1),Math.floor(t/1.5));if(n>=5){const s=nextSub();take(n*1.5);add(date,`QBank · ${s} · ${n} questions`,Math.round(n*1.5),'qb',s)}};
+  const mock=()=>{const n=Math.min(cfg.mockQ,Math.floor((cap-45)/1.05));if(n<20)return false;const t=take(n*1.05);add(date,`Mock test · ${n} questions (+4/−1)`,t,'mock');const a=take(60);if(a)add(date,'Review mock mistakes',a,'mock');return true};
+  const mockToday=mode==='mocks'?(cfg.mockDays.length?cfg.mockDays.includes(wd):dayIdx(date)%2===0):cfg.mockDays.includes(wd);
+  if(mockToday&&mock())return used;
+  if(mode==='revision'){revQ(Math.max(cfg.revMin,45));qb(cap*.25);while(cap-used>=45){const s=nextSub(),t=take(60);if(!t)break;add(date,`Revise · ${s}`,t,'rvs',s)}return cap}
+  if(mode==='qbank'){revQ(Math.min(cfg.revMin,30));qb(cap-used);return cap}
+  if(mode==='mocks'){revQ();return cap}                                   // non-mock day of a mock phase: revise, no new lectures
+  revQ();if(cfg.qbQ>0)qb(cfg.qbQ*1.5);return used};
+ const res=G.planner(d,{...o,untilEnd:true,day});
+ const tasks=[...res.tasks.map(t=>({...t,k:'lec'})),...extra].map((t,i)=>({t,i})).sort((a,b)=>a.t.date.localeCompare(b.t.date)||RANK[a.t.k]-RANK[b.t.k]||a.i-b.i).map(x=>x.t);
+ const counts={};tasks.forEach(t=>counts[t.k]=(counts[t.k]||0)+1);
+ return{tasks,missed:res.missed,counts}}
+Object.assign(G,{planAll});
+if(typeof module!=='undefined')module.exports=G;
+})(typeof module!=='undefined'?(require('./core.js'),require('./sched.js')):GM);
+
+</script>
+<script>
+(globalThis.__B=globalThis.__B||[]).push('a57e0584');
+/* Import: CSV / TSV / Anki plain-text export / Anki .apkg (legacy collection.anki2 / anki21 SQLite) -> items for classifyItem(). Pure functions, no DOM. */
+(function(G){
+const N=s=>String(s??'').toLowerCase().replace(/[^a-z0-9]/g,'');
+
+/* ---------- delimited text ---------- */
+function parseDelimited(text,delim){
+ text=String(text).replace(/^﻿/,'');
+ if(!delim){const first=text.split(/\r?\n/).find(l=>l&&!l.startsWith('#'))||'';
+  delim=[',','\t',';','|'].map(c=>[c,first.split(c).length-1]).sort((a,b)=>b[1]-a[1])[0];delim=delim[1]?delim[0]:','}
+ const rows=[];let row=[],f='',q=false;
+ for(let i=0;i<text.length;i++){const c=text[i];
+  if(q){if(c==='"'){if(text[i+1]==='"'){f+='"';i++}else q=false}else f+=c}
+  else if(c==='"'&&f==='')q=true;
+  else if(c===delim){row.push(f);f=''}
+  else if(c==='\n'||c==='\r'){if(c==='\r'&&text[i+1]==='\n')i++;row.push(f);f='';if(row.some(x=>x.trim()!==''))rows.push(row);row=[]}
+  else f+=c}
+ row.push(f);if(row.some(x=>x.trim()!==''))rows.push(row);return rows}
+
+const KEYS={s:['subject','sub','s','subj'],t:['topic','chapter','t','chap','deck'],q:['question','q','front','stem','prompt'],a:['answer','a','back','ans','correct','correctoption','key','answerkey'],
+ e:['explanation','e','extra','rationale','notes'],src:['source','src','sourcetype'],ref:['reference','ref','sourceref','page','citation'],ver:['verified','ver'],
+ o:[['optiona','opta','option1','opt1','a1'],['optionb','optb','option2','opt2','b1'],['optionc','optc','option3','opt3','c1'],['optiond','optd','option4','opt4','d1']]};
+function rowsToItems(rows,o={}){
+ let hdr=null,start=0;const norm0=rows[0]?.map(N)||[];
+ const known=new Set([...Object.entries(KEYS).filter(([k])=>k!=='o').flatMap(([,v])=>v),...KEYS.o.flat()]);
+ if(norm0.filter(x=>known.has(x)).length>=2){hdr=norm0;start=1}
+ const col=k=>hdr?hdr.findIndex(h=>KEYS[k].includes(h)):-1,oc=KEYS.o.map(al=>hdr?hdr.findIndex(h=>al.includes(h)):-1);
+ const isMcq=oc.every(i=>i>=0),ci={};for(const k of['s','t','q','e','src','ref','ver'])ci[k]=col(k);
+ // 'answer' may be the card answer or the MCQ key: pick the first matching header column
+ ci.a=hdr?hdr.findIndex(h=>KEYS.a.includes(h)):1;if(!hdr){ci.q=0;ci.a=1}
+ const items=[],errs=[];
+ for(let r=start;r<rows.length;r++){const R=rows[r],g=i=>i>=0&&i<R.length?R[i].trim():'';
+  const sh=x=>o.html?stripHtml(x):x,it={q:sh(g(ci.q)),s:g(ci.s),t:g(ci.t),e:sh(g(ci.e)),src:g(ci.src),ref:g(ci.ref),ver:/^(1|y|yes|true|verified)$/i.test(g(ci.ver))};
+  if(isMcq){it.o=oc.map(i=>sh(g(i)));const k=g(ci.a);let idx=/^[A-Da-d]$/.test(k)?'ABCD'.indexOf(k.toUpperCase()):/^[1-4]$/.test(k)?+k-1:it.o.findIndex(x=>x&&x===k);it.a=idx}
+  else it.a=sh(g(ci.a));
+  if(!it.q&&!(isMcq?it.o.some(Boolean):it.a)){continue}
+  items.push(it)}
+ return{items,errs,mcq:isMcq,header:!!hdr}}
+function textToItems(text,o={}){
+ let delim,tagsCol=-1;const dir={};
+ text.split(/\r?\n/).filter(l=>l.startsWith('#')).forEach(l=>{const m=l.match(/^#([\w ]+):(.*)$/);if(m)dir[m[1].trim()]=m[2].trim()});
+ if(dir.separator)delim={tab:'\t',comma:',',semicolon:';',space:' ',pipe:'|'}[dir.separator]||dir.separator;
+ if(dir['tags column'])tagsCol=+dir['tags column']-1;
+ const body=text.split(/\r?\n/).filter(l=>!l.startsWith('#')).join('\n');
+ const res=rowsToItems(parseDelimited(body,delim),{...o,html:dir.html==='true'});
+ if(tagsCol>=0&&!res.header){const rows=parseDelimited(body,delim);res.items.forEach((it,i)=>{it.tags=rows[i]?.[tagsCol]||''})}
+ return res}
+
+/* ---------- html / cloze helpers ---------- */
+const ENT={'&nbsp;':' ','&lt;':'<','&gt;':'>','&quot;':'"','&#39;':"'",'&amp;':'&'};
+const stripHtml=h=>String(h??'').replace(/<br\s*\/?>/gi,'\n').replace(/<\/(div|p|li|tr)>/gi,'\n').replace(/<[^>]*>/g,'').replace(/&(nbsp|lt|gt|quot|#39|amp);/g,m=>ENT[m]).replace(/[ \t]+\n/g,'\n').replace(/\n{3,}/g,'\n\n').trim();
+const clozeQ=t=>t.replace(/\{\{c\d+::(.*?)(?:::(.*?))?\}\}/gs,(m,a,hint)=>'[' + (hint?hint:'…') + ']'),clozeA=t=>t.replace(/\{\{c\d+::(.*?)(?:::.*?)?\}\}/gs,'$1');
+
+/* ---------- zip (stored + deflate) ---------- */
+async function inflateRaw(u8){
+ if(typeof DecompressionStream==='undefined')throw Error('This browser cannot unzip files (needs iOS 16.4+/modern Chrome). Export your deck as Notes in Plain Text instead.');
+ const ds=new DecompressionStream('deflate-raw'),w=ds.writable.getWriter();w.write(u8);w.close();
+ return new Uint8Array(await new Response(ds.readable).arrayBuffer())}
+function zipEntries(u8){
+ const dv=new DataView(u8.buffer,u8.byteOffset,u8.byteLength);let e=-1;
+ for(let i=u8.length-22;i>=Math.max(0,u8.length-65557);i--)if(dv.getUint32(i,true)===0x06054b50){e=i;break}
+ if(e<0)throw Error('Not a zip file');
+ const n=dv.getUint16(e+10,true);let p=dv.getUint32(e+16,true);const out=new Map();
+ for(let i=0;i<n;i++){if(dv.getUint32(p,true)!==0x02014b50)throw Error('Corrupt zip');
+  const method=dv.getUint16(p+10,true),cs=dv.getUint32(p+20,true),nl=dv.getUint16(p+28,true),xl=dv.getUint16(p+30,true),cl=dv.getUint16(p+32,true),lo=dv.getUint32(p+42,true),name=new TextDecoder().decode(u8.subarray(p+46,p+46+nl));
+  out.set(name,async()=>{const lnl=dv.getUint16(lo+26,true),lxl=dv.getUint16(lo+28,true),s=lo+30+lnl+lxl,raw=u8.subarray(s,s+cs);return method===0?raw:method===8?inflateRaw(raw):Promise.reject(Error('Unsupported zip method '+method))});
+  p+=46+nl+xl+cl}
+ return out}
+
+/* ---------- minimal read-only SQLite table reader (enough for Anki collections) ---------- */
+function sqliteTables(u8){
+ const dv=new DataView(u8.buffer,u8.byteOffset,u8.byteLength);
+ if(new TextDecoder().decode(u8.subarray(0,15))!=='SQLite format 3')throw Error('Not an SQLite database');
+ let ps=dv.getUint16(16);if(ps===1)ps=65536;const U=ps-u8[20],td=new TextDecoder();
+ const varint=o=>{let v=0;for(let i=0;i<8;i++){const b=u8[o+i];v=v*128+(b&127);if(!(b&128))return[v,i+1]}return[v*256+u8[o+8],9]};
+ const payload=(o,P)=>{const X=U-35;if(P<=X)return u8.subarray(o,o+P);const M=((U-12)*32/255|0)-23,K=M+((P-M)%(U-4)),loc=K<=X?K:M,out=new Uint8Array(P);out.set(u8.subarray(o,o+loc));let got=loc,nx=dv.getUint32(o+loc);
+  while(got<P&&nx){const pb=(nx-1)*ps,t=Math.min(U-4,P-got);out.set(u8.subarray(pb+4,pb+4+t),got);got+=t;nx=dv.getUint32(pb)}return out};
+ const decode=rec=>{const rd=new DataView(rec.buffer,rec.byteOffset,rec.byteLength),[hs,hl]=varint2(rec,0),types=[];let p=hl;while(p<hs){const[t,l]=varint2(rec,p);types.push(t);p+=l}
+  const row=[];let o=hs;for(const t of types){
+   if(t===0)row.push(null);else if(t>=1&&t<=6){const L=[0,1,2,3,4,6,8][t];let v=0n;for(let i=0;i<L;i++)v=(v<<8n)|BigInt(rec[o+i]);if(rec[o]&128)v-=1n<<BigInt(8*L);row.push(Number(v));o+=L}
+   else if(t===7){row.push(rd.getFloat64(o));o+=8}else if(t===8)row.push(0);else if(t===9)row.push(1)
+   else{const L=t%2?(t-13)/2:(t-12)/2;row.push(t%2?td.decode(rec.subarray(o,o+L)):rec.slice(o,o+L));o+=L}}
+  return row};
+ const varint2=(b,o)=>{let v=0;for(let i=0;i<8;i++){const x=b[o+i];v=v*128+(x&127);if(!(x&128))return[v,i+1]}return[v*256+b[o+8],9]};
+ const walk=(pg,cb)=>{const base=(pg-1)*ps,hb=base+(pg===1?100:0),t=u8[hb],n=dv.getUint16(hb+3);
+  if(t===0x05){for(let i=0;i<n;i++)walk(dv.getUint32(base+dv.getUint16(hb+12+2*i)),cb);walk(dv.getUint32(hb+8),cb)}
+  else if(t===0x0d){for(let i=0;i<n;i++){const c=base+dv.getUint16(hb+8+2*i),[P,l1]=varint(c),[rid,l2]=varint(c+l1);cb(rid,decode(payload(c+l1+l2,P)))}}
+  else throw Error('Unsupported SQLite page type '+t)};
+ const rows=name=>{const master=[];walk(1,(id,r)=>master.push(r));const m=master.find(r=>r[0]==='table'&&r[1]===name);if(!m)return[];const out=[];walk(m[3],(id,r)=>{if(r[0]===null)r[0]=id;out.push(r)});return out};
+ return{rows}}
+
+async function ankiParse(buf,o={}){
+ const z=zipEntries(buf instanceof Uint8Array?buf:new Uint8Array(buf)),name=z.has('collection.anki21')?'collection.anki21':z.has('collection.anki2')?'collection.anki2':null;
+ if(!name)throw Error(z.has('collection.anki21b')?'This deck uses the newest Anki format. In Anki: File ▸ Export ▸ tick “Support older Anki versions”, or export as “Notes in Plain Text”.':'No Anki collection found in this file.');
+ const T=sqliteTables(await z.get(name)()),col=T.rows('col')[0];if(!col)throw Error('Empty Anki collection');
+ const models=JSON.parse(col[9]||'{}'),decks=JSON.parse(col[10]||'{}'),notes=T.rows('notes'),deckOf={};
+ for(const c of T.rows('cards'))if(!(c[1]in deckOf))deckOf[c[1]]=c[2];
+ const items=[];let images=0,skipped=0;
+ for(const n of notes){const flds=String(n[6]).split('\x1f'),m=models[n[2]]||{},cloze=m.type===1,deck=decks[deckOf[n[0]]]?.name||'';
+  images+=(String(n[6]).match(/<img /gi)||[]).length;
+  let q,a;if(cloze){const t=flds[0];q=stripHtml(clozeQ(t));a=stripHtml(clozeA(t))+(flds[1]?'\n'+stripHtml(flds[1]):'')}else{q=stripHtml(flds[0]);a=flds.slice(1).map(stripHtml).filter(Boolean).join('\n')}
+  if(!q||!a){skipped++;continue}
+  if(/please update to the latest anki/i.test(q+a)){skipped++;continue}
+  items.push({q,a,deck,tags:String(n[5]||'').trim(),t:'',s:'',e:'',src:'',ref:'',ver:false})}
+ return{items,images,skipped,notes:notes.length}}
+
+/* ---------- item -> validated record ---------- */
+const L='ABCD';
+/* ctx: {subjects, fallback (default subject for csv/anki), srcDefault, srcAllowed[], trustVer} */
+function classifyItem(x,ctx){
+ if(!x||typeof x!=='object')return{why:'not an object'};
+ if(typeof x.a==='string'&&x.a.length===1&&L.includes(x.a.trim().toUpperCase())&&Array.isArray(x.o))x={...x,a:L.indexOf(x.a.trim().toUpperCase())};
+ const hay=[x.s,x.deck,x.tags].filter(Boolean).join(' / ');
+ let sub=ctx.subjects.find(s=>G.norm(s)===G.norm(x.s));
+ if(!sub){sub=ctx.subjects.find(s=>String(hay).split(/[:\/\s]+::?|::|\/|\s{2,}/).some(p=>G.norm(p)===G.norm(s)))||ctx.subjects.find(s=>G.norm(hay).includes(G.norm(s)))||ctx.fallback||undefined}
+ const mcq=Number.isInteger(x.a)&&x.a>=0&&x.a<4&&Array.isArray(x.o)&&x.o.length===4&&x.o.every(o=>typeof o==='string'&&o.trim()),crd=typeof x.a==='string'&&x.a.trim();
+ const why=!sub?'unknown subject "'+x.s+'"':typeof x.q!=='string'||!x.q.trim()?'missing question text':!(mcq||crd)?(Array.isArray(x.o)?'MCQ needs 4 text options and a (0-3 or A-D)':'card needs a text answer'):'';
+ if(why)return{why};
+ const base={s:sub,t:String(x.t||(x.deck&&String(x.deck).split('::').pop())||'General').slice(0,120),q:x.q,ref:String(x.ref||'').slice(0,200),ver:ctx.trustVer&&x.ver?1:0};
+ const src=(ctx.srcAllowed||[]).includes(x.src)?x.src:ctx.srcDefault;
+ return mcq?{kind:'mcq',rec:{...base,o:x.o,a:x.a,e:String(x.e||''),src}}:{kind:'card',rec:{...base,a:x.a,src}}}
+
+Object.assign(G,{parseDelimited,rowsToItems,textToItems,stripHtml,clozeQ,clozeA,zipEntries,sqliteTables,ankiParse,classifyItem});
+if(typeof module!=='undefined')module.exports=G;
+})(typeof module!=='undefined'?require('./core.js'):GM);
+
+</script>
+<script>
+(globalThis.__B=globalThis.__B||[]).push('a57e0584');
+/* IndexedDB persistence.
+   - one object store per collection (c_<name>), keyed by record id; 'base' holds the sync base per record; 'state' small blobs.
+   - writes are incremental: GM.onChange marks the touched records, flush() writes only those in one transaction.
+   - 'state/main61' (the V61 single-blob snapshot) is never modified after upgrade, so V61 stays available for rollback. */
+let idb;
+const idbReq=r=>new Promise((a,b)=>{r.onsuccess=()=>a(r.result);r.onerror=()=>b(r.error)});
+const G=(s,k)=>idbReq(idb.transaction(s).objectStore(s).get(k));
+const Pt=(s,k,v)=>new Promise((a,b)=>{const t=idb.transaction(s,'readwrite');t.objectStore(s).put(v,k);t.oncomplete=a;t.onerror=()=>b(t.error);t.onabort=()=>b(t.error)});
+const Store={
+ VERSION:3,dirty:new Map(),dirtyBase:new Set(),
+ stores:()=>['state','recovery','blobs','base',...GM.COLS.map(c=>'c_'+c)],
+ async open(){
+  idb=await new Promise((a,b)=>{const r=indexedDB.open('GreyMatter55',Store.VERSION);
+   r.onupgradeneeded=()=>{for(const s of Store.stores())if(!r.result.objectStoreNames.contains(s))r.result.createObjectStore(s)};
+   r.onsuccess=()=>a(r.result);r.onerror=()=>b(r.error);r.onblocked=()=>b(Error('Close other tabs of this app and retry'))});
+  idb.onversionchange=()=>idb.close();return idb},
+ attach(getDb){GM.onChange((d,c,id)=>{if(d===getDb())Store.mark(c,id)})},
+ mark(c,id){if(id===undefined){this.dirty.set(c,'all');return}let s=this.dirty.get(c);if(s==='all')return;if(!s)this.dirty.set(c,s=new Set());s.add(id)},
+ trackBase(o){return new Proxy(o,{set(t,k,v){t[k]=v;Store.dirtyBase.add(k);return true},deleteProperty(t,k){delete t[k];Store.dirtyBase.add(k);return true}})},
+ async loadAll(){const d=GM.empty();for(const c of GM.COLS){for(const r of await idbReq(idb.transaction('c_'+c).objectStore('c_'+c).getAll()))d[c][r.id]=r}
+  GM.COLS.forEach(c=>GM.mark(d,c));return d},
+ async loadBase(){const st=idb.transaction('base').objectStore('base'),[k,v]=await Promise.all([idbReq(st.getAllKeys()),idbReq(st.getAll())]),o={};k.forEach((x,i)=>o[x]=v[i]);return o},
+ async writeAll(d,meta){
+  for(const c of GM.COLS){await new Promise((ok,bad)=>{const tx=idb.transaction('c_'+c,'readwrite'),st=tx.objectStore('c_'+c);st.clear();for(const id in d[c])st.put(d[c][id],id);tx.oncomplete=ok;tx.onerror=tx.onabort=()=>bad(tx.error)})}
+  await new Promise((ok,bad)=>{const tx=idb.transaction('base','readwrite'),st=tx.objectStore('base');st.clear();for(const k in meta.base)st.put(meta.base[k],k);tx.oncomplete=ok;tx.onerror=tx.onabort=()=>bad(tx.error)})},
+ async flush(d,meta,lastBackup){
+  const dirty=this.dirty,dbase=this.dirtyBase;this.dirty=new Map();this.dirtyBase=new Set();
+  const names=[...dirty.keys()].map(c=>'c_'+c);if(dbase.size)names.push('base');names.push('state');
+  try{await new Promise((ok,bad)=>{
+   const tx=idb.transaction(names,'readwrite');tx.oncomplete=ok;tx.onerror=tx.onabort=()=>bad(tx.error||Error('transaction aborted'));
+   for(const[c,v]of dirty){const st=tx.objectStore('c_'+c);if(v==='all'){st.clear();for(const id in d[c])st.put(d[c][id],id)}else for(const id of v){const r=d[c][id];if(r)st.put(r,id);else st.delete(id)}}
+   if(dbase.size){const bs=tx.objectStore('base');for(const k of dbase){const v=meta.base[k];if(v===undefined)bs.delete(k);else bs.put(v,k)}}
+   const{base,...m}=meta;tx.objectStore('state').put({meta:m,lastBackup},'meta62');
+  })}catch(e){for(const[c,v]of dirty){if(v==='all')this.dirty.set(c,'all');else v.forEach(id=>this.mark(c,id))}dbase.forEach(k=>this.dirtyBase.add(k));throw e}},
+ stats(){return{dirty:[...this.dirty.values()].reduce((n,v)=>n+(v==='all'?1e6:v.size),0),dirtyBase:this.dirtyBase.size}}
+};
+
+</script>
+<script>
+(globalThis.__B=globalThis.__B||[]).push('a57e0584');
+/* Shared UI state, helpers, dialogs, theme/wallpaper, images and browser-history navigation. Pages/actions live in their own files. */
 const $=id=>document.getElementById(id),esc=x=>String(x??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const{put,rm,live,kv,day,ids,uid}=GM;
 const SUBJ=['Anatomy','Physiology','Biochemistry','Pathology','Pharmacology','Microbiology','ENT','Ophthalmology','Community Medicine','Forensic Medicine','Medicine','Surgery','Obstetrics & Gynaecology','Paediatrics','Orthopaedics','Dermatology','Psychiatry','Radiology','Anaesthesia'];
-const COL=['#f9dce8','#fde9c9','#e3f1e3','#dfe8fb','#eadcf8'],WHY=['Concept','Forgot','Confused','Careless','Guess'],SRC=['Own notes','QBank','AI-generated (unverified)','PYQ (verified by me)'];
-const PAT={Polka:['#fde9f1',"<circle cx='10' cy='10' r='3' fill='#f3b6cf'/><circle cx='30' cy='30' r='3' fill='#f3b6cf'/>",40],Gingham:['#fff5f8',"<rect width='20' height='40' fill='#f9d3e2' opacity='.6'/><rect width='40' height='20' fill='#f9d3e2' opacity='.6'/>",40],Blossom:['#fff3ec',"<circle cx='20' cy='20' r='4' fill='#f2a9c4'/><circle cx='20' cy='11' r='3' fill='#f9d0df'/><circle cx='20' cy='29' r='3' fill='#f9d0df'/><circle cx='11' cy='20' r='3' fill='#f9d0df'/><circle cx='29' cy='20' r='3' fill='#f9d0df'/>",40],Stripes:['#fff8f3',"<rect width='10' height='40' fill='#f7d4e1'/>",20],Lattice:['#fdf0f5',"<path d='M0 0L40 40M40 0L0 40' stroke='#f0bfd3' stroke-width='1.5'/>",40],Hearts:['#fff2f6',"<path d='M20 30C8 21 10 11 16 12 19 12 20 15 20 15 20 15 21 12 24 12 30 11 32 21 20 30Z' fill='#f4b3cb'/>",40]};
-const patUrl=n=>{let[b,t,z]=PAT[n];return`url("data:image/svg+xml,${encodeURIComponent(`<svg xmlns='http://www.w3.org/2000/svg' width='${z}' height='${z}'><rect width='100%' height='100%' fill='${b}'/>${t}</svg>`)}")`};
-let db=GM.empty(),meta={base:{},cur:'',conf:{},upq:[]},idb,lastBackup=0,user,client,E=null,Q=null,S={page:'today',lib:null,sub:'All',viva:0,flip:0,card:null,busy:0,err:'',mode:'practice',q:'',plan:null},wp={items:[],selected:'default',opacity:1},sv,sy,urls={};
-const idbReq=r=>new Promise((a,b)=>{r.onsuccess=()=>a(r.result);r.onerror=()=>b(r.error)});
-const G=(s,k)=>idbReq(idb.transaction(s).objectStore(s).get(k)),Pt=(s,k,v)=>new Promise((a,b)=>{let t=idb.transaction(s,'readwrite');t.objectStore(s).put(v,k);t.oncomplete=a;t.onerror=()=>b(t.error);t.onabort=()=>b(t.error)});
+const COL=['#f9dce8','#fde9c9','#e3f1e3','#dfe8fb','#eadcf8'],WHY=['Concept','Forgot','Confused','Careless','Guess'],CONF=[['1','Guess'],['2','Unsure'],['3','Sure']];
+const SRC=['Own notes','QBank','AI-generated (unverified)','PYQ (verified by me)','Imported (unverified)'],SRC_IMPORT=SRC.slice(0,3);
+const THEMES=[['auto','Default pink light'],['light','Pink · light'],['dark','Pink · dark'],['academia','Dark academia · forest, cream & gold']];
+const PAT={
+ Polka:['#fde9f1',"<circle cx='10' cy='10' r='3' fill='#f3b6cf'/><circle cx='30' cy='30' r='3' fill='#f3b6cf'/>",40],
+ Gingham:['#fff5f8',"<rect width='20' height='40' fill='#f9d3e2' opacity='.6'/><rect width='40' height='20' fill='#f9d3e2' opacity='.6'/>",40],
+ Blossom:['#fff3ec',"<circle cx='20' cy='20' r='4' fill='#f2a9c4'/><circle cx='20' cy='11' r='3' fill='#f9d0df'/><circle cx='20' cy='29' r='3' fill='#f9d0df'/><circle cx='11' cy='20' r='3' fill='#f9d0df'/><circle cx='29' cy='20' r='3' fill='#f9d0df'/>",40],
+ Stripes:['#fff8f3',"<rect width='10' height='40' fill='#f7d4e1'/>",20],
+ Lattice:['#fdf0f5',"<path d='M0 0L40 40M40 0L0 40' stroke='#f0bfd3' stroke-width='1.5'/>",40],
+ Hearts:['#fff2f6',"<path d='M20 30C8 21 10 11 16 12 19 12 20 15 20 15 20 15 21 12 24 12 30 11 32 21 20 30Z' fill='#f4b3cb'/>",40],
+ Library:['#16281f',"<path d='M20 2 38 20 20 38 2 20Z' fill='none' stroke='#c9a24a' stroke-opacity='.22' stroke-width='1'/><circle cx='20' cy='20' r='1.8' fill='#c9a24a' fill-opacity='.35'/><circle cx='0' cy='0' r='1' fill='#c9a24a' fill-opacity='.2'/><circle cx='40' cy='40' r='1' fill='#c9a24a' fill-opacity='.2'/>",40],
+ Ledger:['#1b2f24',"<path d='M0 10H40M0 30H40' stroke='#c9a24a' stroke-opacity='.16'/><path d='M8 0V40' stroke='#8a3b3b' stroke-opacity='.25'/>",40]};
+const patUrl=n=>{const[b,t,z]=PAT[n];return`url("data:image/svg+xml,${encodeURIComponent(`<svg xmlns='http://www.w3.org/2000/svg' width='${z}' height='${z}'><rect width='100%' height='100%' fill='${b}'/>${t}</svg>`)}")`};
+
+let db=GM.empty(),meta={base:{},cur:'',conf:{},upq:[]},lastBackup=0,user,client,E=null,Q=null,wp={items:[],selected:'default',opacity:1,scrim:.35},sv,sy,urls={};
+const S={page:'today',lib:null,sub:'All',topic:'',viva:0,flip:0,card:null,busy:0,err:'',mode:'practice',q:'',plan:null,
+ mg:{q:'',state:'all',page:0},rvsub:'All',rvall:0,srn:50,stsub:'All',stmin:3,mkw:'even',imp:null,hl:'',vo:0};
+const A={};                        // actions, filled by actions-*.js
+const Pg={};                       // pages, filled by pages-*.js
 const P=()=>kv(db,'profile',{});
-const flush=()=>Pt('state','main61',{db,meta,lastBackup}).catch(()=>{S.err='Storage error: export a backup now';render()});
+
+/* ---- persistence glue ---- */
+const flush=()=>Store.flush(db,meta,lastBackup).catch(()=>{S.err='Storage error: export a backup now';render()});
 function save(){clearTimeout(sv);sv=setTimeout(flush,150);clearTimeout(sy);sy=setTimeout(sync,2500)}
-function snap(why){return G('recovery','snaps').then(a=>Pt('recovery','snaps',[{at:new Date().toISOString(),why,db:structuredClone(db)},...(a||[])].slice(0,5)))}
-function toast(m){let e=document.createElement('div');e.className='c';e.style.cssText='position:fixed;bottom:96px;left:12px;right:12px;z-index:30';e.textContent=m;document.body.append(e);setTimeout(()=>e.remove(),3500)}
-function theme(){let t=P().theme||'auto';document.documentElement.dataset.t=t==='auto'?(matchMedia('(prefers-color-scheme:dark)').matches?'dark':'light'):t}
+function snap(why){return G('recovery','snaps').then(a=>Pt('recovery','snaps',[{at:new Date().toISOString(),why,db:structuredClone(db)},...(a||[])].slice(0,3)))}
+const touch=(c,id,f)=>{const r=db[c][id];if(r&&!r._d){f(r);r.u=Date.now();GM.mark(db,c,id)}};
+function toast(m){const e=document.createElement('div');e.className='c';e.setAttribute('role','status');e.style.cssText='position:fixed;bottom:96px;left:12px;right:12px;z-index:30';e.textContent=m;document.body.append(e);setTimeout(()=>e.remove(),3500)}
+
+/* ---- theme & wallpaper ---- */
+const themeName=()=>{const t=P().theme||'light';return t==='auto'?'light':t};
+function theme(){const t=themeName();document.documentElement.dataset.t=t;document.querySelector('meta[name=theme-color]')?.setAttribute('content',{light:'#fff2f6',dark:'#1d1519',academia:'#16281f'}[t]||'#fff2f6');wall();fabState()}
 matchMedia('(prefers-color-scheme:dark)').addEventListener('change',theme);
-function wall(){let x=wp.items.find(i=>i.id===wp.selected);document.body.style.setProperty('--wp',wp.selected==='plain'?'none':wp.selected.startsWith('pat:')&&PAT[wp.selected.slice(4)]?patUrl(wp.selected.slice(4)):x?`url("${x.data}")`:'url(wallpaper.jpg)');document.body.style.setProperty('--wo',wp.opacity)}
-/* images: canvas re-encode strips EXIF; blobs cached offline in IDB; cloud copy private */
-async function squash(f,max=1600,q=.8,cap=0){let b=await createImageBitmap(f),k=Math.min(1,max/Math.max(b.width,b.height)),w=Math.round(b.width*k),h=Math.round(b.height*k),out;for(let i=0;i<9;i++){let c=document.createElement('canvas');c.width=w;c.height=h;c.getContext('2d').drawImage(b,0,0,w,h);out=await new Promise(r=>c.toBlob(r,'image/jpeg',q));if(!cap||out.size<=cap)break;q=Math.max(.4,q-.1);if(q<=.4){w=Math.round(w*.8);h=Math.round(h*.8)}}return{blob:out,w,h}}
-async function imgAdd(f){if(!f||!/^image\//.test(f.type)||f.size>25e6){toast('Choose an image under 25 MB');return null}let{blob,w,h}=await squash(f,1600,.8,3145728),id=uid();if(blob.size>3145728){toast('Image is still over 3 MB after compression');return null}await Pt('blobs',id,blob);put(db,'imgs',{id,w,h,b:blob.size,cap:''});meta.upq.push(id);save();return id}
-async function imgUrl(id){if(urls[id])return urls[id];let b=await G('blobs',id).catch(()=>null);if(!b&&user&&navigator.onLine){let r=await client.storage.from('grey-matter-images').download(user.id+'/'+id+'.jpg');if(!r.error){b=r.data;await Pt('blobs',id,b)}}return b?urls[id]=URL.createObjectURL(b):''}
-const hydrate=()=>document.querySelectorAll('img[data-img]').forEach(async e=>{let u=await imgUrl(e.dataset.img);if(u)e.src=u;else{e.alt='Image not cached on this device';e.style.minHeight='44px'}});
+function wall(){
+ const sel=wp.selected,x=wp.items.find(i=>i.id===sel);let v;
+ if(sel==='plain')v='none';else if(sel.startsWith('pat:')&&PAT[sel.slice(4)])v=patUrl(sel.slice(4));else if(x)v=`url("${x.data}")`;
+ else v=themeName()==='academia'?patUrl('Library'):'url(wallpaper.jpg)';
+ document.body.style.setProperty('--wp',v);document.body.style.setProperty('--wo',wp.opacity);document.body.style.setProperty('--so',wp.scrim??.35)}
+
+/* ---- quick-add button: hides while scrolling down, in quizzes/exams and dialogs, and can be switched off ---- */
+let lastY=0;
+function fabState(){const f=$('fab');if(!f)return;const busy=$('dlg')||E&&!E.done||(Q&&S.page==='practice'&&Q.i<Q.list.length);f.hidden=true}
+addEventListener('scroll',()=>{const f=$('fab');if(!f)return;const y=scrollY;f.classList.toggle('away',y>lastY+6&&y>120);if(y<lastY-6||y<120)f.classList.remove('away');lastY=y},{passive:true});
+
+/* ---- images: canvas re-encode strips EXIF; blobs cached offline in IDB; cloud copy private ---- */
+async function squash(f,max=1600,q=.8,cap=0){const b=await createImageBitmap(f),k=Math.min(1,max/Math.max(b.width,b.height));let w=Math.round(b.width*k),h=Math.round(b.height*k),out;
+ for(let i=0;i<9;i++){const c=document.createElement('canvas');c.width=w;c.height=h;c.getContext('2d').drawImage(b,0,0,w,h);out=await new Promise(r=>c.toBlob(r,'image/jpeg',q));if(!cap||out.size<=cap)break;q=Math.max(.4,q-.1);if(q<=.4){w=Math.round(w*.8);h=Math.round(h*.8)}}
+ return{blob:out,w,h}}
+async function imgAdd(f){if(!f||!/^image\//.test(f.type)||f.size>25e6){toast('Choose an image under 25 MB');return null}
+ const{blob,w,h}=await squash(f,1600,.8,3145728),id=uid();if(blob.size>3145728){toast('Image is still over 3 MB after compression');return null}
+ await Pt('blobs',id,blob);put(db,'imgs',{id,w,h,b:blob.size,cap:''});meta.upq.push(id);save();return id}
+async function imgUrl(id){if(urls[id])return urls[id];let b=await G('blobs',id).catch(()=>null);
+ if(!b&&user&&navigator.onLine){const r=await client.storage.from('grey-matter-images').download(user.id+'/'+id+'.jpg');if(!r.error){b=r.data;await Pt('blobs',id,b)}}
+ return b?urls[id]=URL.createObjectURL(b):''}
+const hydrate=()=>document.querySelectorAll('img[data-img]').forEach(async e=>{const u=await imgUrl(e.dataset.img);if(u)e.src=u;else{e.alt='Image not cached on this device';e.style.minHeight='44px'}});
 const thumbs=a=>(a||[]).map(i=>`<img class="th" data-img="${esc(i)}" data-a="zoom" data-x="${esc(i)}" alt="${esc(db.imgs[i]?.cap||'attached image')}">`).join('');
-async function imgSync(){if(!user)return;for(let id of[...meta.upq]){let b=await G('blobs',id).catch(()=>null);if(!b){meta.upq=meta.upq.filter(x=>x!==id);continue}let r=await client.storage.from('grey-matter-images').upload(user.id+'/'+id+'.jpg',b,{upsert:false,contentType:'image/jpeg'});if(!r.error||/exist|Duplicate/i.test(r.error.message))meta.upq=meta.upq.filter(x=>x!==id)}}
-/* generic in-app form */
-function form(title,fields,onSave,onDel){let d=document.createElement('div'),im={};d.id='dlg';let fh=f=>{let v=f.v??'',i='f_'+f.k;if(f.t==='area')return`<label>${f.l}<textarea id="${i}">${esc(v)}</textarea></label>`;if(f.t==='sel')return`<label>${f.l}<select id="${i}">${f.o.map(o=>`<option ${o===v?'selected':''}>${esc(o)}</option>`).join('')}</select></label>`;if(f.t==='chk')return`<label><input type="checkbox" id="${i}" ${v?'checked':''}>${f.l}</label>`;if(f.t==='img'){im[f.k]=[...(v||[])];return`<div>${f.l}<div id="${i}"></div><input type="file" accept="image/*" id="${i}f"><small>⚠ No patient photographs or identifiable images (faces, names, hospital numbers, tattoos). Textbook, self-made or fully de-identified only. EXIF/location is stripped; max 3 MB; stored privately.</small></div>`}return`<label>${f.l}<input id="${i}" type="${f.t||'text'}" value="${esc(v)}" ${f.t==='number'?'step="any"':''}></label>`};
-d.innerHTML=`<form><h2>${esc(title)}</h2>${fields.map(fh).join('')}<div class="r"><button class="p" type="submit">Save</button><button type="button" id="x">Cancel</button>${onDel?'<button type="button" id="dl">Delete</button>':''}</div></form>`;document.body.append(d);
-let paint=k=>{let e=$('f_'+k);if(e)e.innerHTML=im[k].map((i,n)=>`<img class="th" data-img="${i}" style="max-height:90px"><button type="button" data-rm="${k}:${n}" class="s">×</button>`).join('');hydrate()};Object.keys(im).forEach(k=>{paint(k);$('f_'+k+'f').onchange=async e=>{let i=await imgAdd(e.target.files[0]);if(i){im[k].push(i);paint(k)}}});
-d.onclick=e=>{let r=e.target.dataset.rm;if(r){let[k,n]=r.split(':');im[k].splice(+n,1);paint(k)}};$('x').onclick=()=>d.remove();if(onDel)$('dl').onclick=()=>{if(confirm('Delete this item? You can restore from a backup.')){onDel();d.remove();save();render()}};
-d.querySelector('form').onsubmit=e=>{e.preventDefault();let o={};for(let f of fields)o[f.k]=f.t==='img'?im[f.k]:f.t==='chk'?$('f_'+f.k).checked:f.t==='number'?+$('f_'+f.k).value:$('f_'+f.k).value;if(onSave(o)===false)return;d.remove();save();render()}}
+async function imgSync(){if(!user)return;for(const id of[...meta.upq]){const b=await G('blobs',id).catch(()=>null);if(!b){meta.upq=meta.upq.filter(x=>x!==id);continue}
+ const r=await client.storage.from('grey-matter-images').upload(user.id+'/'+id+'.jpg',b,{upsert:false,contentType:'image/jpeg'});if(!r.error||/exist|Duplicate/i.test(r.error.message))meta.upq=meta.upq.filter(x=>x!==id)}}
+
+/* ---- browser Back: every page/library change is a history entry; an open dialog is closed first ---- */
+const Nav={depth:0,skip:0,st:()=>({p:S.page,lib:S.lib||null}),
+ init(){history.replaceState(Nav.st(),'');addEventListener('popstate',Nav.pop)},
+ push(){history.pushState(Nav.st(),'')},
+ dlgOpen(){history.pushState({...Nav.st(),dlg:1},'');Nav.depth++},
+ dlgClosed(){if(Nav.depth>0){Nav.depth--;Nav.skip=1;history.back()}},
+ pop(e){if(Nav.skip){Nav.skip=0;return}
+  const d=$('dlg');if(d){d.remove();Nav.depth=Math.max(0,Nav.depth-1);fabState();return}
+  const s=e.state||{p:'today',lib:null};S.page=Pg[s.p]?s.p:'today';S.lib=s.lib??null;S.flip=0;S.plan=null;render();scrollTo(0,0)}};
+const closeDlg=()=>{const d=$('dlg');if(d){d.remove();Nav.dlgClosed();fabState()}};
+
+/* ---- generic in-app form ---- */
+function form(title,fields,onSave,onDel){
+ const d=document.createElement('div'),im={};d.id='dlg';
+ const fh=f=>{const v=f.v??'',i='f_'+f.k;
+  if(f.t==='area')return`<label>${f.l}<textarea id="${i}">${esc(v)}</textarea></label>`;
+  if(f.t==='sel')return`<label>${f.l}<select id="${i}">${f.o.map(o=>{const[val,lab]=Array.isArray(o)?o:[o,o];return`<option value="${esc(val)}" ${val===v?'selected':''}>${esc(lab)}</option>`}).join('')}</select></label>`;
+  if(f.t==='chk')return`<label><input type="checkbox" id="${i}" ${v?'checked':''}>${f.l}</label>`;
+  if(f.t==='img'){im[f.k]=[...(v||[])];return`<div>${f.l}<div id="${i}"></div><input type="file" accept="image/*" id="${i}f"><small>⚠ No patient photographs or identifiable images (faces, names, hospital numbers, tattoos). Textbook, self-made or fully de-identified only. EXIF/location is stripped; max 3 MB; stored privately.</small></div>`}
+  return`<label>${f.l}<input id="${i}" type="${f.t||'text'}" value="${esc(v)}" ${f.t==='number'?'step="any"':''}></label>`};
+ d.innerHTML=`<form><h2>${esc(title)}</h2>${fields.map(fh).join('')}<div class="r"><button class="p" type="submit">Save</button><button type="button" id="x">Cancel</button>${onDel?'<button type="button" id="dl">Delete</button>':''}</div></form>`;
+ document.body.append(d);Nav.dlgOpen();fabState();
+ const paint=k=>{const e=$('f_'+k);if(e)e.innerHTML=im[k].map((i,n)=>`<img class="th" data-img="${i}" style="max-height:90px"><button type="button" data-rm="${k}:${n}" class="s" aria-label="Remove image">×</button>`).join('');hydrate()};
+ Object.keys(im).forEach(k=>{paint(k);$('f_'+k+'f').onchange=async e=>{const i=await imgAdd(e.target.files[0]);if(i){im[k].push(i);paint(k)}}});
+ d.onclick=e=>{const r=e.target.dataset.rm;if(r){const[k,n]=r.split(':');im[k].splice(+n,1);paint(k)}};
+ $('x').onclick=closeDlg;
+ if(onDel)$('dl').onclick=()=>{if(confirm('Delete this item? You can restore from a backup.')){onDel();closeDlg();save();render()}};
+ d.querySelector('form').onsubmit=e=>{e.preventDefault();const o={};
+  for(const f of fields)o[f.k]=f.t==='img'?im[f.k]:f.t==='chk'?$('f_'+f.k).checked:f.t==='number'?+$('f_'+f.k).value:$('f_'+f.k).value;
+  if(onSave(o)===false)return;closeDlg();save();render()}}
 const F=(k,l,v,t,o)=>({k,l,v,t,o});
-/* pages */
-const Pg={};
 const bar=(v,m)=>`<progress max="${m||1}" value="${v}"></progress>`;
-Pg.today=()=>{let p=P(),now=Date.now(),td=day(),cut=GM.shift(td,3),ts=live(db,'tasks').filter(t=>!t.done&&t.date<=cut||t.done&&t.cd===td).sort((a,b)=>a.done-b.done||a.date.localeCompare(b.date)),h=live(db,'hist'),ev=live(db,'misc').filter(x=>x.kind==='events'&&x.date>=td).sort((a,b)=>a.date.localeCompare(b.date)),dd=s=>Math.ceil((new Date(s+'T00:00')-new Date(td+'T00:00'))/864e5),pr=GM.progress(db),jr=GM.journal(db),tp=jr.length?Math.round(jr.slice(-5).reduce((x,y)=>x+y.pct,0)/Math.min(5,jr.length))+'%':'—',fo=kv(db,'focus',null),hc=GM.heat(db),cells=[];
- for(let i=83;i>=0;i--){let k=GM.shift(td,-i);cells.push(`<button class="heatday" data-a="heatday" data-x="${k}" aria-label="${k}: ${hc[k]||0} activities" style="background:${['var(--ln)','#efc5d9','#e7a4c2','#ce729e','#ad4976'][GM.level(hc[k]||0)]}" title="${k}"></button>`)}
- return`<h2>${esc(p.plate||p.name||'Today')} ${p.tulips?'🌷'.repeat(Math.min(12,ts.filter(t=>t.done).length)):''}</h2>${Object.keys(meta.conf).length?'<div class="c bad">Sync conflicts need a choice. <button class="s" data-a="go" data-x="settings">Resolve</button></div>':''}${now-lastBackup>7*864e5?'<div class="c">Weekly backup due. <button class="s" data-a="backup">Download backup</button></div>':''}
-<div class="c"><div class="r"><div class="f">${p.exam?`<span class="big">${dd(p.exam)}</span> days to exam`:'Set exam date in Settings'}</div><div class="f"><span class="big">${pr.pct}%</span> lectures watched</div></div>${bar(pr.done,pr.min)}<small>Chapters ${pr.chapters.done}/${pr.chapters.n} · revised ${pr.revPct}% · tests ${tp}</small></div>
-<div class="g"><div class="c"><span class="big">${GM.dueCards(db,now,td).length}</span><br>cards due</div><div class="c"><span class="big">${live(db,'lec').filter(l=>l.rev&&l.rev<=now).length}</span><br>revisions due</div></div>
-<div class="r"><button class="p f" data-a="go" data-x="recall">Recall</button><button class="f" data-a="daily5">Daily Five</button><button class="f" data-a="go" data-x="plan">Planner</button></div>
-<h3>Study checklist</h3><div class="r"><button class="s" data-a="addTask">+ Target</button><button class="s" data-a="go" data-x="plan">Backlog rescue</button></div>${ts.map(t=>`<div class="c r"><label class="f ${t.done?'done':''}"><input type="checkbox" ${t.done?'checked':''} data-a="tick" data-x="${t.id}">${esc(t.name)} <small>${esc(t.date)}</small></label><button class="s" data-a="editTask" data-x="${t.id}">Edit</button></div>`).join('')||'<p class="mu">Nothing due. Add a target or plan lectures.</p>'}
-${ev.length?'<h3>Exams &amp; events</h3>'+ev.slice(0,4).map(e=>`<div class="c">${esc(e.title)} · ${dd(e.date)} days · ${esc(e.date)}</div>`).join(''):''}
-<h3>Focus</h3><div class="c">${fo&&fo.end?`<div class="big" id="fc"></div><small>${esc(fo.s||'Untagged')}</small>`:''}<div class="r"><select id="fs" class="f">${['Untagged',...SUBJ].map(s=>`<option ${s===(fo?.s)?'selected':''}>${s}</option>`).join('')}</select><select id="fm" class="f">${[25,50,90,15].map(m=>`<option>${m}</option>`).join('')}</select></div><div class="r"><button class="p f" data-a="focus">${fo&&fo.end?'Finish & log':'Start'}</button></div></div>
-<h3>Consistency</h3><div class="c"><div class="heat">${cells.join('')}</div><small>Intensity = questions, cards, lectures and focus time</small></div>
-<details class="c"><summary>Sleep &amp; energy</summary><label>Sleep hours<input id="sl" type="number" value="8" step=".5"></label><label>Energy 1–5<input id="en" type="number" value="3" min="1" max="5"></label><button data-a="energy">Log today</button></details><small>Accuracy: ${h.length?Math.round(100*h.filter(x=>x.ok).length/h.length)+'%':'—'} · mastery ${pr.mastery}%</small>`};
-Pg.lib=()=>{let pr=GM.progress(db);if(!S.lib)return`<h2>Library</h2><div class="g">${SUBJ.map(s=>{let b=pr.by[s]||{min:0,done:0,cn:0,cd:0};return`<button data-a="open" data-x="${esc(s)}">${esc(s)}<br><small>${b.min?Math.round(b.done/b.min*100)+'% · '+Math.round((b.min-b.done)/60)+'h left':b.cn?b.cd+'/'+b.cn+' chapters':'no lectures yet'}</small>${bar(b.min?b.done:b.cd,b.min||b.cn)}</button>`}).join('')}</div>`;
- let s=S.lib,ls=live(db,'lec').filter(l=>l.s===s).sort((a,b)=>a.ix-b.ix),gr={};ls.forEach(l=>(gr[l.cat||'Chapters']||=[]).push(l));let b=pr.by[s]||{min:0,done:0},mi=live(db,'misc').filter(x=>x.subject===s&&['resources','doubts'].includes(x.kind));
- return`<button class="s" data-a="open" data-x="">‹ Subjects</button><h2>${esc(s)}</h2><div class="c">${b.min?Math.round(b.done/60)+'h of '+Math.round(b.min/60)+'h watched':'No lecture durations imported for this subject.'}${bar(b.done,b.min)}<div class="r"><button class="s" data-a="addLec">+ Lecture / chapter</button><button class="s" data-a="bulk">Paste list</button><button class="s" data-a="go" data-x="plan">Plan</button></div></div>`+Object.entries(gr).map(([k,v])=>`<details class="c"><summary>${esc(k)} · ${v.filter(l=>l.st[0]).length}/${v.length}</summary>${v.map(l=>`<div class="r"><label class="f ${l.st[0]?'done':''}"><input type="checkbox" ${l.st[0]?'checked':''} data-a="watch" data-x="${l.id}">${esc(l.n)} <small>${l.min?l.min+'m'+(l.rs&&!l.st[0]?' · '+Math.max(0,l.min-l.rs)+'m left':''):''}${l.res?' · ▶ '+esc(l.res):''}${l.img?.length?' · 🖼'+l.img.length:''}</small></label><button class="s" data-a="editLec" data-x="${l.id}">⋯</button></div>`).join('')}</details>`).join('')+`<h3>Resources &amp; doubts</h3><div class="r"><button class="s" data-a="addMisc" data-x="resources">+ Resource</button><button class="s" data-a="addMisc" data-x="doubts">+ Doubt</button></div>${mi.map(x=>`<div class="c"><small>${x.kind}</small><br>${esc(x.title)}<p>${esc(x.text)}</p><button class="s" data-a="editMisc" data-x="${x.id}">Edit</button></div>`).join('')}`};
-const cardBox=(c,rev)=>`<div class="c"><small>${esc(c.s)} · ${esc(c.t)}</small><h3>${esc(c.q)}</h3>${thumbs(c.img)}${rev?`<hr><p>${esc(c.a)}</p>`:''}</div>`;
-Pg.recall=()=>{let f=c=>S.sub==='All'||c.s===S.sub,all=live(db,'cards').filter(f),L=S.viva?all:GM.dueCards(db,Date.now(),day(),f);if(!S.card||!L.some(c=>c.id===S.card))S.card=S.viva?L[Math.floor(Math.random()*L.length)]?.id:L[0]?.id;let c=db.cards[S.card];
- return`<h2>Recall room</h2><select data-s="sub">${['All',...SUBJ].map(s=>`<option ${s===S.sub?'selected':''}>${esc(s)}</option>`).join('')}</select><div class="r"><label class="f"><input type="checkbox" data-s="viva" ${S.viva?'checked':''}>Viva mode (random, no scheduling)</label></div><p class="mu">${S.viva?all.length+' cards':L.length+' due today (new-card limit applied)'}</p>${c&&!c._d?cardBox(c,S.flip)+`<button class="p" data-a="flip">${S.flip?'Hide':'Reveal'}</button>`+(S.flip?`<div class="r">${(S.viva?['Next']:['Again','Hard','Good','Easy']).map((x,i)=>`<button class="f" data-a="rate" data-x="${i}">${x}</button>`).join('')}</div>`:''):'<p>No cards due 🎉</p>'}<div class="r"><button class="s" data-a="addCard">+ Card</button><button class="s" data-a="go" data-x="manage">Manage</button></div>`};
-Pg.manage=()=>`<button class="s" data-a="go" data-x="recall">‹ Recall</button><h2>Cards</h2>`+live(db,'cards').filter(c=>S.sub==='All'||c.s===S.sub).slice(0,200).map(c=>`<div class="c">${esc(c.q)}<br><small>${esc(c.s)}</small> <button class="s" data-a="editCard" data-x="${c.id}">Edit</button></div>`).join('');
-const qBox=(q,ans)=>`<div class="c"><small>${esc(q.s)} · ${esc(q.t)}${q.src?' · '+esc(q.src):''}</small><h3>${esc(q.q)}</h3>${thumbs(q.img)}${q.o.map((o,i)=>`<button style="display:block;width:100%;text-align:left;margin:6px 0" class="${ans!==undefined&&ans!==null?(i===q.a?'p':i===ans?'bad':''):''}" ${ans!=null?'disabled':''} data-a="pick" data-x="${i}">${esc(o)}</button>`).join('')}</div>`;
-Pg.practice=()=>{if(E)return examUI();let tl=live(db,'tests').sort((a,b)=>b.date.localeCompare(a.date)),ls=new Map();live(db,'hist').sort((a,b)=>(a.d+a.ts).toString().localeCompare(b.d+b.ts)).forEach(x=>ls.set(x.q,x));let mk=live(db,'qs').filter(q=>ls.get(q.id)&&!ls.get(q.id).ok),bk=live(db,'qs').filter(q=>q.bm);
- if(Q&&Q.i<Q.list.length){let q=db.qs[Q.list[Q.i]];return`<small>${Q.i+1}/${Q.list.length}</small>`+qBox(q,Q.ans)+(Q.ans!=null?`<div class="c"><b>${Q.ans===q.a?'Correct':'Incorrect'}</b><p>${esc(q.e)}</p>${Q.ans!==q.a?'<small>Why wrong?</small><div class="r">'+WHY.map(w=>`<button class="s ${Q.why===w?'p':''}" data-a="why" data-x="${w}">${w}</button>`).join('')+'</div>':''}<div class="r"><button class="s" data-a="bm">${q.bm?'★ Saved':'☆ Bookmark'}</button><button class="p" data-a="next">${Q.i===Q.list.length-1?'Finish':'Next'}</button></div></div>`:'')}
- if(Q)return`<h2>${Q.right}/${Q.list.length}</h2><button data-a="endQ">Done</button>`;
- return`<h2>Practice</h2><select data-s="mode">${[['practice','Practice'],['retry','Retry mistakes'],['bm','Bookmarked']].map(([k,l])=>`<option value="${k}" ${S.mode===k?'selected':''}>${l}</option>`).join('')}</select><select data-s="sub">${['All',...SUBJ].map(s=>`<option ${s===S.sub?'selected':''}>${esc(s)}</option>`).join('')}</select><label>Questions<input id="qn" type="number" value="10" min="1"></label><p class="mu">${live(db,'qs').length} questions in bank</p><button class="p" data-a="startQ">Start</button>
-<div class="c"><h3>Grand test</h3>200 questions · +4 / −1 · 210 min · survives app restarts<br><button class="p" data-a="startExam">Start grand test</button></div>
-<div class="c"><h3>Add questions</h3><div class="r"><button class="s" data-a="addQ">+ MCQ</button><button class="s" data-a="copyPrompt">Copy ChatGPT prompt</button></div><textarea id="imp" placeholder="Paste JSON array (cards or MCQs)"></textarea><input type="file" id="impf" accept=".json"><button data-a="import">Import</button></div><h3>Mistake notebook (${mk.length}) &amp; bookmarks (${bk.length})</h3>${[...mk,...bk.filter(q=>!mk.includes(q))].slice(0,20).map(q=>`<div class="c"><small>${esc(q.s)}${q.src?' · '+esc(q.src):''}${ls.get(q.id)?.why?' · '+esc(ls.get(q.id).why):''}${q.bm?' · ★':''}</small><br>${esc(q.q.slice(0,140))} ${thumbs(q.img)}<button class="s" data-a="editQ" data-x="${q.id}">Edit</button></div>`).join('')}<h3>Grand test results</h3>${tl.map(t=>`<div class="c">${esc(t.date)} · <b>${t.score}/${t.max}</b> · ${t.right}✓ ${t.wrong}✗ ${t.skip}– ${bar(Math.max(0,t.score),t.max)}${Object.entries(t.subs||{}).map(([s,v])=>`<br><small>${esc(s)}: ${v.r}/${v.r+v.w+v.k} · ${Math.round(v.ms/60000)}m</small>`).join('')}</div>`).join('')||'<p class="mu">No tests yet.</p>'}`};
-function examUI(){if(E.done){let r=E.res;return`<h2>${r.score}/${r.max}</h2><p>${r.right} correct · ${r.wrong} wrong · ${r.skip} skipped</p>${Object.entries(r.subs).map(([s,v])=>`<div class="c">${esc(s)}: ${v.r} right, ${v.w} wrong, ${v.k} skipped · ${Math.round(v.ms/60000)}m</div>`).join('')}<button data-a="erev">${E.rv?'Hide':'Show'} answer review</button>${E.rv?E.q.map((id,i)=>{let q=E.snap?.[id]||db.qs[id];return`<div class="c ${E.a[i]===q.a?'':'bad'}"><small>${i+1}. ${E.a[i]==null?'Skipped':E.a[i]===q.a?'Correct':'Wrong'}</small><br>${esc(q.q)}${thumbs(q.img)}<br>Your answer: ${E.a[i]==null?'—':esc(q.o[E.a[i]])}<br>Correct: ${esc(q.o[q.a])}<p>${esc(q.e)}</p></div>`}).join(''):''}<button class="p" data-a="closeExam">Close</button>`}
- let q=E.snap?.[E.q[E.i]]||db.qs[E.q[E.i]];return`<div class="r"><b>Q ${E.i+1}/${E.q.length}</b><span id="ec"></span></div>${qBox(q,null).replace(/data-a="pick"/g,'data-a="epick"').replace(`data-x="${E.a[E.i]}"`,`aria-pressed="true" style="outline:3px solid var(--ac)" data-x="${E.a[E.i]}"`)}<div class="r"><button data-a="eclear">Clear</button><button data-a="eflag">${E.f[E.i]?'Unflag':'Mark review'}</button><button data-a="emove" data-x="${E.i-1}">‹</button><button data-a="emove" data-x="${E.i+1}">›</button></div><div class="c r">${E.q.map((_,i)=>`<button class="s ${E.a[i]!=null?'p':''}" data-a="emove" data-x="${i}">${i+1}${E.f[i]?'*':''}</button>`).join('')}</div><button data-a="esubmit">Submit test</button>`}
-Pg.more=()=>`<h2>More</h2>`+[['plan','Planner &amp; backlog'],['audit','Weekly audit &amp; scores'],['me','Notes to self &amp; letters'],['diary','Clinical diary'],['search','Search'],['settings','Settings, backup &amp; sync']].map(([k,l])=>`<button class="c" style="display:block;width:100%;text-align:left" data-a="go" data-x="${k}">${l} ›</button>`).join('');
-Pg.plan=()=>{let p=P(),sj=[...new Set(live(db,'lec').filter(l=>l.min>0).map(l=>l.s))],pl=S.plan;return`<button class="s" data-a="go" data-x="more">‹ More</button><h2>Multi-subject planner</h2><div class="c">${sj.map(s=>`<label><input type="checkbox" class="ps" value="${esc(s)}" checked>${esc(s)}</label>`).join('')||'Import lecture durations first.'}<label>Playback speed<input id="sp" type="number" step=".25" value="1.5"></label><label>Notes/MCQ minutes per lecture<input id="ex" type="number" value="30"></label><label>Posting hours to subtract<input id="po" type="number" value="0" step=".5"></label><label>Rest weekdays (0=Sun)<input id="rs" value="0"></label><label>Catch-up weekdays (no new lectures)<input id="cu" value="6"></label><label>Last study day<input id="en" type="date" value="${p.exam?GM.shift(p.exam,-7):''}"></label><small>Daily hours come from your profile (${p.hours}h). The last 7 days before the exam are kept for revision.</small><button class="p" data-a="preview">Preview</button></div>${pl?`<div class="c">${pl.tasks.length} lecture slots, ${pl.missed.length} do not fit.${pl.tasks.length?'<button class="p" data-a="commit">Add to checklist</button>':''}</div>`:''}<h3>Phases, postings &amp; leave</h3><button class="s" data-a="addBlock">+ Block</button>${live(db,'misc').filter(x=>x.kind==='block').sort((x,y)=>x.from.localeCompare(y.from)).map(b=>`<div class="c">${b.t=='phase'?'🗺':b.t=='leave'?'🏖':'🏥'} ${esc(b.label)} · ${esc(b.from)} → ${esc(b.to)}${b.h?' · −'+b.h+'h/day':''} <button class="s" data-a="editBlock" data-x="${b.id}">Edit</button></div>`).join('')}<div class="c"><h3>Backlog rescue</h3>${live(db,'tasks').filter(t=>!t.done&&t.date<day()).length} overdue<label>Max moved per day<input id="rc" type="number" value="3"></label><button data-a="rescue">Redistribute from today</button></div><button data-a="ics">Export .ics</button>`};
-Pg.audit=()=>{let a=GM.audit(db,day()),en=live(db,'misc').filter(x=>x.kind==='energy').sort((x,y)=>y.date.localeCompare(x.date)).slice(0,14),pri=kv(db,'prio',{}),mn={},pt=0;live(db,'sess').filter(x=>x.d>=GM.shift(day(),-29)).forEach(x=>{mn[x.s||'Untagged']=(mn[x.s||'Untagged']||0)+x.m});Object.values(pri).forEach(v=>pt+=+v||0);let mk=live(db,'marks').sort((x,y)=>x.date.localeCompare(y.date));return`<button class="s" data-a="go" data-x="more">‹ More</button><h2>Weekly audit</h2><div class="c">Tasks ${a.done}/${a.planned} done · ${a.late} done late · ${a.moved} rescheduled${a.sleep!=null?`<br>Sleep ${a.sleep.toFixed(1)}h · energy ${a.energy.toFixed(1)}/5`:''}</div><div class="c"><h3>Hours by subject</h3>${Object.entries(a.min).map(([s,m])=>`${esc(s)}: ${(m/60).toFixed(1)}h<br>`).join('')||'<span class="mu">No focus sessions logged.</span>'}</div><div class="c"><h3>MCQ accuracy</h3>${Object.entries(a.acc).map(([s,v])=>`${esc(s)}: ${Math.round(100*v.r/v.n)}% (${v.n})<br>`).join('')||'<span class="mu">No attempts this week.</span>'}</div><h3>Performance journal</h3><div class="c">${GM.journal(db).slice(-12).map(j=>`${esc(j.date)} ${j.ext?'📝':'🧪'} ${esc(j.name)} · ${j.pct}%${bar(j.pct,100)}`).join('')||'<span class="mu">No scores yet.</span>'}</div><h3>Subject priority (30 days)</h3><div class="c">${SUBJ.filter(x=>pri[x]||mn[x]).map(x=>`${esc(x)}: ${((mn[x]||0)/60).toFixed(1)}h · target share ${pt?Math.round(100*(pri[x]||0)/pt):0}%<br>`).join('')||'<span class="mu">Set priorities to compare.</span>'}<br><button class="s" data-a="prio">Set priorities (0–5)</button></div><h3>Sleep &amp; energy</h3><div class="c">${en.map(x=>`${esc(x.date)}: ${x.sleep}h · energy ${x.energy}/5<br>`).join('')||'<span class="mu">No entries.</span>'}</div><h3>External results (manual)</h3><button class="s" data-a="addMark">+ Score</button>${mk.map(m=>`<div class="c">${esc(m.date)} ${esc(m.name)}: ${m.score}/${m.max}${bar(Math.max(0,m.score),m.max)}<button class="s" data-a="editMark" data-x="${m.id}">Edit</button></div>`).join('')}`};
-Pg.me=()=>{let td=day();return`<button class="s" data-a="go" data-x="more">‹ More</button><h2>My little corner 💌</h2><div class="r"><button class="s" data-a="addSt">+ Sticky note</button><button class="s" data-a="addLetter">+ Letter to future me</button></div><div class="g">${live(db,'sticky').sort((a,b)=>(b.pin||0)-(a.pin||0)).map(s=>`<div class="st" style="background:${COL[s.col%5]}">${s.pin?'📌 ':''}${esc(s.text)}<br><button class="s" data-a="editSt" data-x="${s.id}">Edit</button></div>`).join('')}</div>${live(db,'letters').sort((a,b)=>a.date.localeCompare(b.date)).map(l=>`<div class="c">💌 ${esc(l.title)} <small>${esc(l.date)}</small>${l.date>td?'<p>Sealed until '+esc(l.date)+'</p>':'<p>'+esc(l.text)+'</p><button class="s" data-a="editLetter" data-x="'+l.id+'">Edit</button>'}</div>`).join('')}<h3>Doubt parking lot</h3>${live(db,'misc').filter(x=>x.kind==='doubts').map(x=>`<div class="c"><small>${esc(x.subject||'')}</small> ${esc(x.title)}<p>${esc(x.text)}</p><button class="s" data-a="editMisc" data-x="${x.id}">Edit</button></div>`).join('')||'<p class="mu">Nothing parked.</p>'}<h3>Brain dump</h3><button class="s" data-a="addNote">+ Note</button>${live(db,'notes').map(n=>`<div class="c">${esc(n.text)}${thumbs(n.img)}<br><button class="s" data-a="editNote" data-x="${n.id}">Edit</button></div>`).join('')}`};
-Pg.diary=()=>`<button class="s" data-a="go" data-x="more">‹ More</button><h2>Clinical diary</h2><small>Anonymised only — no names, IDs or identifiable images.</small><br><button class="s" data-a="addDiary">+ Entry</button>`+live(db,'diary').sort((a,b)=>(b.date||'').localeCompare(a.date||'')).map(x=>`<div class="c"><small>${esc(x.date)}</small><h3>${esc(x.title)}</h3>${esc(x.text)}${thumbs(x.img)}<br><button class="s" data-a="editDiary" data-x="${x.id}">Edit</button></div>`).join('');
-Pg.search=()=>`<button class="s" data-a="go" data-x="more">‹ More</button><h2>Search</h2><input id="sq" placeholder="Cards, MCQs, notes, diary, lectures" value="${esc(S.q)}"><div id="sr"></div>`;
-Pg.settings=()=>{let p=P(),cf=Object.values(meta.conf);return`<button class="s" data-a="go" data-x="more">‹ More</button><h2>Settings</h2><div class="c"><button data-a="profile">Profile, theme &amp; exam date</button></div>
-<div class="c"><h3>Wallpaper wardrobe</h3><div class="w"><button data-a="wp" data-x="default">Embroidered paper</button><button data-a="wp" data-x="plain">Plain</button>${Object.keys(PAT).map(k=>`<button data-a="wp" data-x="pat:${k}">${k}</button>`).join('')}${wp.items.map(x=>`<button data-a="wp" data-x="${x.id}"><img src="${esc(x.data)}" style="width:70px;height:60px;object-fit:cover"></button>`).join('')}</div><label>Upload<input type="file" id="wpf" accept="image/*"></label><label>Visibility<input type="range" id="wpo" min=".15" max="1" step=".05" value="${wp.opacity}"></label>${wp.items.some(x=>x.id===wp.selected)?'<button data-a="wpdel">Remove selected</button>':''}</div>
+const pct=(a,b)=>b?Math.round(100*a/b)+'%':'—';
+const verBadge=r=>GM.isVer(r)?'<span class="badge ok">✓ verified</span>':'<span class="badge warn">⚠ unverified</span>';
+const refLine=r=>r.ref?`<small>📖 ${esc(r.ref)}</small>`:'';
+const lecDue=l=>l.rev?new Date(l.rev).toLocaleDateString('en-CA'):'';
+
+</script>
+<script>
+(globalThis.__B=globalThis.__B||[]).push('a57e0584');
+/* Today (Start Studying flow) and Revise Now. */
+const dd=(s,td=day())=>Math.ceil((new Date(s+'T00:00')-new Date(td+'T00:00'))/864e5);
+const openTasks=(td=day())=>live(db,'tasks').filter(t=>!t.done&&t.date<=GM.shift(td,3));
+const d5Done=td=>live(db,'hist').filter(x=>x.d===td&&!x.sum).length>=5;
+const TK={lec:'🎬',rev:'↻',rvs:'↻',qb:'✎',mock:'🧪'};
+
+/* Ordered study steps with what is pending. The first step with work left is the "next up". */
+function studySteps(){
+ const now=Date.now(),td=day(),rv=GM.revDue(db,now),od=rv.filter(x=>x.od>0).length,cards=GM.dueCards(db,now,td),tasks=live(db,'tasks').filter(t=>!t.done&&t.date<=td),hasQ=live(db,'qs').length>0;
+ return[
+  {k:'rev',ic:'↻',txt:`${rv.length} lecture${rv.length===1?'':'s'} to revise`,sub:od?`${od} overdue`:'',n:rv.length,a:'go',x:'revise',title:'Revise Now'},
+  {k:'cards',ic:'◇',txt:`${cards.length} cards due`,sub:'',n:cards.length,a:'go',x:'recall',title:'Flashcards'},
+  {k:'tasks',ic:'☑',txt:`${tasks.length} target${tasks.length===1?'':'s'} for today`,sub:'',n:tasks.length,a:'toTasks',x:'',title:"Today's targets"},
+  {k:'d5',ic:'✦',txt:d5Done(td)?'Daily Five done':'Daily Five · 5 questions',sub:'',n:hasQ&&!d5Done(td)?1:0,a:'daily5',x:'',title:'Daily Five'}]}
+const nextStep=()=>studySteps().find(s=>s.n>0);
+
+const niceDay=d=>new Date(d+'T12:00:00').toLocaleDateString('en-GB',{day:'numeric',month:'short'});
+function heatPanel(){const td=day(),hc=GM.heat(db),end=GM.shift(td,6-(new Date(td+'T12:00:00').getDay()+6)%7),start=GM.shift(end,-83);let months='',cells='';for(let c=0;c<12;c++){const d=GM.shift(start,c*7);months+=`<span>${c===0||d.slice(0,7)!==GM.shift(d,-7).slice(0,7)?new Date(d+'T12:00:00').toLocaleDateString('en',{month:'short'}):''}</span>`;for(let r=0;r<7;r++){const k=GM.shift(d,r);cells+=`<button class="heatday" ${k>td?'disabled':''} data-a="calDay" data-x="${k}" title="${k}" aria-label="${k}: ${hc[k]||0} activities" style="background:var(--h${GM.level(hc[k]||0)})"></button>`}}let streak=0,k=hc[td]?td:GM.shift(td,-1);while(hc[k]){streak++;k=GM.shift(k,-1)}return `<div class="c"><div class="r"><h3 class="f">Consistency</h3><button class="s" data-a="go" data-x="calendar">Calendar ›</button></div><small>${streak} day streak · ${niceDay(start)} – ${niceDay(td)}</small><div class="heatwrap"><div class="heatmonths">${months}</div><div class="heatlabels">${['M','T','W','T','F','S','S'].map(x=>`<span>${x}</span>`).join('')}</div><div class="heatcompact">${cells}</div></div><small>Less ▫ ▪ More · Tap a date</small></div>`}
+Pg.today=()=>{const p=P(),td=day(),pr=GM.progress(db),nx=nextStep(),ev=live(db,'misc').filter(x=>x.kind==='events'&&x.date>=td).sort((a,b)=>a.date.localeCompare(b.date))[0],exam=p.exam||ev?.date,ts=live(db,'tasks').filter(t=>!t.done&&t.date<=td||t.done&&t.cd===td).sort((a,b)=>a.done-b.done||a.date.localeCompare(b.date)),steps=studySteps();return `<header class="nameplate"><small>THE GREY MATTER ♡</small><h2>${esc(p.plate||p.name||'Dr. Anika Maheshwari')}</h2>${!p.plate?'<small>MS, KGMU</small>':''}<p>${new Date(td+'T12:00:00').toLocaleDateString('en-GB',{weekday:'long',day:'numeric',month:'long'})}</p></header>${Object.keys(meta.conf).length?'<div class="c bad">Sync needs review <button class="s" data-a="go" data-x="settings">Review</button></div>':''}<div class="c"><div class="r"><b class="f">${esc(ev?.title||'Exam countdown')}</b><small>${exam?dd(exam)+' days left':'Set date in Settings'}</small></div>${exam?'<small>'+niceDay(exam)+'</small>':''}${bar(pr.done,pr.min)}<small>${pr.pct}% lectures watched</small></div><div class="studytiles">${[steps[1],steps[0],steps[3]].map((x,i)=>`<button data-a="${x.a}" data-x="${x.x}"><b>${i===2?Math.min(5,live(db,'qs').length):x.n}</b>${['Recall','Revisions','Daily MCQs'][i]}</button>`).join('')}</div><button class="p startcompact hero" data-a="start">${nx?'Start studying · '+esc(nx.title):'Free practice'} ›</button><div class="c"><div class="r"><h3 class="f" id="tasks">Today’s checklist</h3><button class="s" data-a="addTask">+ Target</button></div>${(S.tall?ts:ts.slice(0,3)).map(t=>`<div class="taskline"><label class="${t.done?'done':''}"><input type="checkbox" ${t.done?'checked':''} data-a="tick" data-x="${t.id}"><span>${esc(t.name)}<small>${niceDay(t.date)}${t.date<td&&!t.done?' · overdue':''}</small></span></label><button class="s" data-a="editTask" data-x="${t.id}">⋯</button></div>`).join('')||'<small>No targets today.</small>'}${ts.length>3&&!S.tall?`<button class="s" data-a="tall">Show ${ts.length-3} more</button>`:''}</div>${heatPanel()}<div class="r"><button class="f s" data-a="go" data-x="focuspage">Focus timer</button><button class="f s" data-a="go" data-x="plan">Planner & backlog</button></div>`};
+Pg.focuspage=()=>{const fo=kv(db,'focus',null);return `<h2>Focus café</h2><div class="c">${fo?.end?'<div class="big" id="fc"></div>':''}<select id="fs">${['Untagged',...SUBJ].map(s=>`<option ${s===fo?.s?'selected':''}>${s}</option>`).join('')}</select><select id="fm">${[25,50,90,15].map(m=>`<option>${m}</option>`).join('')}</select><button class="p" data-a="focus">${fo?.end?'Finish & log':'Start'}</button></div><div class="c"><h3>Sleep & energy</h3><label>Sleep hours<input id="sl" type="number" value="8" step=".5"></label><label>Energy 1–5<input id="en" type="number" value="3" min="1" max="5"></label><button data-a="energy">Log today</button></div>`};
+Pg.calendar=()=>{const td=day(),d=S.calDate||td,m=S.calMonth||d.slice(0,7),first=m+'-01',offset=(new Date(first+'T12:00:00').getDay()+6)%7,n=new Date(+m.slice(0,4),+m.slice(5),0).getDate(),hc=GM.heat(db),tasks=live(db,'tasks'),events=live(db,'misc').filter(x=>x.kind==='events'),revs=live(db,'lec').filter(l=>l.st[0]&&l.rev&&lecDue(l)===d);return `<h2>Academic calendar</h2><div class="c"><div class="r"><button data-a="calMove" data-x="-1">‹</button><h3 class="f">${new Date(first+'T12:00:00').toLocaleDateString('en',{month:'long',year:'numeric'})}</h3><button data-a="calMove" data-x="1">›</button></div><div class="calgrid">${['M','T','W','T','F','S','S'].map(x=>`<small>${x}</small>`).join('')}${'<span></span>'.repeat(offset)}${Array.from({length:n},(_,i)=>{const k=m+'-'+String(i+1).padStart(2,'0');return `<button class="${k===d?'selected':''}" data-a="calDay" data-x="${k}">${i+1}<small>${events.some(e=>e.date===k)?'♥':tasks.some(t=>t.date===k)||hc[k]?'•':'&nbsp;'}</small></button>`}).join('')}</div></div><div class="c"><h3>${niceDay(d)}</h3><div class="r"><button class="s" data-a="calTask">+ Target</button><button class="s" data-a="calEvent">+ Event</button></div>${events.filter(e=>e.date===d).map(e=>`<p>♥ ${esc(e.title)} <button class="s" data-a="calEdit" data-x="${e.id}">Edit</button></p>`).join('')}${tasks.filter(t=>t.date===d||t.cd===d).map(t=>`<p>${t.done?'✓':'○'} ${esc(t.name)} <button class="s" data-a="editTask" data-x="${t.id}">Edit</button></p>`).join('')}${revs.map(l=>`<p>↻ ${esc(l.n)}</p>`).join('')}${live(db,'logs').filter(l=>l.d===d).map(l=>`<p>${esc(l.x)}</p>`).join('')}<button class="s" data-a="heatday" data-x="${d}">Study activity details</button></div>`};
+A.calDay=d=>{S.calDate=d;S.calMonth=d.slice(0,7);A.go('calendar')};A.calMove=x=>{const m=S.calMonth||day().slice(0,7),d=new Date(+m.slice(0,4),+m.slice(5)-1+Number(x),1,12);S.calMonth=d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0');render()};A.calTask=()=>form('Study target',[F('name','Target'),F('date','Date',S.calDate||day(),'date')],o=>{if(!o.name.trim())return false;put(db,'tasks',{...o,done:false,cd:'',od:'',ls:'',lid:''})});A.calEvent=()=>form('Academic event',[F('title','Title'),F('date','Date',S.calDate||day(),'date')],o=>{if(!o.title.trim())return false;put(db,'misc',{...o,kind:'events'})});A.calEdit=id=>{const e=db.misc[id];form('Academic event',[F('title','Title',e.title),F('date','Date',e.date,'date')],o=>touch('misc',id,r=>Object.assign(r,o)),()=>rm(db,'misc',id))};
+/* ---- Revise Now ---- */
+Pg.revise=()=>{
+ const list=GM.revDue(db,Date.now(),S.rvsub),shown=S.rvall?list:list.slice(0,10),up=GM.revUpcoming(db),od=list.filter(x=>x.od>0).length,subs=[...new Set(live(db,'lec').filter(l=>l.st[0]&&l.rev).map(l=>l.s))].sort();
+ return`<button class="s" data-a="go" data-x="today">‹ Today</button><h2>Revise Now</h2>
+<div class="c"><span class="big">${list.length}</span> due · ${od} overdue · ${up} in the next 7 days<br><small>Each lecture comes back after 1, 3, 7, 14 and 30 days, then 60, 90 and 180. “Done” moves it to the next gap automatically.</small>
+<select data-s="rvsub"><option>All</option>${subs.map(s=>`<option ${s===S.rvsub?'selected':''}>${esc(s)}</option>`).join('')}</select></div>
+${shown.map(({l,od:o,n})=>`<div class="c"><small>${esc(l.s)}${l.cat?' · '+esc(l.cat):''}</small><h3>${esc(l.n)}</h3><span class="badge ${o>7?'bad':o?'warn':''}">Revision ${n}</span><span class="badge">due ${esc(lecDue(l))}</span>${o?`<span class="badge warn">${o} day${o>1?'s':''} overdue</span>`:''}${l.res?`<br><small>▶ ${esc(l.res)}</small>`:''}${(l.img||[]).length?'<br>'+thumbs(l.img):''}
+<div class="r" style="margin-top:8px"><button class="p f" data-a="revDone" data-x="${l.id}|ok">Done ✓</button><button class="f" data-a="revDone" data-x="${l.id}|weak">Need another pass</button><button class="s" data-a="revDone" data-x="${l.id}|defer">Tomorrow</button></div></div>`).join('')}
+${list.length>shown.length?`<button data-a="rvall">Show all ${list.length}</button>`:''}
+${list.length?'':`<div class="c"><h3>Nothing to revise 🎉</h3><p class="mu">Watch lectures in the Library and they join this queue the next day.</p><button class="p" data-a="flowNext">Continue studying →</button></div>`}`};
+
+</script>
+<script>
+(globalThis.__B=globalThis.__B||[]).push('a57e0584');
+/* Library, Recall, card management, Practice and the grand test. */
+const lecsOf=s=>GM.idx(db,'lec','s',l=>l.s).get(s)||[];
+Pg.lib=()=>{
+ const pr=GM.progress(db);
+ if(!S.lib)return`<h2>Library</h2><div class="g">${SUBJ.map(s=>{const b=pr.by[s]||{min:0,done:0,cn:0,cd:0};return`<button data-a="open" data-x="${esc(s)}">${esc(s)}<br><small>${b.min?Math.round(b.done/b.min*100)+'% · '+Math.round((b.min-b.done)/60)+'h left':b.cn?b.cd+'/'+b.cn+' chapters':'no lectures yet'}</small>${bar(b.min?b.done:b.cd,b.min||b.cn)}</button>`}).join('')}</div>`;
+ const s=S.lib,ls=lecsOf(s).slice().sort((a,b)=>a.ix-b.ix),gr={};ls.forEach(l=>(gr[l.cat||'Chapters']||=[]).push(l));
+ const b=pr.by[s]||{min:0,done:0},mi=live(db,'misc').filter(x=>x.subject===s&&['resources','doubts'].includes(x.kind)),now=Date.now();
+ const row=l=>`<div class="r lectureline ${S.hl===l.id?'hl':''}" id="l_${esc(l.id)}"><label class="f ${l.st[0]?'done':''}"><input type="checkbox" ${l.st[0]?'checked':''} data-a="watch" data-x="${l.id}"><span>${esc(l.n)} <small>${l.min?l.min+' min'+(l.rs&&!l.st[0]?' · '+Math.max(0,l.min-l.rs)+'m left':''):''}${l.res?' · ▶ '+esc(l.res):''}${l.img?.length?' · 🖼'+l.img.length:''}${l.st[0]&&l.rev?` · ↻ R${(l.ri||0)+1} ${l.rev<=now?'due':esc(lecDue(l))}`:''}</small></span></label><button class="s" data-a="editLec" data-x="${l.id}" aria-label="Edit ${esc(l.n)}">⋯</button></div>`;
+ return`<button class="s" data-a="open" data-x="">‹ Subjects</button><h2>${esc(s)}</h2><div class="c">${b.min?Math.round(b.done/60)+'h of '+Math.round(b.min/60)+'h watched':'No lecture durations imported for this subject.'}${bar(b.done,b.min)}<div class="r"><button class="s" data-a="addLec">+ Lecture / chapter</button><button class="s" data-a="bulk">Paste list</button><button class="s" data-a="go" data-x="plan">Plan</button></div></div>`
+ +Object.entries(gr).filter(([k])=>k!=='Chapters'||!ls.some(l=>l.min>0)).map(([k,v])=>`<details class="c" ${v.some(l=>l.id===S.hl)?'open':''}><summary>${esc(k)} · ${v.filter(l=>l.st[0]).length}/${v.length}</summary>${v.map(row).join('')}</details>`).join('')
+ +`<h3>Resources &amp; doubts</h3><div class="r"><button class="s" data-a="addMisc" data-x="resources">+ Resource</button><button class="s" data-a="addMisc" data-x="doubts">+ Doubt</button></div>${mi.map(x=>`<div class="c"><small>${x.kind}</small><br>${esc(x.title)}<p>${esc(x.text)}</p><button class="s" data-a="editMisc" data-x="${x.id}">Edit</button></div>`).join('')}`};
+
+/* ---- cards ---- */
+const cardState=c=>c.susp?'suspended':c.ls!=null?'learning':(!c.fr&&!c.reps)?'new':'review';
+const cardBadges=c=>`${verBadge(c)}${c.leech?'<span class="badge bad">🩸 leech</span>':''}${c.susp?'<span class="badge">⏸ suspended</span>':''}${c.src&&typeof c.src==='string'&&c.src.length<40&&!c.src.startsWith('q')?`<span class="badge">${esc(c.src)}</span>`:''}`;
+const cardBox=(c,rev)=>`<div class="c"><small>${esc(c.s)} · ${esc(c.t)}</small> ${cardBadges(c)}<h3>${esc(c.q)}</h3>${thumbs(c.img)}${rev?`<hr><p>${esc(c.a)}</p>${refLine(c)}`:''}</div>`;
+Pg.recall=()=>{
+ const f=c=>S.sub==='All'||c.s===S.sub,all=live(db,'cards').filter(f),L=S.viva?all.filter(c=>!c.susp):GM.dueCards(db,Date.now(),day(),f);
+ if(!S.card||!L.some(c=>c.id===S.card))S.card=S.viva?L[Math.floor(Math.random()*L.length)]?.id:L[0]?.id;
+ const c=db.cards[S.card],pv=c&&!S.viva?GM.preview(c,Date.now(),GM.cfgOf(db)):[],learning=L.filter(x=>x.ls!=null).length;
+ return`<h2>Recall room</h2><select data-s="sub">${['All',...SUBJ].map(s=>`<option ${s===S.sub?'selected':''}>${esc(s)}</option>`).join('')}</select><div class="r"><label class="f"><input type="checkbox" data-s="viva" ${S.viva?'checked':''}>Viva mode (random, no scheduling)</label></div><p class="mu">${S.viva?all.length+' cards':L.length+' due today'+(learning?' ('+learning+' learning)':'')+' · new-card limit applied'}</p>`
+ +(c&&!c._d?cardBox(c,S.flip)+`<button class="p" data-a="flip">${S.flip?'Hide':'Reveal'}</button>`+(S.flip?`<div class="r">${(S.viva?['Next']:['Again','Hard','Good','Easy']).map((x,i)=>`<button class="f" data-a="rate" data-x="${i}">${x}${pv[i]?`<br><small>${pv[i]}</small>`:''}</button>`).join('')}</div><div class="r"><button class="s" data-a="suspend" data-x="${c.id}">⏸ Suspend</button><button class="s" data-a="editCard" data-x="${c.id}">Edit</button></div>`:''):`<div class="c"><h3>No cards due 🎉</h3><button class="p" data-a="flowNext">Continue studying →</button></div>`)
+ +`<div class="r"><button class="s" data-a="addCard">+ Card</button><button class="s" data-a="go" data-x="manage">Manage</button><button class="s" data-a="go" data-x="practice">Import…</button></div>`};
+
+/* searchable, paginated card management */
+const MG_STATES=[['all','All'],['new','New'],['learning','Learning'],['review','Review'],['due','Due now'],['susp','Suspended'],['leech','Leeches'],['unver','Unverified'],['ver','Verified']];
+function mgFilter(){
+ const m=S.mg,q=GM.norm(m.q),now=Date.now();
+ return live(db,'cards').filter(c=>(S.sub==='All'||c.s===S.sub)&&(m.state==='all'||(m.state==='due'?(!c.susp&&c.due<=now&&(c.fr||c.reps)):m.state==='leech'?c.leech:m.state==='susp'?c.susp:m.state==='unver'?!GM.isVer(c):m.state==='ver'?GM.isVer(c):cardState(c)===m.state))&&(!q||GM.norm(c.q+' '+c.a+' '+(c.t||'')+' '+(c.ref||'')).includes(q)))}
+const MG_SIZE=25;
+function mgList(){
+ const l=mgFilter(),pages=Math.max(1,Math.ceil(l.length/MG_SIZE));S.mg.page=Math.min(S.mg.page,pages-1);const a=S.mg.page*MG_SIZE;
+ return`<p class="mu">${l.length} card${l.length===1?'':'s'}</p>${l.slice(a,a+MG_SIZE).map(c=>`<div class="c"><small>${esc(c.s)} · ${esc(c.t)}</small> ${cardBadges(c)}<br>${esc(c.q.slice(0,200))}<div class="r" style="margin-top:6px"><button class="s" data-a="editCard" data-x="${c.id}">Edit</button><button class="s" data-a="suspend" data-x="${c.id}">${c.susp?'▶ Unsuspend':'⏸ Suspend'}</button><button class="s" data-a="cverify" data-x="${c.id}">${GM.isVer(c)?'Mark unverified':'Mark verified'}</button></div></div>`).join('')}
+<div class="pager"><button class="s" data-a="mgpage" data-x="-1" ${S.mg.page<=0?'disabled':''}>‹ Prev</button><span>Page ${S.mg.page+1} / ${pages}</span><button class="s" data-a="mgpage" data-x="1" ${S.mg.page>=pages-1?'disabled':''}>Next ›</button></div>`}
+Pg.manage=()=>`<button class="s" data-a="go" data-x="recall">‹ Recall</button><h2>Cards</h2>
+<input id="mq" type="search" placeholder="Search question, answer, topic, reference" value="${esc(S.mg.q)}" aria-label="Search cards">
+<div class="r"><select class="f" data-s="sub">${['All',...SUBJ].map(s=>`<option ${s===S.sub?'selected':''}>${esc(s)}</option>`).join('')}</select><select class="f" data-s="mgstate">${MG_STATES.map(([k,l])=>`<option value="${k}" ${S.mg.state===k?'selected':''}>${l}</option>`).join('')}</select></div>
+<div id="mgl">${mgList()}</div>`;
+
+/* ---- questions & practice ---- */
+const MODES=[['practice','Practice · unseen first'],['unseen','Unseen only'],['retry','Retry mistakes'],['sw','Sure but wrong'],['weak','Weakest topics'],['bm','Bookmarked']];
+function qBox(q,o={}){
+ const{ans=null,act='pick',sel=null}=o;
+ return`<div class="c"><small>${esc(q.s)} · ${esc(q.t)}${q.src?' · '+esc(q.src):''}</small> ${verBadge(q)}${q.ref?'<br>'+refLine(q):''}<h3>${esc(q.q)}</h3>${thumbs(q.img)}${q.o.map((x,i)=>`<button class="opt ${ans!=null?(i===q.a?'p':i===ans?'bad':''):''}" ${ans!=null?'disabled':''} ${sel===i?'aria-pressed="true" style="outline:3px solid var(--ac)"':''} data-a="${act}" data-x="${i}">${esc(x)}</button>`).join('')}</div>`}
+function quizUI(){
+ const q=db.qs[Q.list[Q.i]];
+ return`<small>${Q.i+1}/${Q.list.length}</small>`
+ +(Q.ans==null?`<div class="c"><small>How sure are you? (optional)</small><div class="chips">${CONF.map(([k,l])=>`<button class="s ${Q.cf==k?'on':''}" data-a="conf" data-x="${k}">${l}</button>`).join('')}</div></div>`:'')
+ +qBox(q,{ans:Q.ans})
+ +(Q.ans!=null?`<div class="c"><b>${Q.ans===q.a?'Correct':'Incorrect'}</b> <small>· ${Math.round((Q.ms||0)/1000)}s${Q.cf?' · '+CONF[Q.cf-1][1]:''}</small>${Q.cf==3&&Q.ans!==q.a?'<br><span class="badge bad">⚠ sure but wrong — worth a second look</span>':''}<p>${esc(q.e)}</p>${Q.ans!==q.a?'<small>Why wrong?</small><div class="chips">'+WHY.map(w=>`<button class="s ${Q.why===w?'p':''}" data-a="why" data-x="${w}">${w}</button>`).join('')+'</div>':''}<div class="r"><button class="s" data-a="bm">${q.bm?'★ Saved':'☆ Bookmark'}</button><button class="s" data-a="editQ" data-x="${q.id}">Edit</button><button class="p" data-a="next">${Q.i===Q.list.length-1?'Finish':'Next'}</button></div></div>`:'')}
+function mockPlan(){
+ const subs=SUBJ,w=GM.mockWeights(db,S.mkw,subs),avail={};live(db,'qs').filter(q=>!S.mkvo||GM.isVer(q)).forEach(q=>avail[q.s]=(avail[q.s]||0)+1);
+ const n=Math.max(5,+S.mkn||200),al=GM.allocate(n,w,avail);return{al,total:Object.values(al).reduce((a,b)=>a+b,0)}}
+Pg.practice=()=>{
+ if(E)return examUI();
+ const tl=live(db,'tests').slice().sort((a,b)=>b.date.localeCompare(a.date)),last=GM.qlast(db),mk=live(db,'qs').filter(q=>last.get(q.id)?.ok===false),bk=live(db,'qs').filter(q=>q.bm);
+ if(Q&&Q.i<Q.list.length)return quizUI();
+ if(Q){const pc=Q.list.length?Math.round(100*Q.right/Q.list.length):0;return`<h2>${Q.right}/${Q.list.length}</h2><p class="mu">${pc}% correct</p><div class="r"><button class="p" data-a="endQ">Done</button><button data-a="flowNext">Continue studying →</button></div>`}
+ const topics=S.sub==='All'?[]:[...new Set(live(db,'qs').filter(q=>q.s===S.sub).map(q=>q.t))].sort(),mp=mockPlan(),bankN=live(db,'qs').length;
+ return`<h2>Practice</h2><select data-s="mode" aria-label="Mode">${MODES.map(([k,l])=>`<option value="${k}" ${S.mode===k?'selected':''}>${l}</option>`).join('')}</select><select data-s="sub" aria-label="Subject">${['All',...SUBJ].map(s=>`<option ${s===S.sub?'selected':''}>${esc(s)}</option>`).join('')}</select>${topics.length?`<select data-s="topic" aria-label="Topic"><option value="">All topics</option>${topics.map(t=>`<option ${t===S.topic?'selected':''}>${esc(t)}</option>`).join('')}</select>`:''}
+<label><input type="checkbox" data-s="vo" ${S.vo?'checked':''}>Verified questions only</label><label>Questions<input id="qn" type="number" value="10" min="1"></label><p class="mu">${bankN} questions in bank · ${live(db,'qs').filter(q=>!last.has(q.id)).length} unseen · ${live(db,'qs').filter(GM.isVer).length} verified</p><button class="p" data-a="startQ">Start</button>
+<div class="c"><h3>Grand test</h3>+4 / −1 · 1.05 min per question · survives app restarts<label>Questions<input id="mn" type="number" value="${S.mkn||200}" min="5" max="200"></label>
+<label>Subject weighting<select data-s="mkw"><option value="even" ${S.mkw==='even'?'selected':''}>Even across subjects</option><option value="bank" ${S.mkw==='bank'?'selected':''}>Proportional to my bank</option><option value="custom" ${S.mkw==='custom'?'selected':''}>Custom weights</option></select></label>${S.mkw==='custom'?'<button class="s" data-a="mockw">Edit weights</button>':''}
+<label><input type="checkbox" id="mvo" ${S.mkvo?'checked':''}>Verified questions only</label><label><input type="checkbox" id="muf" ${S.mkuf===false?'':'checked'}>Unseen questions first</label>
+<small>This test would use ${mp.total} question${mp.total===1?'':'s'}: ${Object.entries(mp.al).filter(([,v])=>v).map(([k,v])=>esc(k)+' '+v).join(' · ')||'none yet'}</small><br><button class="p" data-a="startExam">Start grand test</button></div>
+<div class="c"><h3>Add questions &amp; cards</h3><div class="r"><button class="s" data-a="addQ">+ MCQ</button><button class="s" data-a="copyPrompt">Copy ChatGPT prompt</button></div>
+<small>Paste JSON, or choose a .json, .csv, .tsv, Anki “Notes in Plain Text” (.txt) or Anki .apkg file. Imported content is always marked <b>unverified</b> until you verify it.</small>
+<textarea id="imp" placeholder="Paste JSON array (cards or MCQs)"></textarea><input type="file" id="impf" accept=".json,.csv,.tsv,.txt,.apkg,.zip">
+<label>Default subject (for files without one)<select id="isub"><option value="">None — reject unknown subjects</option>${SUBJ.map(s=>`<option>${esc(s)}</option>`).join('')}</select></label><label><input type="checkbox" id="itv">Trust a “verified” column in my file</label><button data-a="import">Import</button>${S.imp?`<div class="c"><b>${S.imp.n} imported</b> · ${S.imp.d} duplicates · ${S.imp.bad} rejected${S.imp.note?'<br><small>'+esc(S.imp.note)+'</small>':''}${S.imp.errs.length?'<br><small>'+S.imp.errs.map(esc).join('<br>')+'</small>':''}</div>`:''}</div>
+<h3>Mistake notebook (${mk.length}) &amp; bookmarks (${bk.length})</h3>${[...mk,...bk.filter(q=>!mk.includes(q))].slice(0,20).map(q=>`<div class="c"><small>${esc(q.s)}${q.src?' · '+esc(q.src):''}${last.get(q.id)?.why?' · '+esc(last.get(q.id).why):''}${q.bm?' · ★':''}</small><br>${esc(q.q.slice(0,140))} ${thumbs(q.img)}<button class="s" data-a="editQ" data-x="${q.id}">Edit</button></div>`).join('')}
+<h3>Grand test results</h3>${tl.map(t=>`<div class="c">${esc(t.date)} · <b>${t.score}/${t.max}</b> · ${t.right}✓ ${t.wrong}✗ ${t.skip}– ${bar(Math.max(0,t.score),t.max)}${Object.entries(t.subs||{}).map(([s,v])=>`<br><small>${esc(s)}: ${v.r}/${v.r+v.w+v.k} · ${Math.round(v.ms/60000)}m</small>`).join('')}</div>`).join('')||'<p class="mu">No tests yet.</p>'}`};
+
+function examUI(){
+ const snapQ=i=>E.snap?.[i]||db.qs[i];
+ if(E.done){const r=E.res;return`<h2>${r.score}/${r.max}</h2><p>${r.right} correct · ${r.wrong} wrong · ${r.skip} skipped</p>${Object.entries(r.subs).map(([s,v])=>`<div class="c">${esc(s)}: ${v.r} right, ${v.w} wrong, ${v.k} skipped · ${Math.round(v.ms/60000)}m</div>`).join('')}<button data-a="erev">${E.rv?'Hide':'Show'} answer review</button>${E.rv?E.q.map((id,i)=>{const q=snapQ(id);return`<div class="c ${E.a[i]===q.a?'':'bad'}"><small>${i+1}. ${E.a[i]==null?'Skipped':E.a[i]===q.a?'Correct':'Wrong'}</small><br>${esc(q.q)}${thumbs(q.img)}<br>Your answer: ${E.a[i]==null?'—':esc(q.o[E.a[i]])}<br>Correct: ${esc(q.o[q.a])}<p>${esc(q.e)}</p></div>`}).join(''):''}<button class="p" data-a="closeExam">Close</button>`}
+ const q=snapQ(E.q[E.i]);
+ return`<div class="r"><b>Q ${E.i+1}/${E.q.length}</b><span id="ec"></span></div>${qBox(q,{act:'epick',sel:E.a[E.i]??null})}<div class="r"><button data-a="eclear">Clear</button><button data-a="eflag">${E.f[E.i]?'Unflag':'Mark review'}</button><button data-a="emove" data-x="${E.i-1}">‹</button><button data-a="emove" data-x="${E.i+1}">›</button></div><div class="c r">${E.q.map((_,i)=>`<button class="s ${E.a[i]!=null?'p':''}" data-a="emove" data-x="${i}">${i+1}${E.f[i]?'*':''}</button>`).join('')}</div><button data-a="esubmit">Submit test</button>`}
+
+</script>
+<script>
+(globalThis.__B=globalThis.__B||[]).push('a57e0584');
+/* More menu, Planner, Audit, Analytics, personal corner, diary, search, settings. */
+Pg.more=()=>`<h2>More</h2><button class="s" data-a="qc">+ Quick capture</button>`+[['calendar','Academic calendar'],['focuspage','Focus café'],['revise','Revise Now'],['stats','Study analytics'],['manage','Manage cards'],['plan','Planner &amp; backlog'],['audit','Weekly audit &amp; scores'],['me','Notes to self &amp; letters'],['diary','Clinical diary'],['search','Search'],['settings','Settings, backup &amp; sync']].map(([k,l])=>`<button class="c" style="display:block;width:100%;text-align:left" data-a="go" data-x="${k}">${l} ›</button>`).join('');
+
+const PHASE_MODES=[['lectures','Lectures (first pass)'],['mixed','Lectures + revision + QBank'],['revision','Revision'],['qbank','QBank'],['mocks','Mock tests']];
+Pg.plan=()=>{
+ const p=P(),sj=[...new Set(live(db,'lec').filter(l=>l.min>0).map(l=>l.s))],pl=S.plan,blocks=live(db,'misc').filter(x=>x.kind==='block').sort((x,y)=>x.from.localeCompare(y.from));
+ return`<button class="s" data-a="go" data-x="more">‹ More</button><h2>Planner</h2>
+<div class="c"><small>Plans lectures, revision, QBank and mock tests together. Completed lectures are skipped; partly watched ones cost only the minutes left.</small>${sj.map(s=>`<label><input type="checkbox" class="ps" value="${esc(s)}" checked>${esc(s)}</label>`).join('')||'<p>Import lecture durations first.</p>'}
+<label>Playback speed<input id="sp" type="number" step=".25" value="1.5"></label><label>Notes/MCQ minutes per lecture<input id="ex" type="number" value="30"></label><label>Posting hours to subtract<input id="po" type="number" value="0" step=".5"></label>
+<label>Rest weekdays (0=Sun)<input id="rs" value="0"></label><label>Catch-up weekdays (no new lectures)<input id="cu" value="6"></label>
+<label>Revision-queue minutes per day (0 = off)<input id="rvm" type="number" value="30"></label><label>QBank questions per day (0 = off)<input id="qbq" type="number" value="20"></label>
+<label>Mock-test weekdays (e.g. 6)<input id="mkd" value="6"></label><label>Mock size (questions; auto-fits the day)<input id="mkq" type="number" value="200"></label>
+<label>Last study day<input id="en" type="date" value="${p.exam?GM.shift(p.exam,-7):''}"></label><small>Daily hours come from your profile (${p.hours}h). Phase blocks below change what a stretch of days is for.</small><button class="p" data-a="preview">Preview</button></div>
+${pl?`<div class="c">${pl.tasks.length} items: ${Object.entries(pl.counts).map(([k,v])=>`${TK[k]||''} ${v} ${({lec:'lecture slots',rev:'revision queues',rvs:'revision blocks',qb:'QBank sets',mock:'mock items'})[k]}`).join(' · ')} · ${pl.missed.length} lectures do not fit.${pl.tasks.length?'<br><button class="p" data-a="commit">Add to checklist</button>':''}</div>`:''}
+<h3>Phases, postings &amp; leave</h3><button class="s" data-a="addBlock">+ Block</button>${blocks.map(b=>`<div class="c">${b.t=='phase'?'🗺':b.t=='leave'?'🏖':'🏥'} ${esc(b.label)}${b.t==='phase'?` <span class="badge">${esc((PHASE_MODES.find(m=>m[0]===(b.mode||'lectures'))||[])[1]||'Lectures')}</span>`:''} · ${esc(b.from)} → ${esc(b.to)}${b.h?' · −'+b.h+'h/day':''} <button class="s" data-a="editBlock" data-x="${b.id}">Edit</button></div>`).join('')}
+<div class="c"><h3>Backlog rescue</h3>${live(db,'tasks').filter(t=>!t.done&&t.date<day()).length} overdue<label>Max moved per day<input id="rc" type="number" value="3"></label><button data-a="rescue">Redistribute from today</button></div><button data-a="ics">Export .ics</button>`};
+
+Pg.audit=()=>{
+ const a=GM.audit(db,day()),en=live(db,'misc').filter(x=>x.kind==='energy').sort((x,y)=>y.date.localeCompare(x.date)).slice(0,14),pri=kv(db,'prio',{}),mn={};let pt=0;
+ live(db,'sess').filter(x=>x.d>=GM.shift(day(),-29)).forEach(x=>{mn[x.s||'Untagged']=(mn[x.s||'Untagged']||0)+x.m});Object.values(pri).forEach(v=>pt+=+v||0);
+ const mk=live(db,'marks').slice().sort((x,y)=>x.date.localeCompare(y.date));
+ return`<button class="s" data-a="go" data-x="more">‹ More</button><h2>Weekly audit</h2><div class="c">Tasks ${a.done}/${a.planned} done · ${a.late} done late · ${a.moved} rescheduled${a.sleep!=null?`<br>Sleep ${a.sleep.toFixed(1)}h · energy ${a.energy.toFixed(1)}/5`:''}</div>
+<div class="c"><h3>Hours by subject</h3>${Object.entries(a.min).map(([s,m])=>`${esc(s)}: ${(m/60).toFixed(1)}h<br>`).join('')||'<span class="mu">No focus sessions logged.</span>'}</div>
+<div class="c"><h3>MCQ accuracy</h3>${Object.entries(a.acc).map(([s,v])=>`${esc(s)}: ${Math.round(100*v.r/v.n)}% (${v.n})<br>`).join('')||'<span class="mu">No attempts this week.</span>'}<br><button class="s" data-a="go" data-x="stats">Topic-wise analytics</button></div>
+<h3>Performance journal</h3><div class="c">${GM.journal(db).slice(-12).map(j=>`${esc(j.date)} ${j.ext?'📝':'🧪'} ${esc(j.name)} · ${j.pct}%${bar(j.pct,100)}`).join('')||'<span class="mu">No scores yet.</span>'}</div>
+<h3>Subject priority (30 days)</h3><div class="c">${SUBJ.filter(x=>pri[x]||mn[x]).map(x=>`${esc(x)}: ${((mn[x]||0)/60).toFixed(1)}h · target share ${pt?Math.round(100*(pri[x]||0)/pt):0}%<br>`).join('')||'<span class="mu">Set priorities to compare.</span>'}<br><button class="s" data-a="prio">Set priorities (0–5)</button></div>
+<h3>Sleep &amp; energy</h3><div class="c">${en.map(x=>`${esc(x.date)}: ${x.sleep}h · energy ${x.energy}/5<br>`).join('')||'<span class="mu">No entries.</span>'}</div>
+<h3>External results (manual)</h3><button class="s" data-a="addMark">+ Score</button>${mk.map(m=>`<div class="c">${esc(m.date)} ${esc(m.name)}: ${m.score}/${m.max}${bar(Math.max(0,m.score),m.max)}<button class="s" data-a="editMark" data-x="${m.id}">Edit</button></div>`).join('')}`};
+
+/* ---- analytics: topic accuracy, weekly trend, calibration, sure-but-wrong ---- */
+const accTxt=a=>a==null?'—':Math.round(a*100)+'%';
+Pg.stats=()=>{
+ const ov=GM.overall(db),A=GM.aggregate(db),wk=GM.weekly(db,12),rows=GM.topicRows(db,{minN:S.stmin,sub:S.stsub}).slice(0,15),cal=GM.calibration(db),sw=GM.sureWrong(db,10),jr=GM.journal(db).slice(-12);
+ const tm=Object.values(A.time).reduce((o,b)=>({n:o.n+b.n,ms:o.ms+b.ms}),{n:0,ms:0}),subs=Object.entries(A.subj).filter(([k])=>k!=='?').sort((a,b)=>a[1].r/a[1].n-b[1].r/b[1].n);
+ const bars=wk.map(w=>`<i class="${w.acc==null?'na':''}" style="height:${w.acc==null?3:Math.max(3,Math.round(w.acc*100))}%" title="${w.wk}: ${w.n?Math.round(w.acc*100)+'% of '+w.n:'no attempts'}"></i>`).join('');
+ const line=jr.length>1?(()=>{const pts=jr.map((j,i)=>`${(i/(jr.length-1))*296+2},${96-j.pct*.92}`).join(' ');return`<svg class="svg-line" viewBox="0 0 300 100" role="img" aria-label="Test score trend"><polyline fill="none" stroke="var(--ac)" stroke-width="2.5" points="${pts}"/></svg><small>${jr.length} tests · latest ${jr.at(-1).pct}%</small>`})():'<span class="mu">Take two or more tests to see a trend.</span>';
+ const trend=wk.filter(w=>w.n).length>=2?(()=>{const f=wk.filter(w=>w.n),a=f.slice(0,Math.ceil(f.length/2)),b=f.slice(Math.ceil(f.length/2)),m=x=>x.reduce((s,w)=>s+w.r,0)/Math.max(1,x.reduce((s,w)=>s+w.n,0)),d=Math.round((m(b)-m(a))*100);return` · ${d>=0?'▲':'▼'} ${Math.abs(d)} pts vs earlier`})():'';
+ return`<button class="s" data-a="go" data-x="more">‹ More</button><h2>Study analytics</h2>
+<div class="g"><div class="c"><span class="big">${accTxt(ov.acc)}</span><br>accuracy · ${ov.n} attempts</div><div class="c"><span class="big">${tm.n?Math.round(tm.ms/tm.n/1000)+'s':'—'}</span><br>avg per question</div></div>
+<div class="c"><h3>Weekly accuracy (12 weeks)${trend}</h3><div class="bars" role="img" aria-label="Weekly accuracy bars">${bars}</div><small>${wk[0].wk} → ${wk.at(-1).wk}</small></div>
+<div class="c"><h3>Test score trend</h3>${line}</div>
+<div class="c"><h3>Weakest topics</h3><div class="r"><select class="f" data-s="stsub">${['All',...SUBJ].map(s=>`<option ${s===S.stsub?'selected':''}>${esc(s)}</option>`).join('')}</select><select class="f" data-s="stmin">${[1,3,5,10].map(n=>`<option value="${n}" ${+S.stmin===n?'selected':''}>min ${n} attempts</option>`).join('')}</select></div>
+${rows.map(t=>`<div class="row" style="margin:8px 0"><div class="grow"><small>${esc(t.s)}</small><br>${esc(t.t)}${bar(t.r,t.n)}<small>${accTxt(t.acc)} · ${t.r}/${t.n}</small></div><button class="s" data-a="drill" data-x="${esc(t.s)}|${esc(t.t)}">Drill</button></div>`).join('')||'<p class="mu">Not enough attempts yet.</p>'}</div>
+<div class="c"><h3>Subjects</h3>${subs.map(([s,v])=>`${esc(s)}: ${accTxt(v.r/v.n)} (${v.n})${bar(v.r,v.n)}`).join('')||'<span class="mu">No attempts yet.</span>'}</div>
+<div class="c"><h3>Confidence calibration</h3>${cal.map(c=>`${CONF[c.k-1][1]}: ${accTxt(c.acc)} (${c.n})${bar(c.acc==null?0:c.acc*100,100)}`).join('')}<small>${cal[2].n>=5&&cal[2].acc!=null&&cal[2].acc<.7?'⚠ When you feel “sure” you are right only '+accTxt(cal[2].acc)+' of the time.':'Tap Guess / Unsure / Sure before answering to build this picture.'}</small></div>
+<div class="c"><h3>Sure but wrong (${A.swn})</h3>${sw.map(x=>{const q=db.qs[x.q];return q?`<div class="row" style="margin:6px 0"><div class="grow"><small>${esc(q.s)} · ${esc(q.t)}</small><br>${esc(q.q.slice(0,120))}</div><button class="s" data-a="editQ" data-x="${q.id}">Open</button></div>`:''}).join('')||'<span class="mu">None recorded.</span>'}${A.swn?'<button class="p" data-a="drill" data-x="sw">Practise sure-but-wrong</button>':''}</div>`};
+
+Pg.me=()=>{const td=day();return`<button class="s" data-a="go" data-x="more">‹ More</button><h2>My little corner 🧁</h2><div class="r"><button class="s" data-a="addSt">🧁 New sticky</button><button class="s" data-a="addLetter">💌 Write a letter</button></div><div class="g">${live(db,'sticky').slice().sort((a,b)=>(b.pin||0)-(a.pin||0)).map(s=>`<div class="st" style="background:${COL[s.col%5]}"><span class="sticker">${['🧁','🎀','🌷','♡','🍒'][s.col%5]||'🧁'}</span>${s.pin?'📌 ':''}${esc(s.text)}<br><button class="s" data-a="editSt" data-x="${s.id}">Edit</button></div>`).join('')}</div>${live(db,'letters').slice().sort((a,b)=>a.date.localeCompare(b.date)).map(l=>`<div class="c envelope">💌 ${esc(l.title)} <small>${esc(l.date)}</small>${l.date>td?'<p>Sealed until '+esc(l.date)+'</p>':'<p>'+esc(l.text)+'</p><button class="s" data-a="editLetter" data-x="'+l.id+'">Edit</button>'}</div>`).join('')}<h3>Doubt parking lot</h3>${live(db,'misc').filter(x=>x.kind==='doubts').map(x=>`<div class="c"><small>${esc(x.subject||'')}</small> ${esc(x.title)}<p>${esc(x.text)}</p><button class="s" data-a="editMisc" data-x="${x.id}">Edit</button></div>`).join('')||'<p class="mu">Nothing parked.</p>'}<h3>Brain dump</h3><button class="s" data-a="addNote">+ Note</button>${live(db,'notes').map(n=>`<div class="c">${esc(n.text)}${thumbs(n.img)}<br><button class="s" data-a="editNote" data-x="${n.id}">Edit</button></div>`).join('')}`};
+Pg.diary=()=>`<button class="s" data-a="go" data-x="more">‹ More</button><h2>Clinical diary</h2><small>Anonymised only — no names, IDs or identifiable images.</small><br><button class="s" data-a="addDiary">+ Entry</button>`+live(db,'diary').slice().sort((a,b)=>(b.date||'').localeCompare(a.date||'')).map(x=>`<div class="c"><small>${esc(x.date)}</small><h3>${esc(x.title)}</h3>${esc(x.text)}${thumbs(x.img)}<br><button class="s" data-a="editDiary" data-x="${x.id}">Edit</button></div>`).join('');
+
+/* ---- universal search: every result opens the thing it found ---- */
+const SEARCH_ACT={Card:'editCard',MCQ:'editQ',Note:'editNote',Diary:'editDiary',Lecture:'openLec',Image:'zoom',Target:'editTask',Sticky:'editSt'};
+const searchIndex=()=>[...live(db,'cards').map(c=>['Card',c.q+' '+c.a+' '+(c.ref||''),c.id]),...live(db,'qs').map(c=>['MCQ',c.q+' '+(c.o||[]).join(' ')+' '+c.e+' '+(c.ref||''),c.id]),...live(db,'notes').map(c=>['Note',c.text,c.id]),...live(db,'diary').map(c=>['Diary',c.title+' '+c.text,c.id]),...live(db,'lec').map(c=>['Lecture',c.s+' '+c.n+' '+c.res,c.id]),...live(db,'imgs').filter(i=>i.cap).map(i=>['Image',i.cap,i.id]),...live(db,'tasks').map(c=>['Target',c.name,c.id]),...live(db,'sticky').map(c=>['Sticky',c.text,c.id]),...live(db,'misc').filter(c=>c.title).map(c=>[c.kind,c.title+' '+(c.text||''),c.id])];
+function search(q){q=GM.norm(q);if(!q)return'';const r=searchIndex().filter(([k,t])=>GM.norm(t).includes(q));
+ return r.slice(0,S.srn).map(([k,t,id])=>`<button class="c" style="display:block;width:100%;text-align:left" data-a="sres" data-x="${esc(k)}|${esc(id)}"><small>${esc(k)}</small><br>${esc(t.slice(0,240))}</button>`).join('')+(r.length>S.srn?`<button data-a="srmore">Show more (${r.length-S.srn})</button>`:'')||'<p>No matches.</p>'}
+Pg.search=()=>`<button class="s" data-a="go" data-x="more">‹ More</button><h2>Search</h2><input id="sq" type="search" placeholder="Cards, MCQs, notes, diary, lectures, targets" value="${esc(S.q)}"><div id="sr"></div>`;
+
+Pg.settings=()=>{
+ const p=P(),cf=Object.values(meta.conf),dc=GM.detailCount(db),sm=live(db,'hist').length-dc;
+ return`<button class="s" data-a="go" data-x="more">‹ More</button><h2>Settings</h2><div class="c"><button data-a="profile">Profile, theme, scheduling &amp; exam date</button><br><small>Theme: ${esc((THEMES.find(t=>t[0]===(p.theme||'auto'))||[])[1]||'')}</small></div>
+<div class="c"><h3>Wallpaper wardrobe</h3><div class="w"><button data-a="wp" data-x="default">Default</button><button data-a="wp" data-x="plain">Plain</button>${Object.keys(PAT).map(k=>`<button data-a="wp" data-x="pat:${k}">${k}</button>`).join('')}${wp.items.map(x=>`<button data-a="wp" data-x="${x.id}"><img src="${esc(x.data)}" alt="Uploaded wallpaper" style="width:70px;height:60px;object-fit:cover"></button>`).join('')}</div><label>Upload<input type="file" id="wpf" accept="image/*"></label><label>Wallpaper visibility<input type="range" id="wpo" min=".15" max="1" step=".05" value="${wp.opacity}"></label><label>Text readability (calm the wallpaper)<input type="range" id="wps" min="0" max=".9" step=".05" value="${wp.scrim??.35}"></label>${wp.items.some(x=>x.id===wp.selected)?'<button data-a="wpdel">Remove selected</button>':''}</div>
 <div class="c"><h3>Backup &amp; restore</h3><p class="mu">Restore merges: newer records win and nothing is deleted. A recovery copy is taken first.</p><button data-a="backup">Download backup</button><label>Restore<input type="file" accept=".json" id="rsf"></label><button data-a="snap">Create recovery checkpoint</button><button data-a="ics">Export .ics</button></div>
 <div class="c"><h3>Cloud sync</h3>${user?`${esc(user.email)}<br><small>${meta.last?'Last sync '+new Date(meta.last).toLocaleString():'Not synced yet'}${S.err?' · '+esc(S.err):''}</small><div class="r"><button data-a="sync">Sync now</button><button data-a="logout">Sign out</button></div><button data-a="legacy">Import old cloud data (non-destructive)</button>`:'<input id="em" type="email" placeholder="Email"><input id="pw" type="password" placeholder="Password"><button class="p" data-a="login">Sign in</button>'}</div>
-${cf.length?`<div class="c bad"><h3>${cf.length} conflicts</h3><button class="s" data-a="newest">Newest wins for all</button>${cf.map(c=>`<div class="c">${esc(c.c)}<br><small>${esc(GM.stable(c.remote).slice(0,140))}</small><div class="r"><button class="s" data-a="mine" data-x="${esc(c.k)}">Keep mine</button><button class="s" data-a="theirs" data-x="${esc(c.k)}">Keep theirs</button></div></div>`).join('')}</div>`:''}
-<div class="c"><h3>Storage</h3><small>${live(db,'imgs').length} images cached · ${meta.upq.length} waiting to upload</small><br><button data-a="gcImg">Clean unused images</button></div>`};
-Pg.settings.__=1;
-function render(){let n=['today','lib','recall','practice','more'],ic=['☀','▤','◇','✓','⋯'],lb=['Home','Library','Recall','Quiz','More'];$('nav').innerHTML=n.map((k,i)=>`<button class="${S.page===k||(k==='more'&&!n.includes(S.page))?'on':''}" data-a="go" data-x="${k}"><b>${ic[i]}</b>${lb[i]}</button>`).join('');let a=$('app');let st=a.scrollTop;a.innerHTML=Pg[S.page]();if(S.err&&S.page==='today')a.insertAdjacentHTML('afterbegin',`<div class="c bad">${esc(S.err)}</div>`);hydrate();bind()}
-function bind(){let s=$('sq');if(s){let t;s.oninput=()=>{clearTimeout(t);t=setTimeout(()=>{S.q=s.value;$('sr').innerHTML=search(S.q)},200)};if(S.q)$('sr').innerHTML=search(S.q)}
- $('wpf')&&($('wpf').onchange=async e=>{let f=e.target.files[0];if(!f)return;let{blob}=await squash(f,1400,.8),id=uid(),r=new FileReader();r.onload=async()=>{wp.items.push({id,data:r.result});wp.selected=id;await Pt('state','wallpapers',wp);wall();render()};r.readAsDataURL(blob)});
- $('wpo')&&($('wpo').oninput=e=>{wp.opacity=+e.target.value;wall()},$('wpo').onchange=()=>Pt('state','wallpapers',wp));
- $('rsf')&&($('rsf').onchange=async e=>{try{let o=JSON.parse(await e.target.files[0].text());if(!GM.validBackup(o))throw 0;await snap('Before restore');let r=GM.mergeBackup(db,o);for(let[id,u]of Object.entries(o._img||{}))if(/^data:image\/jpeg;base64,/.test(u)&&!(await G('blobs',id).catch(()=>null))){await Pt('blobs',id,await (await fetch(u)).blob());if(!meta.upq.includes(id))meta.upq.push(id)}save();toast('Restored '+r.n+' records'+(r.bad.length?' · skipped '+r.bad.length+' invalid ('+r.bad.slice(0,2).join('; ')+')':''));render()}catch{toast('Invalid backup — nothing changed')}});
- if(S.page==='today'||S.page==='practice')tick()}
-const idx=()=>[...live(db,'cards').map(c=>['Card',c.q+' '+c.a]),...live(db,'qs').map(c=>['MCQ',c.q+' '+(c.o||[]).join(' ')+' '+c.e]),...live(db,'notes').map(c=>['Note',c.text]),...live(db,'diary').map(c=>['Diary',c.title+' '+c.text]),...live(db,'lec').map(c=>['Lecture',c.s+' '+c.n+' '+c.res]),...live(db,'imgs').filter(i=>i.cap).map(i=>['Image',i.cap]),...live(db,'misc').filter(c=>c.title).map(c=>[c.kind,c.title+' '+(c.text||'')])];
-const search=q=>{q=GM.norm(q);if(!q)return'';let r=idx().filter(([k,t])=>GM.norm(t).includes(q)).slice(0,50);return r.map(([k,t])=>`<div class="c"><small>${k}</small><br>${esc(t.slice(0,240))}</div>`).join('')||'<p>No matches.</p>'};
-function tick(){let fo=kv(db,'focus',null),f=$('fc'),e=$('ec');if(f&&fo?.end){let n=Math.max(0,Math.ceil((fo.end-Date.now())/1000));f.textContent=String(Math.floor(n/60)).padStart(2,'0')+':'+String(n%60).padStart(2,'0');if(!n)A.focus()}if(E&&!E.done){let n=Math.max(0,Math.ceil((E.end-Date.now())/1000));if(e)e.textContent=Math.floor(n/60)+':'+String(n%60).padStart(2,'0')+' left';if(!n)A.esubmit(1)}}
-setInterval(tick,1000);
-/* actions */
-const touch=(c,id,f)=>{let r=db[c][id];if(r&&!r._d){f(r);r.u=Date.now()}};
+${cf.length?`<div class="c bad"><h3>${cf.length} conflicts</h3><button class="s" data-a="newest">Newest wins for all</button>${cf.map(c=>`<div class="c">${esc(c.c)}<br><small>${esc(c.remote?.n||c.remote?.name||c.remote?.title||c.remote?.q||c.remote?.text||'Saved record')}<br>Phone: ${db[c.c]?.[c.i]? (db[c.c][c.i].st?.[0]?'completed':db[c.c][c.i]._d?'deleted':'saved'):'not present'} · Cloud: ${c.remote?.st?.[0]?'completed':c.remote?._d?'deleted':'saved'}</small><div class="r"><button class="s" data-a="mine" data-x="${esc(c.k)}">Keep mine</button><button class="s" data-a="theirs" data-x="${esc(c.k)}">Keep theirs</button></div></div>`).join('')}</div>`:''}
+<div class="c"><h3>Storage</h3><small>${live(db,'imgs').length} images cached · ${meta.upq.length} waiting to upload<br>${dc} detailed question attempts · ${sm} compact daily summaries</small><br><button data-a="gcImg">Clean unused images</button><button data-a="compact">Compact attempts older than 120 days</button><small>Compaction keeps every total, trend and each question’s latest result; it only folds old per-attempt rows into daily summaries.</small></div>
+<div class="c"><h3>About this build</h3><small>Build ${esc(window.__BUILD||'dev')} · storage: per-collection IndexedDB · tests were run against a simulated Supabase and desktop Chromium, not a live project or an iPhone.</small></div>`};
+
+</script>
+<script>
+(globalThis.__B=globalThis.__B||[]).push('a57e0584');
+/* Actions: navigation, study flow, lectures, revision, tasks, flashcards, personal features. */
+const logAct=(s,suffix)=>{const id='g'+GM.h(day()+'|'+s+' · '+suffix);put(db,'logs',{id,d:day(),x:s+' · '+suffix,n:(db.logs[id]?.n||0)+1})};
 const lecF=l=>[F('n','Title',l.n),F('min','Minutes',l.min,'number'),F('cat','Module',l.cat),F('res','Resume at (platform / timestamp)',l.res),F('lk','Link',l.lk),F('rs','Minutes watched so far (resume point)',l.rs||0,'number'),F('img','Images / diagrams',l.img,'img'),F('rev','Next revision',l.rev?day(l.rev):'','date'),...['Lecture watched','Notes completed','MCQs attempted','First revision','Second revision','Final revision'].map((t,i)=>F('s'+i,t,l.st[i],'chk'))];
-const cardF=(s,t,q,a,im)=>[F('s','Subject',s,'sel',SUBJ),F('t','Chapter',t),F('q','Question',q,'area'),F('a','Answer',a,'area'),F('img','Images',im,'img')];
-const A={
-heatday(d){let rows=[...live(db,"tasks").filter(t=>t.done&&t.cd===d).map(t=>t.name),...live(db,"logs").filter(t=>t.d===d).map(t=>t.x),...live(db,"sess").filter(t=>t.d===d).map(t=>`${t.s||"Focus"}: ${t.m} min`)];let h=live(db,"hist").filter(t=>t.d===d);form(d,[F("details","Study activity",[...new Set(rows),`${h.length} MCQs attempted`].join("\n"),"area")],()=>{});$("f_details").readOnly=true},
-go(x){if(Q&&S.page==='practice'&&x!=='practice'&&Q.i<Q.list.length&&!confirm('Leave this quiz?'))return;if(x!=='practice')Q=null;if(x==='lib')S.lib=null;S.page=x;S.flip=0;S.plan=null;render();scrollTo(0,0)},
-open(x){S.lib=x||null;render()},
-tick(id){touch('tasks',id,t=>{t.done=!t.done;t.cd=t.done?day():''});let t=db.tasks[id];if(t.lid)touch('lec',t.lid,l=>{l.st[0]=t.done;l.rev=t.done&&!l.rev?Date.now()+864e5:l.rev;});save();render()},
-watch(id){touch('lec',id,l=>{l.st[0]=!l.st[0];if(l.st[0]&&!l.rev)l.rev=Date.now()+864e5;if(l.st[0])GM.put(db,'logs',{id:'g'+GM.h(day()+'|'+l.s+' · '+l.n),d:day(),x:l.s+' · '+l.n+' · lecture',n:1})});for(let t of live(db,'tasks').filter(t=>t.lid===id))touch('tasks',t.id,r=>{r.done=db.lec[id].st[0];r.cd=r.done?day():''});save();render()},
-editLec(id){let l=db.lec[id];form('Lecture',lecF(l),o=>{touch('lec',id,r=>{Object.assign(r,{n:o.n,min:o.min,cat:o.cat,res:o.res,lk:o.lk,rs:o.rs,img:o.img});r.st=[0,1,2,3,4,5].map(i=>o['s'+i]);r.rev=o.rev?new Date(o.rev+'T09:00').getTime():0})},()=>rm(db,'lec',id))},
-addLec(){form('Add lecture / chapter',[F('n','Title'),F('min','Minutes (0 for checklist-only)',0,'number'),F('cat','Module')],o=>{if(!o.n.trim())return false;let id=ids.lec(S.lib,o.n);if(db.lec[id]&&!db.lec[id]._d){toast('Lecture already exists');return false}put(db,'lec',{id,s:S.lib,n:o.n.trim(),min:o.min||0,cat:o.cat,st:[0,0,0,0,0,0].map(Boolean),rev:0,ri:0,pat:'',res:'',ix:5000+Object.keys(db.lec).length})})},
-addMisc(k){form('Add '+k,[F('title','Title'),F('text','Link / notes','','area')],o=>{put(db,'misc',{kind:k,subject:S.lib,title:o.title,text:o.text})})},
-editMisc(id){let x=db.misc[id];form('Edit',[F('title','Title',x.title),F('text','Notes',x.text,'area')],o=>touch('misc',id,r=>Object.assign(r,o)),()=>rm(db,'misc',id))},
-addTask(){form('Study target',[F('name','Target'),F('date','Date',day(),'date')],o=>{if(!o.name.trim())return false;put(db,'tasks',{name:o.name,date:o.date,done:false,cd:'',od:'',ls:'',lid:''})})},
-editTask(id){let t=db.tasks[id];form('Edit target',[F('name','Target',t.name),F('date','Date',t.date,'date')],o=>touch('tasks',id,r=>Object.assign(r,o)),()=>rm(db,'tasks',id))},
-energy(){put(db,'misc',{id:'oe'+day(),kind:'energy',date:day(),sleep:+$('sl').value,energy:+$('en').value});save();toast('Logged')},
-focus(){let fo=kv(db,'focus',null);if(fo&&fo.end){let m=Math.max(1,Math.round((Math.min(Date.now(),fo.end)-fo.start)/6e4));put(db,'sess',{d:day(),m,s:fo.s==='Untagged'?'':fo.s});GM.setKv(db,'focus',null)}else GM.setKv(db,'focus',{start:Date.now(),end:Date.now()+(+$('fm').value)*6e4,s:$('fs').value});save();render()},
-flip(){S.flip=!S.flip;render()},
-rate(i){let c=db.cards[S.card];if(S.viva){S.card=null;S.flip=0;return render()}let n=GM.sm2(c,+i);Object.assign(c,{ef:n.ef,reps:n.reps,iv:n.iv,due:n.due,fr:n.fr,u:Date.now()});GM.put(db,'logs',{id:'g'+GM.h(day()+'|'+c.s+' · card'),d:day(),x:c.s+' · flashcard',n:(db.logs['g'+GM.h(day()+'|'+c.s+' · card')]?.n||0)+1});S.card=null;S.flip=0;save();render()},
-addCard(){form('New card',cardF(S.sub==='All'?SUBJ[0]:S.sub,'','','',[]),o=>{if(!o.q.trim()||!o.a.trim())return false;if(db.cards[ids.card(o.s,o.q)]&&!db.cards[ids.card(o.s,o.q)]._d){toast('Card already exists');return false}put(db,'cards',{id:ids.card(o.s,o.q),s:o.s,t:o.t||'General',q:o.q,a:o.a,img:o.img,due:0,reps:0,iv:0,ef:2.5,fr:''})})},
-editCard(id){let c=db.cards[id];form('Edit card',cardF(c.s,c.t,c.q,c.a,c.img),o=>touch('cards',id,r=>Object.assign(r,o)),()=>rm(db,'cards',id))},
-addQ(){form('New MCQ',qF({s:'Anatomy',t:'',q:'',o:['','','',''],a:0,e:'',src:SRC[0],img:[]}),o=>saveQ(o))},
-editQ(id){form('Edit MCQ',qF(db.qs[id]),o=>saveQ(o,id),()=>rm(db,'qs',id))},
-startQ(){let n=+$('qn').value||10,f=q=>S.sub==='All'||q.s===S.sub,l=live(db,'qs').filter(f);if(S.mode==='retry'||S.mode==='bm'){let last=new Map();live(db,'hist').sort((a,b)=>(a.d+a.ts).toString().localeCompare(b.d+b.ts)).forEach(h=>last.set(h.q,h.ok));l=S.mode==='bm'?l.filter(q=>q.bm):l.filter(q=>last.get(q.id)===false)}l.sort(()=>Math.random()-.5);if(!l.length)return toast('No matching questions');Q={list:l.slice(0,n).map(q=>q.id),i:0,ans:null,right:0,hid:null};render()},
-daily5(){let l=GM.daily5(db,day());if(!l.length)return toast('Import questions first');Q={list:l,i:0,ans:null,right:0};S.page='practice';render()},
-pick(i){if(Q.ans!=null)return;let q=db.qs[Q.list[Q.i]];Q.ans=+i;let ok=+i===q.a;if(ok)Q.right++;else mistake(q);let h=put(db,'hist',{q:q.id,ok,s:q.s,t:q.t,d:day(),ts:Date.now(),why:''});Q.hid=h.id;save();render()},
-why(w){Q.why=w;touch('hist',Q.hid,h=>h.why=w);save();render()},
-bm(){let q=db.qs[Q.list[Q.i]];touch('qs',q.id,r=>r.bm=r.bm?0:1);save();render()},
-next(){Q.i++;Q.ans=null;Q.why=null;render()},endQ(){Q=null;render()},
-startExam(){let l=live(db,'qs');if(l.length<5)return toast('Import more questions first');let n=Math.min(200,l.length);if(n<200&&!confirm(`Only ${n} questions available. Run a ${n}-question test?`))return;l.sort(()=>Math.random()-.5);E={q:l.slice(0,n).map(q=>q.id),snap:Object.fromEntries(l.slice(0,n).map(q=>[q.id,structuredClone(q)])),a:{},f:{},t:{},i:0,ent:Date.now(),end:Date.now()+Math.round(n*1.05)*6e4,done:0};saveE();render()},
-epick(i){E.a[E.i]=+i;saveE();render()},eclear(){delete E.a[E.i];saveE();render()},eflag(){E.f[E.i]=!E.f[E.i];saveE();render()},
-emove(i){i=+i;if(i<0||i>=E.q.length)return;E.t[E.i]=(E.t[E.i]||0)+Date.now()-E.ent;E.ent=Date.now();E.i=i;saveE();render()},
-esubmit(auto){if(!auto&&!confirm('Submit test?'))return;E.t[E.i]=(E.t[E.i]||0)+Math.max(0,Math.min(Date.now(),E.end)-E.ent);let r={date:day(),right:0,wrong:0,skip:0,subs:{}};E.q.forEach((id,i)=>{let q=E.snap?.[id]||db.qs[id],v=r.subs[q.s]||={r:0,w:0,k:0,ms:0},k=E.a[i]==null?'k':E.a[i]===q.a?'r':'w';v[k]++;v.ms+=E.t[i]||0;r[k==='k'?'skip':k==='r'?'right':'wrong']++;if(k!=='k'){put(db,'hist',{q:id,ok:k==='r',s:q.s,t:q.t,d:day(),ts:Date.now(),why:''});if(k==='w')mistake(q)}});r.score=4*r.right-r.wrong;r.max=4*E.q.length;put(db,'tests',r);E.done=1;E.res=r;saveE();save();render()},
-erev(){E.rv=!E.rv;saveE();render()},
-closeExam(){E=null;Pt('state','exam',null);render()},
-why_(){},
-copyPrompt(){let p='From my notes create N MCQs/flashcards. Return only a JSON array. Flashcard {"s":"<exact subject>","t":"chapter","q":"question","a":"answer"}; MCQ {"s":"<exact subject>","t":"chapter","q":"question","o":["A","B","C","D"],"a":0,"e":"explanation"} where a is the 0-based correct option. Subjects: '+SUBJ.join(', ')+'. Source-grounded, no invented PYQs.';navigator.clipboard?.writeText(p).then(()=>toast('Prompt copied'),()=>prompt('Copy',p))},
-async import(){let raw=$('imp').value,f=$('impf').files[0];if(f)raw=await f.text();let a;try{a=JSON.parse(raw);if(!Array.isArray(a))a=[...(a.cards||[]),...(a.questions||[])]}catch{return toast('Invalid JSON — nothing imported')}let n=0,d=0,bad=0,errs=[];const L='ABCD';for(let x of a){if(x&&typeof x.a==='string'&&L.includes(x.a.trim().toUpperCase())&&x.a.length===1&&Array.isArray(x.o))x.a=L.indexOf(x.a.trim().toUpperCase());let sub=SUBJ.find(s=>GM.norm(s)===GM.norm(x?.s));let mcq=x&&Number.isInteger(x.a)&&x.a>=0&&x.a<4&&Array.isArray(x.o)&&x.o.length===4&&x.o.every(o=>typeof o==='string');let crd=x&&typeof x.a==='string'&&x.a.trim();let why=!x||typeof x!=='object'?'not an object':!sub?'unknown subject "'+x.s+'"':typeof x.q!=='string'||!x.q.trim()?'missing question text':!(mcq||crd)?(Array.isArray(x.o)?'MCQ needs 4 text options and a (0-3 or A-D)':'card needs a text answer'):'';if(why){bad++;errs.push('#'+(a.indexOf(x)+1)+': '+why);put(db,'misc',{kind:'importRejected',raw:x,why});continue}let id=mcq?ids.q(sub,x.q):ids.card(sub,x.q),c=mcq?'qs':'cards';if(db[c][id]&&!db[c][id]._d){d++;continue}put(db,c,mcq?{id,s:sub,t:String(x.t||'General'),q:x.q,o:x.o,a:x.a,e:String(x.e||''),src:SRC.slice(0,3).includes(x.src)?x.src:SRC[2]}:{id,s:sub,t:String(x.t||'General'),q:x.q,a:x.a,due:0,reps:0,iv:0,ef:2.5,fr:''});n++}save();render();toast(`${n} imported · ${d} duplicates · ${bad} rejected (kept in recovery)`+(errs.length?' — '+errs.slice(0,3).join('; '):''))},
-preview(){let sj=[...document.querySelectorAll('.ps:checked')].map(e=>e.value),p=P();if(!sj.length||!$('en').value)return toast('Pick subjects and a last study day');S.plan=GM.planner(db,{subjects:sj,cap:Math.max(30,(p.hours-+$('po').value)*60),speed:+$('sp').value||1,extra:+$('ex').value||0,start:day(),end:$('en').value,rest:$('rs').value.split(',').map(x=>x.trim()).filter(Boolean).map(Number),catchup:$('cu').value.split(',').map(x=>x.trim()).filter(Boolean).map(Number),blocks:live(db,'misc').filter(x=>x.kind==='block')});render()},
-commit(){S.plan.tasks.forEach(t=>put(db,'tasks',{...t,cd:'',od:''}));S.plan=null;save();A.go('today')},
-rescue(){let cap=Math.max(1,+$('rc').value||3),per={},td=day();live(db,'tasks').filter(t=>!t.done&&t.date>=td).forEach(t=>per[t.date]=(per[t.date]||0)+1);let d=td;live(db,'tasks').filter(t=>!t.done&&t.date<td).sort((a,b)=>a.date.localeCompare(b.date)).forEach(t=>{while((per[d]||0)>=cap)d=GM.shift(d,1);per[d]=(per[d]||0)+1;touch('tasks',t.id,r=>{r.od=r.od||r.date;r.date=d})});save();toast('Redistributed');render()},
-ics(){let L=['BEGIN:VCALENDAR','VERSION:2.0','PRODID:-//The Grey Matter//EN'],e=s=>String(s).replace(/[\\;,]/g,m=>'\\'+m).replace(/\n/g,' ');live(db,'tasks').filter(t=>!t.done&&t.date).forEach(t=>L.push('BEGIN:VEVENT','UID:'+t.id+'@greymatter','DTSTAMP:20260101T000000Z','DTSTART;VALUE=DATE:'+t.date.replace(/-/g,''),'SUMMARY:'+e(t.name),'END:VEVENT'));L.push('END:VCALENDAR');dl(L.join('\r\n'),'grey-matter-plan.ics','text/calendar')},
-prio(){let p=kv(db,'prio',{});form('Subject priorities',SUBJ.map(x=>F(x,x,p[x]||0,'number')),o=>{GM.setKv(db,'prio',o)})},
-addBlock(){form('Posting / leave / phase',[F('t','Type','posting','sel',['posting','leave','phase']),F('label','Label (e.g. Surgery posting, Phase 2)'),F('from','From',day(),'date'),F('to','To',day(),'date'),F('h','Hours/day lost (postings)',0,'number')],o=>{if(o.to<o.from)return false;put(db,'misc',{kind:'block',...o})})},
-editBlock(id){let b=db.misc[id];form('Block',[F('t','Type',b.t,'sel',['posting','leave','phase']),F('label','Label',b.label),F('from','From',b.from,'date'),F('to','To',b.to,'date'),F('h','Hours/day lost',b.h,'number')],o=>touch('misc',id,r=>Object.assign(r,o)),()=>rm(db,'misc',id))},
-bulk(){form('Paste lectures (Title | minutes | module, one per line)',[F('t','Lines','','area')],o=>{let n=0;o.t.split('\n').forEach(line=>{let[p,m,c]=line.split('|').map(x=>x.trim());if(!p)return;let id=ids.lec(S.lib,p);if(db.lec[id]&&!db.lec[id]._d)return;put(db,'lec',{id,s:S.lib,n:p,min:+m||0,cat:c||'',st:[0,0,0,0,0,0].map(Boolean),rev:0,ri:0,pat:'',res:'',rs:0,ix:5000+Object.keys(db.lec).length});n++});toast(n+' added')})},
-qc(){form('Quick capture',[F('k','Type','Doubt','sel',['Doubt','Note','Task','Sticky']),F('text','What?','','area')],o=>{if(!o.text.trim())return false;let t=o.text.trim();if(o.k==='Doubt')put(db,'misc',{kind:'doubts',subject:S.lib||'',title:t.slice(0,60),text:t});else if(o.k==='Note')put(db,'notes',{text:t});else if(o.k==='Sticky')put(db,'sticky',{text:t,col:Math.floor(Math.random()*5)});else put(db,'tasks',{name:t,date:day(),done:false,cd:'',od:'',ls:'',lid:''})})},
-zoom(id){let d=document.createElement('div');d.id='dlg';d.innerHTML=`<form><div style="overflow:auto;max-height:60vh;touch-action:pan-x pan-y pinch-zoom"><img data-img="${id}" id="zi" style="width:100%" alt=""></div><label>Caption<input id="zc" value="${esc(db.imgs[id]?.cap||'')}"></label><div class="r"><button type="button" id="zz">Zoom ×2</button><button class="p" type="submit">Save caption</button><button type="button" id="x">Close</button></div></form>`;document.body.append(d);hydrate();let z=0;$('zz').onclick=()=>{z=!z;$('zi').style.width=z?'200%':'100%'};$('x').onclick=()=>d.remove();d.querySelector('form').onsubmit=e=>{e.preventDefault();touch('imgs',id,r=>r.cap=$('zc').value);d.remove();save();render()}},
-async gcImg(){let used=new Set();for(let c of['cards','qs','notes','diary','lec'])live(db,c).forEach(r=>(r.img||[]).forEach(i=>used.add(i)));let n=0;for(let i of live(db,'imgs')){if(used.has(i.id))continue;rm(db,'imgs',i.id);idb.transaction('blobs','readwrite').objectStore('blobs').delete(i.id);meta.upq=meta.upq.filter(x=>x!==i.id);delete urls[i.id];if(user)client.storage.from('grey-matter-images').remove([user.id+'/'+i.id+'.jpg']).catch(()=>{});n++}save();toast(n+' unused images removed');render()},
-async legacy(){if(!user)return toast('Sign in first');let old={},o2={};let a=await client.from('grey_matter_data').select('*');if(a.data?.length){let row=[...a.data].sort((x,y)=>String(y.updated_at||'').localeCompare(String(x.updated_at||'')))[0];if(row.data&&typeof row.data==='object')old=row.data}if(a.error)return toast('Legacy data read failed: '+a.error.message);let b=await client.from('grey_matter_records').select('*').limit(1000);if(b.error)return toast('Legacy records read failed: '+b.error.message);if(b.data?.length===1000)return toast('Legacy records may be truncated. Restore your exported V60 backup instead.');let sk=0;for(let r of b.data||[]){if(r.deleted)continue;let p=r.payload;if(r.collection==='@settings'){o2[r.record_id]=p}else if(p!==undefined&&p!==null){if(p&&typeof p==='object')delete p._syncId;(o2[r.collection]||=[]).push(p)}}for(let k of['cards','questions','tasks']){old[k]||=[];o2[k]||=[]}let m1=GM.migrate(old),m2=GM.migrate({...o2,modules:old.modules||{}});if(!GM.validBackup(old)||!(a.data?.length||(b.data||[]).length))return toast('No legacy cloud data found');await snap('Before legacy import');let r1=GM.mergeBackup(db,m1),r2=GM.mergeBackup(db,m2);save();render();toast('Legacy import: '+(r1.n+r2.n)+' records merged, '+(r1.bad.length+r2.bad.length)+' skipped. Old tables untouched.')},
-addMark(){form('Score',[F('name','Test name'),F('date','Date',day(),'date'),F('score','Marks',0,'number'),F('max','Maximum',800,'number')],o=>{if(!o.name||!(o.max>0))return false;put(db,'marks',o)})},
-editMark(id){let m=db.marks[id];form('Score',[F('name','Test name',m.name),F('date','Date',m.date,'date'),F('score','Marks',m.score,'number'),F('max','Maximum',m.max,'number')],o=>touch('marks',id,r=>Object.assign(r,o)),()=>rm(db,'marks',id))},
-addSt(){form('Sticky note',[F('text','Note','','area'),F('col','Colour 1–5',1,'number'),F('pin','Pin to top',false,'chk')],o=>{put(db,'sticky',{text:o.text,pin:o.pin,col:((o.col||1)-1+5)%5})})},
-editSt(id){let s=db.sticky[id];form('Sticky note',[F('text','Note',s.text,'area'),F('col','Colour 1–5',s.col+1,'number'),F('pin','Pin to top',s.pin,'chk')],o=>touch('sticky',id,r=>{r.pin=o.pin;r.text=o.text;r.col=((o.col||1)-1+5)%5}),()=>rm(db,'sticky',id))},
-addLetter(){form('Letter to future me',[F('title','Title'),F('date','Opens on',day(),'date'),F('text','Letter','','area')],o=>{put(db,'letters',o)})},
-editLetter(id){let l=db.letters[id];form('Letter',[F('title','Title',l.title),F('date','Opens on',l.date,'date'),F('text','Letter',l.text,'area')],o=>touch('letters',id,r=>Object.assign(r,o)),()=>rm(db,'letters',id))},
-addNote(){form('Note',[F('text','Note','','area'),F('img','Images',[],'img')],o=>{put(db,'notes',o)})},
-editNote(id){let n=db.notes[id];form('Note',[F('text','Note',n.text,'area'),F('img','Images',n.img,'img')],o=>touch('notes',id,r=>Object.assign(r,o)),()=>rm(db,'notes',id))},
-addDiary(){form('Diary entry',[F('title','Title'),F('date','Date',day(),'date'),F('text','Anonymised case, findings, viva points','','area'),F('img','Images',[],'img')],o=>{put(db,'diary',o)})},
-editDiary(id){let x=db.diary[id];form('Diary entry',[F('title','Title',x.title),F('date','Date',x.date,'date'),F('text','Text',x.text,'area'),F('img','Images',x.img,'img')],o=>touch('diary',id,r=>Object.assign(r,o)),()=>rm(db,'diary',id))},
-profile(){let p=P();form('Profile',[F('name','Name',p.name),F('plate','Nameplate (e.g. Dr. A · future MS)',p.plate),F('exam','Exam date',p.exam,'date'),F('hours','Daily study hours',p.hours,'number'),F('newCards','New cards per day',p.newCards,'number'),F('theme','Theme',p.theme||'auto','sel',['auto','light','dark']),F('tulips','Show tulip garden',p.tulips,'chk')],o=>{GM.setKv(db,'profile',{...p,...o});theme()})},
-wp(id){wp.selected=id;Pt('state','wallpapers',wp);wall();render()},wpdel(){wp.items=wp.items.filter(x=>x.id!==wp.selected);wp.selected='default';Pt('state','wallpapers',wp);wall();render()},
-async backup(){let o={...db,_img:{}};for(let i of live(db,'imgs')){let b=await G('blobs',i.id).catch(()=>null);if(b)o._img[i.id]=await new Promise(r=>{let f=new FileReader();f.onload=()=>r(f.result);f.readAsDataURL(b)})}dl(JSON.stringify(o),'grey-matter-backup-'+day()+'.json','application/json');lastBackup=Date.now();flush();render()},
-async snap(){await snap('Manual');toast('Checkpoint saved')},
-async login(){if(S.busy)return toast('Wait for sync to finish');if(!mkClient())return toast('Cloud library unavailable offline');let r=await client.auth.signInWithPassword({email:$('em').value,password:$('pw').value});if(r.error)return toast(r.error.message);user=r.data.user;if(meta.owner&&meta.owner!==user.id){await client.auth.signOut();user=null;return toast('This device holds another account’s data. Export a backup, clear site data, then sign in.')}await snap('Before first cloud sync');render();sync()},
-async logout(){if(S.busy)return toast('Wait for sync to finish before signing out');await flush();await client.auth.signOut();user=null;render()},
-sync(){sync(1)},
-mine(k){let c=meta.conf[k];meta.base[k]={v:c.v,h:GM.hr(c.remote)};delete meta.conf[k];save();render()},
-theirs(k){let c=meta.conf[k];GM.applyRow(db,{c:c.c,i:c.i,p:c.remote});meta.base[k]={v:c.v,h:GM.hr(c.remote)};delete meta.conf[k];save();render()},
-newest(){for(let k of Object.keys(meta.conf)){let c=meta.conf[k],l=db[c.c]?.[c.i];(l&&(l.u||0)>(c.remote.u||0)?A.mine:A.theirs)(k)}}};
-function mistake(q){let id=ids.card(q.s,q.q);if(!db.cards[id])put(db,'cards',{id,s:q.s,t:q.t,q:q.q,a:q.o[q.a]+' — '+(q.e||''),img:q.img||[],due:Date.now(),reps:0,iv:0,ef:2.5,fr:'',src:q.id})}
-const qF=q=>[F('s','Subject',q.s,'sel',SUBJ),F('t','Chapter',q.t),F('q','Question',q.q,'area'),...[0,1,2,3].map(i=>F('o'+i,'Option '+'ABCD'[i],q.o[i])),F('a','Correct (A–D)','ABCD'[q.a],'sel',['A','B','C','D']),F('e','Explanation',q.e,'area'),F('src','Source',q.src||SRC[0],'sel',SRC),F('img','Images',q.img||[],'img')];
-const saveQ=(o,id)=>{let op=[o.o0,o.o1,o.o2,o.o3];if(!o.q.trim()||op.some(x=>!x.trim()))return false;if(!id&&db.qs[ids.q(o.s,o.q)]&&!db.qs[ids.q(o.s,o.q)]._d){toast('Question already exists');return false}put(db,'qs',{id:id||ids.q(o.s,o.q),s:o.s,t:o.t||'General',q:o.q,o:op,a:'ABCD'.indexOf(o.a),e:o.e,src:o.src,img:o.img,bm:db.qs[id]?.bm||0})};
-function mkClient(){if(!client&&window.supabase)try{client=supabase.createClient('https://ajibgvxeqscsxatsmgsp.supabase.co','sb_publishable_vvsO00vfJDhT_gfZQaJ0gw_86j8Htbu')}catch{}return client}
+const cardF=c=>[F('s','Subject',c.s,'sel',SUBJ),F('t','Chapter',c.t),F('q','Question',c.q,'area'),F('a','Answer',c.a,'area'),F('ref','Source reference (book, page, URL)',c.ref||''),F('ver','Verified against a reliable source',GM.isVer(c),'chk'),F('img','Images',c.img,'img')];
+const qF=q=>[F('s','Subject',q.s,'sel',SUBJ),F('t','Chapter',q.t),F('q','Question',q.q,'area'),...[0,1,2,3].map(i=>F('o'+i,'Option '+'ABCD'[i],q.o[i])),F('a','Correct (A–D)','ABCD'[q.a],'sel',['A','B','C','D']),F('e','Explanation',q.e,'area'),F('src','Source type',q.src||SRC[0],'sel',SRC),F('ref','Source reference (book, page, URL)',q.ref||''),F('ver','Verified against a reliable source',GM.isVer(q),'chk'),F('img','Images',q.img||[],'img')];
+const saveQ=(o,id)=>{const op=[o.o0,o.o1,o.o2,o.o3];if(!o.q.trim()||op.some(x=>!x.trim()))return false;const nid=id||ids.q(o.s,o.q);
+ if(!id&&db.qs[nid]&&!db.qs[nid]._d){toast('Question already exists');return false}
+ put(db,'qs',{...(db.qs[id]||{}),id:nid,s:o.s,t:o.t||'General',q:o.q,o:op,a:'ABCD'.indexOf(o.a),e:o.e,src:o.src,ref:o.ref.trim(),ver:o.ver?1:0,img:o.img,bm:db.qs[id]?.bm||0})};
+function mistake(q){const id=ids.card(q.s,q.q);if(!db.cards[id]||db.cards[id]._d)put(db,'cards',{id,s:q.s,t:q.t,q:q.q,a:q.o[q.a]+' — '+(q.e||''),img:q.img||[],due:Date.now(),reps:0,iv:0,ef:2.5,fr:'',src:q.id,ref:q.ref||'',ver:GM.isVer(q)?1:0})}
+
+Object.assign(A,{
+ go(x){if(x==='lib')S.lib=null;const changed=S.page!==x||(x==='lib'&&S.lib);S.page=x;S.flip=0;S.plan=null;if(changed)Nav.push();render();scrollTo(0,0)},
+ open(x){S.lib=x||null;Nav.push();render()},
+ /* Start Studying: do the first step that has work left; after each step "Continue studying" calls flowNext */
+ start(){const s=nextStep();if(!s){A.go('practice');return}A.stepGo(s)},
+ flowNext(){const s=nextStep();if(!s){toast('All caught up 🎉');A.go('today');return}A.stepGo(s)},
+ stepGo(s){if(s.a==='go')A.go(s.x);else if(s.a==='daily5')A.daily5();else{A.go('today');setTimeout(()=>$('tasks')?.scrollIntoView({behavior:'smooth'}),50)}},
+ toTasks(){$('tasks')?.scrollIntoView({behavior:'smooth'})},
+ tall(){S.tall=1;render()},
+ heatday(d){const rows=[...live(db,"tasks").filter(t=>t.done&&t.cd===d).map(t=>t.name),...live(db,"logs").filter(t=>t.d===d).map(t=>t.x),...live(db,"sess").filter(t=>t.d===d).map(t=>`${t.s||"Focus"}: ${t.m} min`)];const A_=GM.aggregate(db).day[d]||{n:0};form(d,[F("details","Study activity",[...new Set(rows),`${A_.n} MCQs attempted`].join("\n"),"area")],()=>{});$("f_details").readOnly=true},
+ /* lectures & revision */
+ watch(id){touch('lec',id,l=>{l.st[0]=!l.st[0];if(l.st[0]){GM.onWatched(l);logAct(l.s+' · '+l.n,'lecture')}});for(const t of live(db,'tasks').filter(t=>t.lid===id))touch('tasks',t.id,r=>{r.done=db.lec[id].st[0];r.cd=r.done?day():''});save();render()},
+ editLec(id){const l=db.lec[id];form('Lecture',lecF(l),o=>{touch('lec',id,r=>{Object.assign(r,{n:o.n,min:o.min,cat:o.cat,res:o.res,lk:o.lk,rs:o.rs,img:o.img});r.st=[0,1,2,3,4,5].map(i=>o['s'+i]);r.rev=o.rev?new Date(o.rev+'T06:00').getTime():0})},()=>rm(db,'lec',id))},
+ addLec(){form('Add lecture / chapter',[F('n','Title'),F('min','Minutes (0 for checklist-only)',0,'number'),F('cat','Module')],o=>{if(!o.n.trim())return false;const id=ids.lec(S.lib,o.n);if(db.lec[id]&&!db.lec[id]._d){toast('Lecture already exists');return false}put(db,'lec',{id,s:S.lib,n:o.n.trim(),min:o.min||0,cat:o.cat,st:[0,0,0,0,0,0].map(Boolean),rev:0,ri:0,pat:'',res:'',ix:5000+Object.keys(db.lec).length})})},
+ bulk(){form('Paste lectures (Title | minutes | module, one per line)',[F('t','Lines','','area')],o=>{let n=0;o.t.split('\n').forEach(line=>{const[p,m,c]=line.split('|').map(x=>x.trim());if(!p)return;const id=ids.lec(S.lib,p);if(db.lec[id]&&!db.lec[id]._d)return;put(db,'lec',{id,s:S.lib,n:p,min:+m||0,cat:c||'',st:[0,0,0,0,0,0].map(Boolean),rev:0,ri:0,pat:'',res:'',rs:0,ix:5000+Object.keys(db.lec).length});n++});toast(n+' added')})},
+ revDone(x){const[id,how]=x.split('|'),l=db.lec[id];if(!l||l._d)return;const n=GM.completeRevision(l,Date.now(),how);put(db,'lec',n);
+  if(how==='ok')logAct(l.s+' · '+l.n,'revision');
+  toast(how==='ok'?(n.rev?`Done. Next revision in ${Math.round((n.rev-GM.sod(Date.now()))/864e5)} days (${lecDue(n)})`:'Done. No further revisions scheduled'):how==='weak'?'Back tomorrow for another pass':'Moved to tomorrow');save();render()},
+ rvall(){S.rvall=1;render()},
+ /* tasks */
+ tick(id){touch('tasks',id,t=>{t.done=!t.done;t.cd=t.done?day():''});const t=db.tasks[id];if(t.lid)touch('lec',t.lid,l=>{l.st[0]=t.done;if(t.done)GM.onWatched(l)});save();render()},
+ doTask(id){const t=db.tasks[id];if(!t)return;if(t.k==='rev'||t.k==='rvs')A.go('revise');else if(t.k==='mock'){S.mkn=Math.min(200,+(t.name.match(/(\d+) questions/)||[])[1]||200);A.go('practice')}else{if(t.ls)S.sub=t.ls;A.go('practice')}},
+ addTask(){form('Study target',[F('name','Target'),F('date','Date',day(),'date')],o=>{if(!o.name.trim())return false;put(db,'tasks',{name:o.name,date:o.date,done:false,cd:'',od:'',ls:'',lid:''})})},
+ editTask(id){const t=db.tasks[id];form('Edit target',[F('name','Target',t.name),F('date','Date',t.date,'date')],o=>touch('tasks',id,r=>Object.assign(r,o)),()=>rm(db,'tasks',id))},
+ energy(){put(db,'misc',{id:'oe'+day(),kind:'energy',date:day(),sleep:+$('sl').value,energy:+$('en').value});save();toast('Logged')},
+ focus(){const fo=kv(db,'focus',null);if(fo&&fo.end){const m=Math.max(1,Math.round((Math.min(Date.now(),fo.end)-fo.start)/6e4));put(db,'sess',{d:day(),m,s:fo.s==='Untagged'?'':fo.s});GM.setKv(db,'focus',null)}else GM.setKv(db,'focus',{start:Date.now(),end:Date.now()+(+$('fm').value)*6e4,s:$('fs').value});save();render()},
+ /* flashcards */
+ flip(){S.flip=!S.flip;render()},
+ rate(i){const c=db.cards[S.card];if(S.viva){S.card=null;S.flip=0;return render()}
+  const n=GM.rate(c,+i,Date.now(),GM.cfgOf(db));put(db,'cards',n);logAct(c.s,'flashcard');if(n.leech&&!c.leech)toast('🩸 Leech: this card was suspended after repeated lapses. Rewrite it in Manage cards, then unsuspend.');S.card=null;S.flip=0;save();render()},
+ suspend(id){const c=db.cards[id];if(!c)return;put(db,'cards',{...c,susp:c.susp?0:1});S.card=null;save();render()},
+ cverify(id){const c=db.cards[id];if(!c)return;put(db,'cards',{...c,ver:GM.isVer(c)?0:1});save();$('mgl')?($('mgl').innerHTML=mgList()):render()},
+ addCard(){form('New card',cardF({s:S.sub==='All'?SUBJ[0]:S.sub,t:'',q:'',a:'',img:[]}),o=>{if(!o.q.trim()||!o.a.trim())return false;const id=ids.card(o.s,o.q);if(db.cards[id]&&!db.cards[id]._d){toast('Card already exists');return false}put(db,'cards',{id,s:o.s,t:o.t||'General',q:o.q,a:o.a,ref:o.ref.trim(),ver:o.ver?1:0,src:'Own notes',img:o.img,due:0,reps:0,iv:0,ef:2.5,fr:''})})},
+ editCard(id){const c=db.cards[id];form('Edit card',cardF(c),o=>touch('cards',id,r=>Object.assign(r,{s:o.s,t:o.t,q:o.q,a:o.a,ref:o.ref.trim(),ver:o.ver?1:0,img:o.img})),()=>rm(db,'cards',id))},
+ mgpage(x){S.mg.page=Math.max(0,S.mg.page+ +x);$('mgl').innerHTML=mgList()},
+ /* misc records */
+ addMisc(k){form('Add '+k,[F('title','Title'),F('text','Link / notes','','area')],o=>{put(db,'misc',{kind:k,subject:S.lib,title:o.title,text:o.text})})},
+ editMisc(id){const x=db.misc[id];form('Edit',[F('title','Title',x.title),F('text','Notes',x.text,'area')],o=>touch('misc',id,r=>Object.assign(r,o)),()=>rm(db,'misc',id))},
+ qc(){form('Quick capture',[F('k','Type','Doubt','sel',['Doubt','Note','Task','Sticky']),F('text','What?','','area')],o=>{if(!o.text.trim())return false;const t=o.text.trim();if(o.k==='Doubt')put(db,'misc',{kind:'doubts',subject:S.lib||'',title:t.slice(0,60),text:t});else if(o.k==='Note')put(db,'notes',{text:t});else if(o.k==='Sticky')put(db,'sticky',{text:t,col:Math.floor(Math.random()*5)});else put(db,'tasks',{name:t,date:day(),done:false,cd:'',od:'',ls:'',lid:''})})},
+ zoom(id){const d=document.createElement('div');d.id='dlg';d.innerHTML=`<form><div style="overflow:auto;max-height:60vh;touch-action:pan-x pan-y pinch-zoom"><img data-img="${id}" id="zi" style="width:100%" alt=""></div><label>Caption<input id="zc" value="${esc(db.imgs[id]?.cap||'')}"></label><div class="r"><button type="button" id="zz">Zoom ×2</button><button class="p" type="submit">Save caption</button><button type="button" id="x">Close</button></div></form>`;document.body.append(d);Nav.dlgOpen();fabState();hydrate();let z=0;$('zz').onclick=()=>{z=!z;$('zi').style.width=z?'200%':'100%'};$('x').onclick=closeDlg;d.querySelector('form').onsubmit=e=>{e.preventDefault();touch('imgs',id,r=>r.cap=$('zc').value);closeDlg();save();render()}},
+ async gcImg(){const used=new Set();for(const c of['cards','qs','notes','diary','lec'])live(db,c).forEach(r=>(r.img||[]).forEach(i=>used.add(i)));let n=0;for(const i of live(db,'imgs')){if(used.has(i.id))continue;rm(db,'imgs',i.id);idb.transaction('blobs','readwrite').objectStore('blobs').delete(i.id);meta.upq=meta.upq.filter(x=>x!==i.id);delete urls[i.id];if(user)client.storage.from('grey-matter-images').remove([user.id+'/'+i.id+'.jpg']).catch(()=>{});n++}save();toast(n+' unused images removed');render()},
+ /* search */
+ sres(x){const[k,id]=x.split('|'),a=SEARCH_ACT[k];if(a)A[a](id);else if(db.misc[id]){const m=db.misc[id];m.kind==='block'?A.editBlock(id):A.editMisc(id)}},
+ openLec(id){const l=db.lec[id];if(!l)return;S.lib=l.s;S.hl=id;A.go('lib');setTimeout(()=>{$('l_'+id)?.scrollIntoView({block:'center'});S.hl=''},80)},
+ srmore(){S.srn+=50;$('sr').innerHTML=search(S.q)},
+ /* personal corner */
+ addSt(){form('Sticky note',[F('text','Note','','area'),F('col','Colour 1–5',1,'number'),F('pin','Pin to top',false,'chk')],o=>{put(db,'sticky',{text:o.text,pin:o.pin,col:((o.col||1)-1+5)%5})})},
+ editSt(id){const s=db.sticky[id];form('Sticky note',[F('text','Note',s.text,'area'),F('col','Colour 1–5',s.col+1,'number'),F('pin','Pin to top',s.pin,'chk')],o=>touch('sticky',id,r=>{r.pin=o.pin;r.text=o.text;r.col=((o.col||1)-1+5)%5}),()=>rm(db,'sticky',id))},
+ addLetter(){form('Letter to future me',[F('title','Title'),F('date','Opens on',day(),'date'),F('text','Letter','','area')],o=>{put(db,'letters',o)})},
+ editLetter(id){const l=db.letters[id];form('Letter',[F('title','Title',l.title),F('date','Opens on',l.date,'date'),F('text','Letter',l.text,'area')],o=>touch('letters',id,r=>Object.assign(r,o)),()=>rm(db,'letters',id))},
+ addNote(){form('Note',[F('text','Note','','area'),F('img','Images',[],'img')],o=>{put(db,'notes',o)})},
+ editNote(id){const n=db.notes[id];form('Note',[F('text','Note',n.text,'area'),F('img','Images',n.img,'img')],o=>touch('notes',id,r=>Object.assign(r,o)),()=>rm(db,'notes',id))},
+ addDiary(){form('Diary entry',[F('title','Title'),F('date','Date',day(),'date'),F('text','Anonymised case, findings, viva points','','area'),F('img','Images',[],'img')],o=>{put(db,'diary',o)})},
+ editDiary(id){const x=db.diary[id];form('Diary entry',[F('title','Title',x.title),F('date','Date',x.date,'date'),F('text','Text',x.text,'area'),F('img','Images',x.img,'img')],o=>touch('diary',id,r=>Object.assign(r,o)),()=>rm(db,'diary',id))},
+ addMark(){form('Score',[F('name','Test name'),F('date','Date',day(),'date'),F('score','Marks',0,'number'),F('max','Maximum',800,'number')],o=>{if(!o.name||!(o.max>0))return false;put(db,'marks',o)})},
+ editMark(id){const m=db.marks[id];form('Score',[F('name','Test name',m.name),F('date','Date',m.date,'date'),F('score','Marks',m.score,'number'),F('max','Maximum',m.max,'number')],o=>touch('marks',id,r=>Object.assign(r,o)),()=>rm(db,'marks',id))},
+ prio(){const p=kv(db,'prio',{});form('Subject priorities',SUBJ.map(x=>F(x,x,p[x]||0,'number')),o=>{GM.setKv(db,'prio',o)})},
+ profile(){const p=P();form('Profile',[F('name','Name',p.name),F('plate','Nameplate (e.g. Dr. A · future MS)',p.plate),F('exam','Exam date',p.exam,'date'),F('hours','Daily study hours',p.hours,'number'),F('newCards','New cards per day',p.newCards,'number'),F('steps','Learning steps in minutes (new cards)',p.steps??'1 10'),F('relearn','Relearning steps in minutes (after a lapse)',p.relearn??'10'),F('leech','Leech threshold (lapses before suspending)',p.leech||8,'number'),F('theme','Theme',p.theme||'auto','sel',THEMES),F('tulips','Show tulip garden',p.tulips,'chk'),F('fab','Show floating quick-add button',p.fab!==false,'chk')],o=>{GM.setKv(db,'profile',{...p,...o});theme()})},
+ wp(id){wp.selected=id;Pt('state','wallpapers',wp);wall();render()},wpdel(){wp.items=wp.items.filter(x=>x.id!==wp.selected);wp.selected='default';Pt('state','wallpapers',wp);wall();render()}
+});
+
+</script>
+<script>
+(globalThis.__B=globalThis.__B||[]).push('a57e0584');
+/* Actions: quizzes, grand tests, import, planner, backup/restore, compaction, sync conflicts. */
+const saveQuiz=()=>Pt('state','quiz',Q);
 const saveE=()=>Pt('state','exam',E);
-function dl(t,n,m){let a=document.createElement('a');a.href=URL.createObjectURL(new Blob([t],{type:m}));a.download=n;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1000)}
-document.addEventListener('click',e=>{let t=e.target.closest('[data-a]');if(t&&A[t.dataset.a])A[t.dataset.a](t.dataset.x)});
-document.addEventListener('change',e=>{let k=e.target.dataset.s;if(k){S[k]=e.target.type==='checkbox'?e.target.checked:e.target.value;S.card=null;render()}});
-/* sync: incremental pull by cursor, 3-way reconcile, batched push via gm_push RPC */
-async function sync(force){if(!user||!client||S.busy||!navigator.onLine||(!force&&document.hidden))return;if(meta.owner&&meta.owner!==user.id){S.err='This device holds another account’s data';return}meta.owner=user.id;S.busy=1;S.err='';try{let rows=[],cur=Math.max(0,(meta.seq||0)-100);for(let n=0;;n++){let r=await client.from('gm_records').select('collection,record_id,payload,version,seq').gt('seq',cur).order('seq').limit(1000);if(r.error)throw r.error;rows.push(...r.data.map(x=>({c:x.collection,i:x.record_id,p:x.payload,v:x.version,t:+x.seq})));if(r.data.length<1000)break;cur=+r.data.at(-1).seq}
- let res=GM.reconcile(db,meta.base,rows,new Set(Object.keys(meta.conf)));res.apply.forEach(r=>GM.applyRow(db,r));res.conf.forEach(c=>meta.conf[c.k]=c);if(rows.length)meta.seq=rows.reduce((m,r)=>r.t>m?r.t:m,meta.seq||0);
- for(let i=0;i<res.push.length;i+=200){let b=structuredClone(res.push.slice(i,i+200)),r=await client.rpc('gm_push',{rows:b});if(r.error)throw r.error;for(let o of r.data.ok)meta.base[GM.K(o.c,o.i)]={v:o.v,h:GM.hr(b.find(x=>x.c===o.c&&x.i===o.i).p)};for(let c of r.data.conf)meta.conf[GM.K(c.c,c.i)]={k:GM.K(c.c,c.i),c:c.c,i:c.i,remote:c.p,v:c.v}}
- await imgSync();meta.last=Date.now()}catch(e){S.err=e.message||String(e)}finally{S.busy=0;flush();if(['today','settings'].includes(S.page)&&!document.getElementById('dlg'))render()}}
-setInterval(()=>sync(),90000);addEventListener('online',()=>sync());document.addEventListener('visibilitychange',()=>{if(document.hidden)flush();else sync()});addEventListener('pagehide',flush);
-/* boot: IndexedDB v2 (same DB as before), non-destructive migration, inventory seed */
-(async()=>{try{idb=await new Promise((a,b)=>{let r=indexedDB.open('GreyMatter55',2);r.onupgradeneeded=()=>{for(let s of['state','recovery','blobs'])if(!r.result.objectStoreNames.contains(s))r.result.createObjectStore(s)};r.onsuccess=()=>a(r.result);r.onerror=()=>b(r.error);r.onblocked=()=>b(Error('Close other tabs of this app and retry'))});
- let s=await G('state','main61');if(s){db=s.db;meta={base:{},cur:'',conf:{},upq:[],...s.meta};lastBackup=s.lastBackup||0}else{let old=await G('state','main');old=old?.db||JSON.parse(localStorage.getItem('greyMatterV1')||'null');if(old){await Pt('recovery','premigration',{at:new Date().toISOString(),db:old});db=GM.migrate(old)}else{db=GM.migrate({})}}
- let w=await G('state','wallpapers').catch(()=>null);if(w)wp={items:w.items||[],selected:w.selected||'default',opacity:w.opacity??1};E=await G('state','exam').catch(()=>null);
- try{let inv=await (await fetch('inventory.json')).json();GM.seed(db,inv)}catch{}
- if(!kv(db,'profile',null))GM.setKv(db,'profile',{name:'',exam:'',hours:4,newCards:20,theme:'auto',tulips:true});
- await flush();navigator.storage?.persist?.().catch(()=>{});
- theme();wall();S.page=E&&!E.done?'practice':'today';render();window.sbReady.then(()=>{if(mkClient())client.auth.getSession().then(async r=>{if(r.data.session){user=r.data.session.user;if(meta.owner&&meta.owner!==user.id){await client.auth.signOut();user=null;S.err='Account mismatch. Export backup before switching.';render();return}sync(1)}})})}
-catch(e){$('app').innerHTML='<div class="c bad"><h2>Storage could not open</h2><p>Your data has not been touched. '+esc(e.message)+'</p><button onclick="location.reload()">Retry</button></div>'}})();
-if('serviceWorker' in navigator){let had=!!navigator.serviceWorker.controller,rl=0,ask=w=>{if(w&&had){let b=document.createElement('div');b.className='c';b.style.cssText='position:fixed;top:8px;left:8px;right:8px;z-index:40';b.innerHTML='Update ready <button class="s p" id="upd">Reload</button>';document.body.append(b);$('upd').onclick=()=>w.postMessage('skip')}};navigator.serviceWorker.register('sw.js').then(r=>{if(r.waiting)ask(r.waiting);r.addEventListener('updatefound',()=>{let w=r.installing;w.addEventListener('statechange',()=>{if(w.state==='installed')ask(w)})});r.update()}).catch(()=>{});navigator.serviceWorker.addEventListener('controllerchange',()=>{if(had&&!rl){rl=1;location.reload()}})}
-</script></body></html>
+const startQuiz=(list,mode)=>{if(!list.length){toast('No matching questions');return false}Q={list,i:0,ans:null,right:0,hid:null,cf:0,mode,t0:Date.now()};saveQuiz();S.page='practice';Nav.push();render();return true};
+const dl=(t,n,m)=>{const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([t],{type:m}));a.download=n;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1000)};
+
+Object.assign(A,{
+ /* ---- practice ---- */
+ startQ(){startQuiz(GM.pickPractice(db,{mode:S.mode,sub:S.sub,topic:S.topic,n:+$('qn').value||10,verifiedOnly:!!S.vo}),S.mode)},
+ daily5(){const l=GM.daily5(db,day());if(!l.length)return toast('Import questions first');startQuiz(l,'daily5')},
+ drill(x){if(x==='sw'){S.mode='sw';S.sub='All';S.topic='';startQuiz(GM.pickPractice(db,{mode:'sw',n:20}),'sw');return}const[s,t]=x.split('|');S.sub=s;S.topic=t;startQuiz(GM.pickPractice(db,{sub:s,topic:t,n:15}),'topic')},
+ conf(k){if(Q.ans!=null)return;Q.cf=Q.cf==k?0:+k;saveQuiz();render()},
+ pick(i){if(Q.ans!=null)return;const q=db.qs[Q.list[Q.i]],ok=+i===q.a;Q.ans=+i;Q.ms=Math.min(6e5,Date.now()-(Q.t0||Date.now()));if(ok)Q.right++;else mistake(q);
+  const rec={q:q.id,ok,s:q.s,t:q.t,d:day(),ts:Date.now(),why:'',sel:+i,ms:Q.ms};if(Q.cf)rec.cf=Q.cf;Q.hid=put(db,'hist',rec).id;saveQuiz();save();render()},
+ why(w){Q.why=w;touch('hist',Q.hid,h=>h.why=w);saveQuiz();save();render()},
+ bm(){const q=db.qs[Q.list[Q.i]];touch('qs',q.id,r=>r.bm=r.bm?0:1);save();render()},
+ next(){Q.i++;Q.ans=null;Q.why=null;Q.cf=0;Q.ms=0;Q.t0=Date.now();saveQuiz();render()},
+ endQ(){Q=null;Pt('state','quiz',null);render()},
+ editQ(id){form('Edit MCQ',qF(db.qs[id]),o=>saveQ(o,id),()=>rm(db,'qs',id))},
+ addQ(){form('New MCQ',qF({s:'Anatomy',t:'',q:'',o:['','','',''],a:0,e:'',src:SRC[0],img:[]}),o=>saveQ(o))},
+ /* ---- grand test ---- */
+ mockw(){const w=kv(db,'mockw',{});form('Mock subject weights (relative; 0 = skip)',SUBJ.map(s=>F(s,s,w[s]||0,'number')),o=>{GM.setKv(db,'mockw',o)})},
+ startExam(){
+  const n=Math.max(5,Math.min(200,+($('mn')?.value||S.mkn||200))),vo=!!$('mvo')?.checked,uf=$('muf')?!!$('muf').checked:true;S.mkvo=vo;S.mkuf=uf;S.mkn=n;
+  const pm=GM.pickMock(db,{n,weights:GM.mockWeights(db,S.mkw,SUBJ),verifiedOnly:vo,unseenFirst:uf}),m=pm.ids.length;
+  if(m<5)return toast('Import more questions first');
+  if(m<n&&!confirm(`Only ${m} questions available with these settings. Run a ${m}-question test?`))return;
+  E={q:pm.ids,snap:Object.fromEntries(pm.ids.map(id=>[id,structuredClone(db.qs[id])])),alloc:pm.alloc,a:{},f:{},t:{},i:0,ent:Date.now(),end:Date.now()+Math.round(m*1.05)*6e4,done:0};saveE();fabState();render()},
+ epick(i){E.a[E.i]=+i;saveE();render()},eclear(){delete E.a[E.i];saveE();render()},eflag(){E.f[E.i]=!E.f[E.i];saveE();render()},
+ emove(i){i=+i;if(i<0||i>=E.q.length)return;E.t[E.i]=(E.t[E.i]||0)+Date.now()-E.ent;E.ent=Date.now();E.i=i;saveE();render()},
+ esubmit(auto){if(!auto&&!confirm('Submit test?'))return;E.t[E.i]=(E.t[E.i]||0)+Math.max(0,Math.min(Date.now(),E.end)-E.ent);
+  const r={date:day(),right:0,wrong:0,skip:0,subs:{}};
+  E.q.forEach((id,i)=>{const q=E.snap?.[id]||db.qs[id],v=r.subs[q.s]||={r:0,w:0,k:0,ms:0},k=E.a[i]==null?'k':E.a[i]===q.a?'r':'w';v[k]++;v.ms+=E.t[i]||0;r[k==='k'?'skip':k==='r'?'right':'wrong']++;
+   if(k!=='k'){put(db,'hist',{q:id,ok:k==='r',s:q.s,t:q.t,d:day(),ts:Date.now()+i,why:'',sel:E.a[i],ms:Math.min(6e5,E.t[i]||0),ex:1});if(k==='w')mistake(q)}});
+  r.score=4*r.right-r.wrong;r.max=4*E.q.length;put(db,'tests',r);E.done=1;E.res=r;saveE();save();fabState();render()},
+ erev(){E.rv=!E.rv;saveE();render()},
+ closeExam(){E=null;Pt('state','exam',null);fabState();render()},
+ /* ---- import: JSON, CSV/TSV, Anki plain text, Anki .apkg ---- */
+ copyPrompt(){const p='From my notes create N MCQs/flashcards. Return only a JSON array. Flashcard {"s":"<exact subject>","t":"chapter","q":"question","a":"answer","ref":"book + page"}; MCQ {"s":"<exact subject>","t":"chapter","q":"question","o":["A","B","C","D"],"a":0,"e":"explanation","ref":"book + page"} where a is the 0-based correct option. Subjects: '+SUBJ.join(', ')+'. Source-grounded, no invented PYQs.';navigator.clipboard?.writeText(p).then(()=>toast('Prompt copied'),()=>prompt('Copy',p))},
+ async import(){
+  const f=$('impf').files[0],fb=$('isub').value||'',trust=$('itv').checked;let raw=$('imp').value,items,kind='json',note='';
+  try{
+   if(f&&/\.(apkg|zip)$/i.test(f.name)){kind='anki';const r=await GM.ankiParse(new Uint8Array(await f.arrayBuffer()));items=r.items;note=`${r.notes} Anki notes read`+(r.images?`; ${r.images} image reference${r.images>1?'s':''} not imported (add pictures from the card editor)`:'')+(r.skipped?`; ${r.skipped} empty/stub notes skipped`:'')+'. Scheduling history is not imported.'}
+   else{if(f)raw=await f.text();const t=raw.trim();
+    if(/^[\[{]/.test(t)){let a=JSON.parse(t);if(!Array.isArray(a))a=[...(a.cards||[]),...(a.questions||[])];items=a}
+    else{kind='csv';const r=GM.textToItems(raw);items=r.items;note=r.header?'':'No header row found: used first two columns as question and answer.'}}
+  }catch(e){return toast(kind==='json'?'Invalid JSON — nothing imported':'Could not read file: '+(e.message||e))}
+  const ctx={subjects:SUBJ,fallback:fb||(kind==='anki'||kind==='csv'?'':''),srcAllowed:kind==='json'?SRC_IMPORT:[...SRC_IMPORT,'Imported (unverified)'],srcDefault:kind==='json'?SRC[2]:SRC[4],trustVer:trust};
+  let n=0,d=0,bad=0,errs=[];
+  for(const[i,x]of items.entries()){
+   const r=GM.classifyItem(x,ctx);
+   if(r.why){bad++;if(errs.length<5)errs.push('#'+(i+1)+': '+r.why);if(bad<=50)put(db,'misc',{kind:'importRejected',raw:x,why:r.why});continue}
+   const c=r.kind==='mcq'?'qs':'cards',id=r.kind==='mcq'?ids.q(r.rec.s,r.rec.q):ids.card(r.rec.s,r.rec.q);
+   if(db[c][id]&&!db[c][id]._d){d++;continue}
+   put(db,c,r.kind==='mcq'?{id,...r.rec}:{id,...r.rec,due:0,reps:0,iv:0,ef:2.5,fr:''});n++}
+  S.imp={n,d,bad,errs,note};save();render();toast(`${n} imported · ${d} duplicates · ${bad} rejected`+(errs.length?' — '+errs.slice(0,3).join('; '):''))},
+ /* ---- planner ---- */
+ preview(){
+  const sj=[...document.querySelectorAll('.ps:checked')].map(e=>e.value),p=P(),list=s=>s.split(',').map(x=>x.trim()).filter(Boolean).map(Number);
+  if(!sj.length||!$('en').value)return toast('Pick subjects and a last study day');
+  S.plan=GM.planAll(db,{subjects:sj,cap:Math.max(30,(p.hours-+$('po').value)*60),speed:+$('sp').value||1,extra:+$('ex').value||0,start:day(),end:$('en').value,rest:list($('rs').value),catchup:list($('cu').value),blocks:live(db,'misc').filter(x=>x.kind==='block'),
+   revMin:Math.max(0,+$('rvm').value||0),qbQ:Math.max(0,+$('qbq').value||0),mockDays:list($('mkd').value),mockQ:Math.max(20,+$('mkq').value||200)});render()},
+ commit(){S.plan.tasks.forEach(t=>put(db,'tasks',{...t,cd:'',od:''}));S.plan=null;save();A.go('today')},
+ rescue(){const cap=Math.max(1,+$('rc').value||3),per={},td=day();live(db,'tasks').filter(t=>!t.done&&t.date>=td).forEach(t=>per[t.date]=(per[t.date]||0)+1);let d=td;
+  live(db,'tasks').filter(t=>!t.done&&t.date<td).slice().sort((a,b)=>a.date.localeCompare(b.date)).forEach(t=>{while((per[d]||0)>=cap)d=GM.shift(d,1);per[d]=(per[d]||0)+1;touch('tasks',t.id,r=>{r.od=r.od||r.date;r.date=d})});save();toast('Redistributed');render()},
+ ics(){const L=['BEGIN:VCALENDAR','VERSION:2.0','PRODID:-//The Grey Matter//EN'],e=s=>String(s).replace(/[\;,]/g,m=>'\\'+m).replace(/\n/g,' ');live(db,'tasks').filter(t=>!t.done&&t.date).forEach(t=>L.push('BEGIN:VEVENT','UID:'+t.id+'@greymatter','DTSTAMP:20260101T000000Z','DTSTART;VALUE=DATE:'+t.date.replace(/-/g,''),'SUMMARY:'+e(t.name),'END:VEVENT'));L.push('END:VCALENDAR');dl(L.join('\r\n'),'grey-matter-plan.ics','text/calendar')},
+ addBlock(){form('Posting / leave / phase',[F('t','Type','phase','sel',['phase','posting','leave']),F('label','Label (e.g. Surgery posting, Phase 2)'),F('mode','Phase mode (phases only)','lectures','sel',PHASE_MODES),F('from','From',day(),'date'),F('to','To',day(),'date'),F('h','Hours/day lost (postings)',0,'number')],o=>{if(o.to<o.from)return false;put(db,'misc',{kind:'block',...o})})},
+ editBlock(id){const b=db.misc[id];form('Block',[F('t','Type',b.t,'sel',['phase','posting','leave']),F('label','Label',b.label),F('mode','Phase mode (phases only)',b.mode||'lectures','sel',PHASE_MODES),F('from','From',b.from,'date'),F('to','To',b.to,'date'),F('h','Hours/day lost',b.h,'number')],o=>touch('misc',id,r=>Object.assign(r,o)),()=>rm(db,'misc',id))},
+ /* ---- backup / compaction ---- */
+ async backup(){const o={...db,_img:{}};for(const i of live(db,'imgs')){const b=await G('blobs',i.id).catch(()=>null);if(b)o._img[i.id]=await new Promise(r=>{const f=new FileReader();f.onload=()=>r(f.result);f.readAsDataURL(b)})}dl(JSON.stringify(o),'grey-matter-backup-'+day()+'.json','application/json');lastBackup=Date.now();flush();render()},
+ async snap(){await snap('Manual');toast('Checkpoint saved')},
+ compact(){const r=GM.compactHist(db,day(),120);save();toast(r.removed?`Folded ${r.removed} old attempts into ${r.summaries} daily summaries`:'Nothing older than 120 days to compact');render()},
+ /* ---- account & sync conflicts ---- */
+ async login(){if(S.busy)return toast('Wait for sync to finish');if(!mkClient())return toast('Cloud library unavailable offline');const r=await client.auth.signInWithPassword({email:$('em').value,password:$('pw').value});if(r.error)return toast(r.error.message);user=r.data.user;
+  if(meta.owner&&meta.owner!==user.id){await client.auth.signOut();user=null;return toast('This device holds another account’s data. Export a backup, clear site data, then sign in.')}await snap('Before first cloud sync');render();sync()},
+ async logout(){if(S.busy)return toast('Wait for sync to finish before signing out');await flush();await client.auth.signOut();user=null;render()},
+ sync(){sync(1)},
+ mine(k){const c=meta.conf[k];meta.base[k]={v:c.v,h:GM.hr(c.remote),u:c.remote?.u};delete meta.conf[k];save();render()},
+ theirs(k){const c=meta.conf[k];GM.applyRow(db,{c:c.c,i:c.i,p:c.remote});meta.base[k]={v:c.v,h:GM.hr(c.remote),u:c.remote?.u};delete meta.conf[k];save();render()},
+ newest(){for(const k of Object.keys(meta.conf)){const c=meta.conf[k],l=db[c.c]?.[c.i];(l&&(l.u||0)>(c.remote.u||0)?A.mine:A.theirs)(k)}}
+});
+
+</script>
+<script>
+(globalThis.__B=globalThis.__B||[]).push('a57e0584');
+/* Supabase: incremental pull by cursor, 3-way reconcile, batched push through the existing gm_push RPC (schema unchanged). */
+function mkClient(){if(!client&&window.supabase)try{client=supabase.createClient('https://ajibgvxeqscsxatsmgsp.supabase.co','sb_publishable_vvsO00vfJDhT_gfZQaJ0gw_86j8Htbu')}catch{}return client}
+async function sync(force){
+ if(!user||!client||S.busy||!navigator.onLine||(!force&&document.hidden))return;
+ if(meta.owner&&meta.owner!==user.id){S.err='This device holds another account’s data';return}
+ meta.owner=user.id;S.busy=1;S.err='';
+ try{
+  const rows=[];let cur=Math.max(0,(meta.seq||0)-100);
+  for(;;){const r=await client.from('gm_records').select('collection,record_id,payload,version,seq').gt('seq',cur).order('seq').limit(1000);if(r.error)throw r.error;rows.push(...r.data.map(x=>({c:x.collection,i:x.record_id,p:x.payload,v:x.version,t:+x.seq})));if(r.data.length<1000)break;cur=+r.data.at(-1).seq}
+  const res=GM.reconcile(db,meta.base,rows,new Set(Object.keys(meta.conf)));
+  res.apply.forEach(r=>GM.applyRow(db,r));res.conf.forEach(c=>meta.conf[c.k]=c);
+  if(rows.length)meta.seq=rows.reduce((m,r)=>r.t>m?r.t:m,meta.seq||0);
+  for(let i=0;i<res.push.length;i+=200){
+   const b=structuredClone(res.push.slice(i,i+200)),r=await client.rpc('gm_push',{rows:b});if(r.error)throw r.error;
+   for(const o of r.data.ok){const rec=b.find(x=>x.c===o.c&&x.i===o.i).p;meta.base[GM.K(o.c,o.i)]={v:o.v,h:GM.hr(rec),u:rec.u}}
+   for(const c of r.data.conf)meta.conf[GM.K(c.c,c.i)]={k:GM.K(c.c,c.i),c:c.c,i:c.i,remote:c.p,v:c.v}}
+  await imgSync();meta.last=Date.now();
+ }catch(e){S.err=e.message||String(e)}
+ finally{S.busy=0;flush();if(['today','settings'].includes(S.page)&&!document.getElementById('dlg'))render()}}
+setInterval(()=>sync(),90000);addEventListener('online',()=>sync());
+document.addEventListener('visibilitychange',()=>{if(document.hidden)flush();else sync()});addEventListener('pagehide',flush);
+
+/* one-time, non-destructive import of the pre-V61 cloud tables */
+A.legacy=async function(){
+ if(!user)return toast('Sign in first');let old={},o2={};
+ const a=await client.from('grey_matter_data').select('*');
+ if(a.data?.length){const row=[...a.data].sort((x,y)=>String(y.updated_at||'').localeCompare(String(x.updated_at||'')))[0];if(row.data&&typeof row.data==='object')old=row.data}
+ if(a.error)return toast('Legacy data read failed: '+a.error.message);
+ const b=await client.from('grey_matter_records').select('*').limit(1000);
+ if(b.error)return toast('Legacy records read failed: '+b.error.message);
+ if(b.data?.length===1000)return toast('Legacy records may be truncated. Restore your exported V60 backup instead.');
+ for(const r of b.data||[]){if(r.deleted)continue;const p=r.payload;if(r.collection==='@settings')o2[r.record_id]=p;else if(p!==undefined&&p!==null){if(p&&typeof p==='object')delete p._syncId;(o2[r.collection]||=[]).push(p)}}
+ for(const k of['cards','questions','tasks']){old[k]||=[];o2[k]||=[]}
+ const m1=GM.migrate(old),m2=GM.migrate({...o2,modules:old.modules||{}});
+ if(!GM.validBackup(old)||!(a.data?.length||(b.data||[]).length))return toast('No legacy cloud data found');
+ await snap('Before legacy import');const r1=GM.mergeBackup(db,m1),r2=GM.mergeBackup(db,m2);save();render();
+ toast('Legacy import: '+(r1.n+r2.n)+' records merged, '+(r1.bad.length+r2.bad.length)+' skipped. Old tables untouched.')};
+
+</script>
+<script>
+(globalThis.__B=globalThis.__B||[]).push('a57e0584');
+/* Rendering, event wiring and start-up. Pages are plain functions returning HTML: render() calls Pg[page]() directly, with no wrappers. */
+function render(){
+ const n=['today','lib','recall','practice','more'],ic=['☀','▤','◇','✓','⋯'],lb=['Home','Library','Recall','Quiz','More'];
+ $('nav').innerHTML=n.map((k,i)=>`<button class="${S.page===k||(k==='more'&&!n.includes(S.page))?'on':''}" data-a="go" data-x="${k}"><b>${ic[i]}</b>${lb[i]}</button>`).join('');
+ const a=$('app');a.innerHTML=(Pg[S.page]||Pg.today)();
+ if(S.err&&S.page==='today')a.insertAdjacentHTML('afterbegin',`<div class="c bad">${esc(S.err)}</div>`);
+ hydrate();bind();fabState()}
+function bind(){
+ const s=$('sq');if(s){let t;s.oninput=()=>{clearTimeout(t);t=setTimeout(()=>{S.q=s.value;S.srn=50;$('sr').innerHTML=search(S.q)},200)};if(S.q)$('sr').innerHTML=search(S.q)}
+ const m=$('mq');if(m){let t;m.oninput=()=>{clearTimeout(t);t=setTimeout(()=>{S.mg.q=m.value;S.mg.page=0;$('mgl').innerHTML=mgList()},150)}}
+ $('wpf')&&($('wpf').onchange=async e=>{const f=e.target.files[0];if(!f)return;const{blob}=await squash(f,1400,.8),id=uid(),r=new FileReader();r.onload=async()=>{wp.items.push({id,data:r.result});wp.selected=id;await Pt('state','wallpapers',wp);wall();render()};r.readAsDataURL(blob)});
+ $('wpo')&&($('wpo').oninput=e=>{wp.opacity=+e.target.value;wall()},$('wpo').onchange=()=>Pt('state','wallpapers',wp));
+ $('wps')&&($('wps').oninput=e=>{wp.scrim=+e.target.value;wall()},$('wps').onchange=()=>Pt('state','wallpapers',wp));
+ $('rsf')&&($('rsf').onchange=async e=>{try{const o=JSON.parse(await e.target.files[0].text());if(!GM.validBackup(o))throw 0;await snap('Before restore');const r=GM.mergeBackup(db,o);
+  for(const[id,u]of Object.entries(o._img||{}))if(/^data:image\/jpeg;base64,/.test(u)&&!(await G('blobs',id).catch(()=>null))){await Pt('blobs',id,await(await fetch(u)).blob());if(!meta.upq.includes(id))meta.upq.push(id)}
+  save();toast('Restored '+r.n+' records'+(r.bad.length?' · skipped '+r.bad.length+' invalid ('+r.bad.slice(0,2).join('; ')+')':''));render()}catch{toast('Invalid backup — nothing changed')}});
+ if(S.page==='today'||S.page==='practice')tick()}
+function tick(){
+ const fo=kv(db,'focus',null),f=$('fc'),e=$('ec');
+ if(f&&fo?.end){const n=Math.max(0,Math.ceil((fo.end-Date.now())/1000));f.textContent=String(Math.floor(n/60)).padStart(2,'0')+':'+String(n%60).padStart(2,'0');if(!n)A.focus()}
+ if(E&&!E.done){const n=Math.max(0,Math.ceil((E.end-Date.now())/1000));if(e)e.textContent=Math.floor(n/60)+':'+String(n%60).padStart(2,'0')+' left';if(!n)A.esubmit(1)}}
+setInterval(tick,1000);
+document.addEventListener('click',e=>{const t=e.target.closest('[data-a]');if(t&&A[t.dataset.a])A[t.dataset.a](t.dataset.x)});
+document.addEventListener('change',e=>{const k=e.target.dataset.s;if(!k)return;const v=e.target.type==='checkbox'?e.target.checked:e.target.value;
+ if(k==='mgstate'){S.mg.state=v;S.mg.page=0}else{S[k]=v;if(k==='sub'){S.mg.page=0;S.topic=''}}S.card=null;render()});
+
+/* ---- start-up ---- */
+const bootError=e=>{$('app').innerHTML='<div class="c bad"><h2>Storage could not open</h2><p>Your data has not been touched. '+esc(e.message)+'</p><button onclick="location.reload()">Retry</button></div>'};
+async function boot(){
+ try{
+  const builds=new Set(globalThis.__B);
+  if(builds.size!==1||!builds.has(window.__BUILD)){                                // mixed-version assets: never run
+   let tried=0;try{tried=+sessionStorage.getItem('gmreload')||0;sessionStorage.setItem('gmreload',tried+1)}catch{}
+   if(tried<2){(await caches?.keys?.().catch(()=>[]))?.filter(k=>k.startsWith('gm62-')&&!k.endsWith(window.__BUILD)).forEach(k=>caches.delete(k));return location.reload()}
+   throw Error('App files are from two different versions. Close the app, reopen it while online, and it will repair itself.')}
+  await Store.open();
+  const flag=await G('state','store3').catch(()=>null);
+  if(flag){
+   db=await Store.loadAll();const m=await G('state','meta62')||{};meta={base:{},cur:'',conf:{},upq:[],...m.meta};meta.base=await Store.loadBase();lastBackup=m.lastBackup||0;Store.attach(()=>db);meta.base=Store.trackBase(meta.base);
+  }else{                                                                            // first run on this version: migrate, never destroy
+   const s=await G('state','main61');
+   if(s){db=s.db;meta={base:{},cur:'',conf:{},upq:[],...s.meta};lastBackup=s.lastBackup||0}
+   else{let old=(await G('state','main'))?.db||JSON.parse(localStorage.getItem('greyMatterV1')||'null');
+    if(old){await Pt('recovery','premigration',{at:new Date().toISOString(),db:old});db=GM.migrate(old);await Pt('state','main61',{db,meta,lastBackup:0})}else db=GM.migrate({})}
+   await Store.writeAll(db,meta);await Pt('state','store3',{at:Date.now(),from:s?'v61':'older'});Store.attach(()=>db);meta.base=Store.trackBase(meta.base||{});
+  }
+  const w=await G('state','wallpapers').catch(()=>null);if(w)wp={items:w.items||[],selected:w.selected||'default',opacity:w.opacity??1,scrim:w.scrim??.35};
+  E=await G('state','exam').catch(()=>null);Q=await G('state','quiz').catch(()=>null);
+  if(Q&&!(Array.isArray(Q.list)&&Q.list.every(id=>db.qs[id]&&!db.qs[id]._d)))Q=null;if(Q)Q.t0=Date.now();
+  try{GM.seed(db,await(await fetch('inventory.json?v='+window.__BUILD)).json())}catch{}
+  if(!kv(db,'profile',null))GM.setKv(db,'profile',{name:'',exam:'',hours:4,newCards:20,theme:'auto',tulips:true});
+  await flush();navigator.storage?.persist?.().catch(()=>{});
+  S.page=(E&&!E.done)||(Q&&Q.i<Q.list.length)?'practice':'today';Nav.init();theme();render();
+  setTimeout(()=>{if(GM.detailCount(db)>30000){GM.compactHist(db,day(),120);save()}},8000);
+  window.sbReady.then(()=>{if(mkClient())client.auth.getSession().then(async r=>{if(r.data.session){user=r.data.session.user;if(meta.owner&&meta.owner!==user.id){await client.auth.signOut();user=null;S.err='Account mismatch. Export backup before switching.';render();return}sync(1)}})});
+ }catch(e){bootError(e)}}
+boot();
+
+/* ---- service worker: one cache generation per build; updates apply only when you tap Reload ---- */
+if('serviceWorker' in navigator){
+ const had=!!navigator.serviceWorker.controller;let rl=0;
+ const ask=w=>{if(w&&had){const b=document.createElement('div');b.className='c';b.style.cssText='position:fixed;top:8px;left:8px;right:8px;z-index:40';b.innerHTML='Update ready <button class="s p" id="upd">Reload</button>';document.body.append(b);$('upd').onclick=()=>w.postMessage('skip')}};
+ navigator.serviceWorker.register('sw.js').then(r=>{if(r.waiting)ask(r.waiting);r.addEventListener('updatefound',()=>{const w=r.installing;w.addEventListener('statechange',()=>{if(w.state==='installed')ask(w)})});r.update()}).catch(()=>{});
+ navigator.serviceWorker.addEventListener('controllerchange',()=>{if(had&&!rl){rl=1;location.reload()}})}
+
+</script>
+</body></html>

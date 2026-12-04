@@ -56,9 +56,9 @@ details>summary{min-height:44px;display:flex;align-items:center;cursor:pointer}
 
 .heatcompact .heatday{min-height:0!important}.lectureline small{white-space:normal}.lectureline label span{line-height:1.35}.nameplate{margin-bottom:10px}.studytiles{margin:8px 0}.taskline label small{white-space:normal}
 </style></head><body><main id="app">Opening…</main><nav id="nav"></nav><button id="fab" data-a="qc" aria-label="Quick capture">+</button>
-<script>window.__BUILD='43855f97';window.sbReady=new Promise(r=>{let s=document.createElement('script');s.src='supabase.js';s.onload=r;s.onerror=()=>{let c=document.createElement('script');c.src='https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js';c.onload=r;c.onerror=r;document.head.append(c)};document.head.append(s)})</script>
+<script>window.__BUILD='43855f98';window.sbReady=new Promise(r=>{let s=document.createElement('script');s.src='supabase.js';s.onload=r;s.onerror=()=>{let c=document.createElement('script');c.src='https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js';c.onload=r;c.onerror=r;document.head.append(c)};document.head.append(s)})</script>
 <script>
-(globalThis.__B=globalThis.__B||[]).push('43855f97');
+(globalThis.__B=globalThis.__B||[]).push('43855f98');
 const GM=(()=>{
 const COLS=['lec','cards','qs','tasks','hist','logs','sess','tests','marks','notes','sticky','letters','diary','misc','imgs','kv'];
 const stable=o=>o===null||typeof o!=='object'?JSON.stringify(o):Array.isArray(o)?'['+o.map(stable).join(',')+']':'{'+Object.keys(o).filter(k=>o[k]!==undefined).sort().map(k=>JSON.stringify(k)+':'+stable(o[k])).join(',')+'}';
@@ -213,7 +213,7 @@ if(typeof module!=='undefined')module.exports=GM;
 
 </script>
 <script>
-(globalThis.__B=globalThis.__B||[]).push('43855f97');
+(globalThis.__B=globalThis.__B||[]).push('43855f98');
 /* Scheduling: flashcards (learning steps, local-day boundaries, ease recovery, leeches), revision queue, shuffling, mock allocation. */
 (function(G){
 const isVer=q=>!!q.ver||/verified by me/i.test(q.src||'');
@@ -313,7 +313,7 @@ if(typeof module!=='undefined')module.exports=G;
 
 </script>
 <script>
-(globalThis.__B=globalThis.__B||[]).push('43855f97');
+(globalThis.__B=globalThis.__B||[]).push('43855f98');
 /* Analytics over question attempts (detail records + compact daily summaries), practice selection, history compaction. */
 (function(G){
 const live=G.live;
@@ -400,7 +400,7 @@ if(typeof module!=='undefined')module.exports=G;
 
 </script>
 <script>
-(globalThis.__B=globalThis.__B||[]).push('43855f97');
+(globalThis.__B=globalThis.__B||[]).push('43855f98');
 /* Whole-preparation planner: lectures (core planner) + revision queue + QBank + mocks, with preparation phases. */
 (function(G){
 const RANK={mock:0,rev:1,rvs:2,qb:3,lec:4};
@@ -432,7 +432,7 @@ if(typeof module!=='undefined')module.exports=G;
 
 </script>
 <script>
-(globalThis.__B=globalThis.__B||[]).push('43855f97');
+(globalThis.__B=globalThis.__B||[]).push('43855f98');
 /* Import: CSV / TSV / Anki plain-text export / Anki .apkg (legacy collection.anki2 / anki21 SQLite) -> items for classifyItem(). Pure functions, no DOM. */
 (function(G){
 const N=s=>String(s??'').toLowerCase().replace(/[^a-z0-9]/g,'');
@@ -560,7 +560,7 @@ if(typeof module!=='undefined')module.exports=G;
 
 </script>
 <script>
-(globalThis.__B=globalThis.__B||[]).push('43855f97');
+(globalThis.__B=globalThis.__B||[]).push('43855f98');
 /* IndexedDB persistence.
    - one object store per collection (c_<name>), keyed by record id; 'base' holds the sync base per record; 'state' small blobs.
    - writes are incremental: GM.onChange marks the touched records, flush() writes only those in one transaction.
@@ -600,7 +600,7 @@ const Store={
 
 </script>
 <script>
-(globalThis.__B=globalThis.__B||[]).push('43855f97');
+(globalThis.__B=globalThis.__B||[]).push('43855f98');
 /* Shared UI state, helpers, dialogs, theme/wallpaper, images and browser-history navigation. Pages/actions live in their own files. */
 const $=id=>document.getElementById(id),esc=x=>String(x??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const{put,rm,live,kv,day,ids,uid}=GM;
@@ -702,7 +702,7 @@ const lecDue=l=>l.rev?new Date(l.rev).toLocaleDateString('en-CA'):'';
 
 </script>
 <script>
-(globalThis.__B=globalThis.__B||[]).push('43855f97');
+(globalThis.__B=globalThis.__B||[]).push('43855f98');
 /* Today (Start Studying flow) and Revise Now. */
 const dd=(s,td=day())=>Math.ceil((new Date(s+'T00:00')-new Date(td+'T00:00'))/864e5);
 const openTasks=(td=day())=>live(db,'tasks').filter(t=>!t.done&&t.date<=GM.shift(td,3));
@@ -740,13 +740,13 @@ Pg.subjectmap=()=>`<h2>Subject progress</h2><div class="smap">${GM.subjectMap(db
 
 </script>
 <script>
-(globalThis.__B=globalThis.__B||[]).push('43855f97');
+(globalThis.__B=globalThis.__B||[]).push('43855f98');
 /* Library, Recall, card management, Practice and the grand test. */
 const lecsOf=s=>GM.idx(db,'lec','s',l=>l.s).get(s)||[];
 Pg.lib=()=>{
  const pr=GM.progress(db);
  if(!S.lib)return`<h2>Library</h2><div class="g">${SUBJ.map(s=>{const b=pr.by[s]||{min:0,done:0,cn:0,cd:0};return`<button data-a="open" data-x="${esc(s)}">${esc(s)}<br><small>${b.min?Math.round(b.done/b.min*100)+'% · '+Math.round((b.min-b.done)/60)+'h left':b.cn?b.cd+'/'+b.cn+' chapters':'no lectures yet'}</small>${bar(b.min?b.done:b.cd,b.min||b.cn)}</button>`}).join('')}</div>`;
- const s=S.lib,ls=lecsOf(s).slice().sort((a,b)=>a.ix-b.ix),gr={};ls.forEach(l=>(gr[l.cat||'Chapters']||=[]).push(l));
+ const s=S.lib,ls=lecsOf(s).slice().sort((a,b)=>a.ix-b.ix),gr={};const neuroTitles=new Set(['Visual Pathway and Visual Field Defects','Pupillary Reflexes, Light Reflex and its Lesions','Optic Atrophy: Optic Neuritis, Optic Neuropathies and Papilledema','Congenital Anomalies of Optic Disc and Colour Blindness']);ls.forEach(l=>{let cat=l.cat||'Chapters';if(s==='Ophthalmology'){if(neuroTitles.has(l.n))cat='Neuro-Ophthalmology - E8';else if(cat==='Anatomy and neuro-ophthalmology')cat='Anatomy';}(gr[cat]||=[]).push(l)});
  const b=pr.by[s]||{min:0,done:0},mi=live(db,'misc').filter(x=>x.subject===s&&['resources','doubts'].includes(x.kind)),now=Date.now();
  const row=l=>`<div class="r lectureline ${S.hl===l.id?'hl':''}" id="l_${esc(l.id)}"><label class="f ${l.st[0]?'done':''}"><input type="checkbox" ${l.st[0]?'checked':''} data-a="watch" data-x="${l.id}"><span>${esc(l.n)} <small>${l.min?l.min+' min'+(l.rs&&!l.st[0]?' · '+Math.max(0,l.min-l.rs)+'m left':''):''}${l.res?' · ▶ '+esc(l.res):''}${l.img?.length?' · 🖼'+l.img.length:''}${l.st[0]&&l.rev?` · ↻ R${(l.ri||0)+1} ${l.rev<=now?'due':esc(lecDue(l))}`:''}</small></span></label><button class="s" data-a="editLec" data-x="${l.id}" aria-label="Edit ${esc(l.n)}">⋯</button></div>`;
  return`<button class="s" data-a="open" data-x="">‹ Subjects</button><h2>${esc(s)}</h2><div class="c">${b.min?Math.round(b.done/60)+'h of '+Math.round(b.min/60)+'h watched':'No lecture durations imported for this subject.'}${bar(b.done,b.min)}<div class="r"><button class="s" data-a="addLec">+ Lecture / chapter</button><button class="s" data-a="bulk">Paste list</button><button class="s" data-a="go" data-x="plan">Plan</button></div></div>`
@@ -821,7 +821,7 @@ function examUI(){
 
 </script>
 <script>
-(globalThis.__B=globalThis.__B||[]).push('43855f97');
+(globalThis.__B=globalThis.__B||[]).push('43855f98');
 /* More menu, Planner, Audit, Analytics, personal corner, diary, search, settings. */
 Pg.more=()=>`<h2>More</h2><button class="s" data-a="qc">+ Quick capture</button><button class="s" data-a="drill" data-x="hy">Last revision</button>`+[['workload','Lecture workload'],['monthly','Monthly report'],['catchup','Gentle catch-up'],['connections','Concept connections'],['safety','Data safety'],['subjectmap','Subject progress'],['calendar','Academic calendar'],['focuspage','Focus café'],['revise','Revise Now'],['mist','Mistake notebook'],['stats','Study analytics'],['manage','Manage cards'],['plan','Planner &amp; backlog'],['audit','Weekly audit &amp; scores'],['me','Notes to self &amp; letters'],['diary','Clinical diary'],['search','Search'],['settings','Settings, backup &amp; sync']].map(([k,l])=>`<button class="c" style="display:block;width:100%;text-align:left" data-a="go" data-x="${k}">${l} ›</button>`).join('');
 
@@ -902,7 +902,7 @@ ${cf.length?`<div class="c bad"><h3>${cf.length} conflicts</h3><button class="s"
 
 </script>
 <script>
-(globalThis.__B=globalThis.__B||[]).push('43855f97');
+(globalThis.__B=globalThis.__B||[]).push('43855f98');
 /* Actions: navigation, study flow, lectures, revision, tasks, flashcards, personal features. */
 const logAct=(s,suffix)=>{const id='g'+GM.h(day()+'|'+s+' · '+suffix);put(db,'logs',{id,d:day(),x:s+' · '+suffix,n:(db.logs[id]?.n||0)+1})};
 const lecF=l=>[F('n','Title',l.n),F('min','Minutes',l.min,'number'),F('cat','Module',l.cat),F('res','Resume at (platform / timestamp)',l.res),F('lk','Link',l.lk),F('rs','Minutes watched so far (resume point)',l.rs||0,'number'),F('img','Images / diagrams',l.img,'img'),F('rev','Next revision',l.rev?day(l.rev):'','date'),...['Lecture watched','Notes completed','MCQs attempted','First revision','Second revision','Final revision'].map((t,i)=>F('s'+i,t,l.st[i],'chk'))];
@@ -977,7 +977,7 @@ Object.assign(A,{
 
 </script>
 <script>
-(globalThis.__B=globalThis.__B||[]).push('43855f97');
+(globalThis.__B=globalThis.__B||[]).push('43855f98');
 /* Actions: quizzes, grand tests, import, planner, backup/restore, compaction, sync conflicts. */
 const saveQuiz=()=>Pt('state','quiz',Q);
 const saveE=()=>Pt('state','exam',E);
@@ -1064,7 +1064,7 @@ Object.assign(A,{
 
 </script>
 <script>
-(globalThis.__B=globalThis.__B||[]).push('43855f97');
+(globalThis.__B=globalThis.__B||[]).push('43855f98');
 /* Supabase: incremental pull by cursor, 3-way reconcile, batched push through the existing gm_push RPC (schema unchanged). */
 function mkClient(){if(!client&&window.supabase)try{client=supabase.createClient('https://ajibgvxeqscsxatsmgsp.supabase.co','sb_publishable_vvsO00vfJDhT_gfZQaJ0gw_86j8Htbu')}catch{}return client}
 async function sync(force){
@@ -1105,7 +1105,7 @@ A.legacy=async function(){
 
 </script>
 <script>
-(globalThis.__B=globalThis.__B||[]).push('43855f97');
+(globalThis.__B=globalThis.__B||[]).push('43855f98');
 /* Targeted additions: no schema changes; existing records and screens preserved. */
 const GMplus={
  remaining(ls){return ls.reduce((n,l)=>n+(!l.st?.[0]?Math.max(0,(+l.min||0)-(+l.rs||0)):0),0)},
